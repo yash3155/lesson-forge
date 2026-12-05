@@ -4,6 +4,17 @@
 
 Why YAML: LaTeX lives in single-quoted or literal (`|`) scalars, where backslashes are not escapes. That removes the "swallowed backslash" bug class entirely. JSON is used only for machine IR under `build/`.
 
+## Languages (English + Hindi, ADR-012)
+
+`meta.languages: [en, hi]`. Any text field may be a plain string (shared by all languages) or a map `{ en: "...", hi: "..." }`.
+
+| Field | Must be a per-language map? |
+| --- | --- |
+| `say` (narration and formula lines), glossary `definition`/`unit`, section and meta `title`, scene `title`, props `text`/`label`, table `columns` with words | **Yes.** A missing language is a BLOCKER `I18N-MISSING`. |
+| glossary `term`, `abbr`, `symbol`; `latex`; table cells that are only references or English terms | No. A plain string is shared, because English finance terms stay in English in Hindi lessons. |
+
+Hindi narration: natural Hindi in Devanagari, English finance terms kept in Latin script (`zero rate`, `compounding`), numbers always as references, so the verbalizer speaks them in Hindi words.
+
 ## Top-level keys
 
 | Key | Required | Purpose |

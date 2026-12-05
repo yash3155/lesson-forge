@@ -1,12 +1,14 @@
 # lesson-forge
 
-Turn a **source-grounded lesson script** into a **complete, narrated, formula-accurate chapter video** — reproducibly, on any machine, after a one-time dependency download.
+Turn a **source-grounded lesson script** into a **complete, narrated, formula-accurate chapter video in English and Hindi**, reproducibly, on any personal computer after a one-time dependency download.
 
-> Status: **architecture / brainstorming phase**. No production code yet. Implementation is split into work packages for sub-agents — see [`docs/WORK_PACKAGES.md`](docs/WORK_PACKAGES.md).
+> **Personal-use project.** Built for one person producing study videos on their own machine. Third-party components keep their own licenses; see [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md).
+>
+> Status: **architecture / brainstorming phase**. No production code yet. Implementation is split into work packages for sub-agents; see [`docs/WORK_PACKAGES.md`](docs/WORK_PACKAGES.md).
 
 ## The idea in one paragraph
 
-Most "AI video" pipelines generate content and then run long lists of QA checks after the fact. They then loop: rewriting, re-rendering and re-checking. `lesson-forge` inverts that. The author writes **one typed lesson file** (`lesson.yaml`) in which narration, formulas, calculations, definitions, visual cues and sources live **together**. Every number that is spoken or shown is **computed** from declared inputs and cross-checked against the textbook value. Every visual cue is placed **at a narration boundary**, and timing comes from **measured audio**, not estimates. Every template **rejects content that will not fit** before anything renders. The build needs no network and no LLM, and it uses pinned tools. Most "QA issues" therefore become **compile errors** that are caught in milliseconds by `video check`, instead of defects found in a finished video.
+Most "AI video" pipelines generate content and then run long lists of QA checks after the fact. They then loop: rewriting, re-rendering and re-checking. `lesson-forge` inverts that. The author writes **one typed lesson file** (`lesson.yaml`) in which narration, formulas, calculations, definitions, visual cues and sources live **together**. Every number that is spoken or shown is **computed** from declared inputs and cross-checked against the textbook value. Every visual cue is placed **at a narration boundary**, and timing comes from **measured audio**, not estimates. Every template **rejects content that will not fit** before anything renders. The build needs no LLM and uses pinned tools. Voices are the best available per language: Kokoro `af_heart` (English, offline) and Microsoft `hi-IN-SwaraNeural` (Hindi). Each sentence is voiced **once and frozen**, so a voice service changing later cannot alter a finished video. Most "QA issues" therefore become **compile errors** that are caught in seconds by `video check`, instead of defects found in a finished video.
 
 ## User-facing flow
 
@@ -31,12 +33,14 @@ No command silently runs past the stage you ask for.
 | `docs/QA_POLICY.md` | Gates, what blocks, what is advisory, waivers. |
 | `docs/TOOLCHAIN.md` | "Download once, run anywhere": pinning, offline, proxy, upgrades. |
 | `docs/TEACHING_STANDARD.md` | Pedagogy rules and how the format enforces them. |
+| `docs/ENHANCEMENTS.md` | Video-improvement plugins: verdict on the 15 tools from the reference image, and the roadmap. |
+| `docs/THIRD_PARTY.md` | Licenses and personal-use notes. |
 | `docs/DECISIONS.md` | Architecture decision records (ADRs). |
 | `docs/WORK_PACKAGES.md` | Implementation plan, split for sub-agents, with acceptance criteria. |
 | `docs/OPEN_QUESTIONS.md` | Items still open for the product owner. |
 | `docs/reference/` | Original blueprint and inputs that shaped this design. |
 | `schemas/lesson.schema.json` | Contract for `lesson.yaml` (draft v1). |
-| `config/` | Defaults and pronunciation lexicons. |
-| `examples/` | Worked example lesson (Hull 9e §4.2) used as the first fixture. |
+| `config/` | Defaults, voices (`voices.yaml`) and pronunciation lexicons (en, hi). |
+| `examples/` | Worked bilingual (en + hi) example lesson (Hull 9e §4.2), used as the first fixture. |
 | `projects/<book>/` | Real book/chapter workspaces (inputs → authoring → build → output). |
 | `AGENTS.md` | Rules every coding sub-agent must follow. |

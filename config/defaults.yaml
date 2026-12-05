@@ -30,5 +30,5 @@ qa:
   asr:
     enabled: false
     maxWer: 0.08
-tts:
-  default: { provider: kokoro, voice: af_heart, rate: 1.0 }
+languages: [en, hi]
+# Voices live in config/voices.yaml (ADR-006).

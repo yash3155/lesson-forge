@@ -1,0 +1,10 @@
+# Voice selection (ADR-006). Personal use. Change voices here; never inside a lesson mid-chapter.
+# Changing a voice invalidates that language's frozen audio (voice/<lang>/), and the next build re-synthesizes it.
+en:
+  primary:  { provider: kokoro, voice: af_heart, rate: 1.0, online: false }
+  fallback: { provider: kokoro, voice: am_michael, rate: 1.0, online: false }
+hi:
+  primary:  { provider: edge, voice: hi-IN-SwaraNeural, rate: "+0%", online: true }
+  fallback: { provider: indic-parler, speaker: Divya, seed: 1234, online: false,
+              description: "Divya speaks in a clear, calm, moderately paced teaching voice with close-up, noise-free audio." }
+  # Male alternative: { provider: edge, voice: hi-IN-MadhurNeural }

@@ -3,12 +3,14 @@
 You are implementing one work package (WP) of `lesson-forge`. The architect reviews your diff against these rules.
 
 ## Before you write code
-1. Read `docs/ARCHITECTURE.md`, `docs/LESSON_FORMAT.md`, `docs/QA_POLICY.md` and your WP in `docs/WORK_PACKAGES.md`.
-2. Implement **only** your WP. If you find a gap in another area, note it in `docs/BUILD_LOG.md`; do not fix it yourself.
+1. Read `docs/ARCHITECTURE.md`, `docs/LESSON_FORMAT.md`, `docs/QA_POLICY.md` and your WP in `docs/WORK_PACKAGES.md`. For anything visual, also read `skills/house-style.md` and the relevant curated skills in `skills/` (`docs/ENHANCEMENTS.md` §4). Upstream skills are advice; our contracts win.
+2. Everything must work in **both English and Hindi** (ADR-012). Test with the bilingual example.
+3. Implement **only** your WP. If you find a gap in another area, note it in `docs/BUILD_LOG.md`; do not fix it yourself.
 
 ## Hard rules
 - **Contracts are fixed:** `schemas/*.json`, `src/lesson/ir.ts`, finding codes in `docs/QA_POLICY.md`. To change one, write `docs/proposals/<WP-id>.md` and stop.
-- **No network and no LLM calls** anywhere under `src/` except `src/cli/setup*`. Builds must work offline.
+- **No LLM calls** anywhere under `src/`. **No network** except `src/cli/setup*` and the online voice provider inside the voice stage (ADR-009). Builds must work with `--offline` once voices are frozen.
+- **Never re-synthesize a frozen voice segment** and never mix voices within one language of a chapter.
 - **Exact dependency versions** (`save-exact`). Every new dependency is justified in `docs/BUILD_LOG.md` (why, license, size). Prefer MIT/Apache-2.0/BSD/ISC.
 - **Never modify user inputs**: `projects/**/inputs/**`, `projects/**/assets/user-provided/**`.
 - **Cross-platform:** use `node:path`, never hard-code `/` or `\`; spawn binaries from `.toolchain/` paths resolved by `src/core/paths.ts`; quote arguments with arrays, not shell strings.

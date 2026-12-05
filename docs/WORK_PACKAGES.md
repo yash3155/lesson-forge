@@ -8,9 +8,10 @@ Suggested agent per WP: **Sonnet** = Claude Sonnet 5.5 (careful TypeScript, logi
 
 | Milestone | WPs | Demo that proves it |
 | --- | --- | --- |
-| **M1 — Static correctness** | WP-00, 01, 02, 03, 08a | `video check examples/hull-ch04-s4_2` passes. Every file in `tests/fixtures/broken/` fails with exactly its expected code. |
-| **M2 — First section video** | S1, WP-04, 05, 06, 07, 09 | `video build` renders the §4.2 sample. Editing one `say` rebuilds one scene only. |
-| **M3 — Full chapter, reviewed, packaged** | WP-08b, 10, 11, 12 | Full Hull Ch. 4 (10 sections) from `projects/hull-9e/chapters/ch04/inputs/` → packaged output, golden tests in CI. |
+| **M1 — Static correctness (en + hi)** | WP-00, 01, 02, 03, 08a | `video check examples/hull-ch04-s4_2` passes for **both** languages. Every file in `tests/fixtures/broken/` fails with exactly its expected code. |
+| **M2 — First section video (en + hi)** | WP-04, 05, 06, 07, 09, 13 | `video build` renders the §4.2 sample in English and Hindi with formula morphing, annotations and transitions. Editing one `say` rebuilds one scene and re-voices one segment only. |
+| **M3 — Full chapter, reviewed, packaged** | WP-08b, 10, 11, 12, 14 | Full Hull Ch. 4 (10 sections, en + hi) from `projects/hull-9e/chapters/ch04/inputs/` → packaged output with word-aligned captions and ASR number check; golden tests in CI. |
+| **M4 — Optional extras** | WP-15, 16 | 3D term-structure scene; Shorts from the approved master. |
 
 ## Dependency graph
 
@@ -21,18 +22,21 @@ Suggested agent per WP: **Sonnet** = Claude Sonnet 5.5 (careful TypeScript, logi
 | WP-02 | WP-01 |
 | WP-03 | WP-02 |
 | WP-08a | WP-01, WP-02, WP-03 |
-| S1 (spike) | — (start on day 1) |
-| WP-04 | WP-03, S1 |
+| WP-04 | WP-03 |
 | WP-05 | WP-04 |
 | WP-06 | WP-01 |
+| WP-13 | WP-06 |
 | WP-09 | WP-06 |
 | WP-07 | WP-05, WP-06, WP-09 |
 | WP-08b | WP-07 |
+| WP-14 | WP-04, WP-05 |
 | WP-10 | WP-08b |
 | WP-11 | WP-10 |
 | WP-12 | WP-08a only |
+| WP-15 | WP-06 |
+| WP-16 | WP-10 |
 
-After WP-01 merges, WP-02, WP-06 and S1 can run **in parallel**.
+After WP-01 merges, WP-02 and WP-06 can run **in parallel**; after WP-06, WP-13 and WP-09 can run in parallel.
 
 ---
 
@@ -90,29 +94,30 @@ export interface Finding { code: string; severity: "BLOCKER" | "HIGH" | "MEDIUM"
 - **Donor:** `..\Video-Generator\src\math\` (backslash repair is *not* needed; KaTeX config is useful).
 
 ## WP-03 Verbalizer & lexicon — *Sonnet (en)*, *Neon (hi)*
-- **Build:** `src/speech/text/`: display → spoken text: number formats per locale (en, hi), units, `[[term]]` → glossary `say`/term, lexicon (`config/lexicon/<lang>.yaml`) whole-word replacement, sentence splitting, NUM-LITERAL/NUM-WORDS/LEXICON/PACE findings.
-- **Accept:** golden table tests (≥ 60 cases per language) e.g. `{ex4_1.Rc|pct:3}` → "nine point seven five eight percent"; "LIBOR" → lexicon form; no digits remain in spoken text.
+- **Build:** `src/speech/text/`: display → spoken text: number formats per locale (en, hi — Hindi number words incl. decimals, percent, currency per ADR-012), units, `[[term]]` → glossary `say`/term, lexicon (`config/lexicon/<lang>.yaml`) whole-word replacement, sentence splitting (Hindi `।` aware), I18N-MISSING/NUM-LITERAL/NUM-WORDS/LEXICON/PACE findings.
+- **Accept:** golden table tests (≥ 60 cases per language), e.g. `{ex4_1.Rc|pct:3}` → en "nine point seven five eight percent" / hi "नौ दशमलव सात पाँच आठ प्रतिशत"; `{ex4_2.payment|money:2}` → hi "बीस डॉलर बीस सेंट"; "LIBOR" → lexicon form; no digits remain in spoken text in either language.
 
 ## WP-08a `video check` command & findings report — *Sonnet*
 - **Build:** wires WP-01..03 + template budgets (stub budgets until WP-06) into `video check <path|book chapter>`; prints a grouped human report and writes `build/ir/lesson.<lang>.ir.json` and `qa/check.json`; exit code 1 on BLOCKER.
 - **Accept:** M1 demo.
 
-## S1 Spike: TTS bake-off — *Neon* (time-boxed: 1 day)
-- **Do:** Synthesize the §4.2 sample's spoken segments with Kokoro (en `af_heart`, `am_michael`; hi `hf_alpha`, `hm_omega`), Piper, and Edge (reference only). Measure: RTF on this laptop (CPU), segment-join naturalness, mispronunciations, determinism (same input → identical WAV hash?).
-- **Deliver:** `docs/spikes/S1_TTS.md` with a recommendation and sample WAVs in `session` storage (not committed). Architect updates ADR-006.
-
-## WP-04 Speech sidecar & TTS cache — *Neon*
-- **Build:** `sidecar/` (Python, `uv` project, locked): `speech-sidecar synth --json` (batch of segments → WAV 48 kHz mono + measured duration), `info`, later `transcribe`. Node `src/speech/tts/` provider interface, `kokoro` + `mock` providers, cache keyed by (spoken text, voice, rate, model revision, lock hash).
-- **Accept:** synth of all sample segments offline; second run is 100 % cache hits; the mock provider gives deterministic durations for CI.
+## WP-04 Speech sidecar, voices & voice freezing — *Neon*
+- **Build:** `sidecar/` (Python, `uv` project, locked): `speech-sidecar synth --json` (batch of segments → WAV 48 kHz mono + measured duration) and `info`. Providers exactly as in ADR-006 / `config/voices.yaml`: `kokoro` (en `af_heart`), `edge` (hi `hi-IN-SwaraNeural`, pinned `edge-tts`, retry with backoff), `indic-parler` (hi offline fallback, fixed speaker + seed; optional download), `mock`. Node `src/speech/tts/`: provider interface + **voice store**: `projects/<book>/chapters/<ch>/voice/<lang>/<sha>.wav` + `voice.lock.json`; frozen segments are never re-synthesized; findings VOICE-UNAVAILABLE / VOICE-MISSING (`--offline`).
+- **Accept:** synth of all sample segments in en (offline) and hi (online once); a second run makes **zero** provider calls; `--offline` passes after freezing; the mock provider gives deterministic durations for CI; switching `hi` to `indic-parler` works offline.
+- **Donor:** `..\Video-Generator\src\tts\` (Edge proxy handling, D-005/D-006/D-013).
 
 ## WP-05 Timeline, captions, chapter markers — *Sonnet*
 - **Build:** segments + measured durations + inter-segment gap (config) + template intro/outro holds → `TimelineIR` (integer frames, rounding drift carried forward, never accumulated); cue frame = segment start − lead (150 ms, clamped to the scene start); SRT/VTT from display text (≤ 42 chars × 2 lines, split at clause boundaries); `chapters.txt`.
 - **Accept:** total frames = Σ durations within 1 frame; property test: no cue outside its scene; captions cover every speech segment.
 
 ## WP-06 Renderer & template kit v1 — *Neon*
-- **Build:** `src/render/` `Renderer` interface + Remotion adapter; theme tokens (1 dark theme, `@fontsource` fonts only); KaTeX component; reveal/highlight/clear driven by `TimelineIR.cues`; the 11 templates in `schemas/lesson.schema.json`, each with Zod props, **budgets**, `finalState`, and a stable `templateVersion`; "Illustrative example" badge; "Beyond the book" tag for external sources.
-- **Accept:** Remotion Studio shows every template with the example's props; budgets exported for WP-08a; no network fonts; deterministic frames (render the same frame twice → identical PNG hash).
+- **Build:** `src/render/` `Renderer` interface + Remotion adapter; theme tokens (1 dark theme, `@fontsource` fonts only, Noto Sans Devanagari for hi incl. KaTeX `\text{}`); KaTeX component; reveal/highlight/clear driven by `TimelineIR.cues`; the 11 templates in `schemas/lesson.schema.json`, each with Zod props, **budgets measured per language**, `finalState`, and a stable `templateVersion`; "Illustrative example" badge; "Beyond the book" tag for external sources. Install the curated `skills/` (ENHANCEMENTS §4) first and follow `skills/house-style.md`.
+- **Accept:** Remotion Studio shows every template with the example's props **in en and hi**; budgets exported for WP-08a; no network fonts; deterministic frames (render the same frame twice → identical PNG hash).
 - **Donor:** `..\Video-Generator\src\remotion\`, `src\theme\`, `docs\DECISIONS.md` D-017.
+
+## WP-13 Motion & visual enhancements v1 (E1, E2, E3, E6) — *Neon*
+- **Build:** `skills/` curated folder with `SOURCE.md` provenance (remotion-dev/skills, iart-ai/motion-skills subset, kajisho5/ffmpeg-skill) + `skills/house-style.md`; **formula morphing** between derivation lines (KaTeX `\htmlId` tokens, matched by symbol; unmatched tokens fade); **annotation layer** (underline/circle/arrow via `@remotion/paths`) for `highlight` cues on formula symbols and table cells; **animated charts** template `line_chart` + `cashflow_timeline` (d3-scale/d3-shape, draw-on); section **transitions** (`@remotion/transitions`) and subtle camera push on static scenes.
+- **Accept:** §4.2 sample: eq4_3 line1→line2→line3 morphs with no frame where a symbol is duplicated or missing; every enhancement can be switched off per scene (`props.motion: none`) and the golden test passes both ways; motion never moves a cue by more than 1 frame.
 
 ## WP-09 `video prepare`: stills, layout probe, previews — *Neon*
 - **Build:** render the final-state still per scene; in-browser DOM probe (bounding boxes vs. safe area / caption zone / each other, glyph height of formulas, contrast); contact sheet PNG; `script_preview.md` (scene → what is shown + exactly what is spoken).
@@ -133,11 +138,23 @@ export interface Finding { code: string; severity: "BLOCKER" | "HIGH" | "MEDIUM"
 
 ## WP-11 Golden tests, CI, setup/bundle, container — *Sonnet*
 - **Build:** `video setup` (all downloads in TOOLCHAIN, checksums, proxy, `--bundle`/`--from`), golden render test of the sample (mock TTS for CI, Kokoro locally), GitHub Actions matrix (windows, macos, ubuntu), optional Dockerfile.
-- **Accept:** fresh clone → `npm ci && video setup && video build examples/...` with the network disabled after setup.
+- **Accept:** fresh clone → `npm ci && video setup && video build examples/... --offline` succeeds with the network disabled after setup (using the committed frozen voice of the sample for hi).
 
 ## WP-12 Authoring assistant (outside build path) — *Sonnet*
-- **Build:** `prompts/author_lesson.md`: a prompt that turns `inputs/draft_script.md` + `inputs/research_notes.md` + chapter map into `authoring/lesson.yaml`, iterating against `video check` until there are 0 BLOCKERs; `video import-map` converting `chapter_map.md` → `chapter-map.json`.
-- **Accept:** produces a full Ch. 4 `lesson.yaml` from `projects/hull-9e/chapters/ch04/inputs/` that passes `video check`; the human-readable `script_preview.md` is reviewed by the product owner.
+- **Build:** `prompts/author_lesson.md`: a prompt that turns `inputs/draft_script.md` + `inputs/research_notes.md` + chapter map into a **bilingual** `authoring/lesson.yaml` (English first, then natural Hindi following ADR-012 conventions), iterating against `video check` until there are 0 BLOCKERs; `video import-map` converting `chapter_map.md` → `chapter-map.json`.
+- **Accept:** produces a full Ch. 4 `lesson.yaml` (en + hi) from `projects/hull-9e/chapters/ch04/inputs/` that passes `video check`; the human-readable `script_preview.<lang>.md` files are reviewed by the product owner.
+
+## WP-14 Word alignment, ASR number check, audio polish (E4, E7) — *Sonnet*
+- **Build:** sidecar `align` + `transcribe` with faster-whisper `large-v3-turbo` (int8, CPU; pinned revision; optional download); alignment JSON stored next to each frozen segment; inline cue syntax `{^highlight:target}` (fires at the next word's timestamp, falls back to the segment start); karaoke-style active-word caption option; ASR-MATCH with **number-aware matching in en and hi**; `audio-post` chain (high-pass, de-ess, optional ducked music bed).
+- **Accept:** in the sample, a deliberately wrong spoken number (mock voice that says a different value) is caught by ASR-MATCH; inline cues land within ±2 frames of the word onset; loudness targets still pass with audio-post on.
+
+## WP-15 3D scene template (E5, optional) — *Neon*
+- **Build:** `surface_3d` template with `@remotion/three` (deterministic camera path, no physics, no random), driven by calc-generated grids only; `skills/threejs/` from CloudAI-X/threejs-skills.
+- **Accept:** a term-structure surface for Ch. 4 renders deterministically (same frame → same hash) and passes the layout probe.
+
+## WP-16 Shorts & thumbnails (E8, E9, optional) — *Neon*
+- **Build:** `video shorts` cuts 60–90 s concept clips **from the approved master's IR** (re-rendered in 9:16 with the same frozen audio, not cropped); thumbnails per language via `renderStill`. Ideas from AgriciDaniel/claude-shorts; no code copied without review.
+- **Accept:** refuses to run if the master is not packaged; every short passes Gate 3 checks.
 
 ---
 

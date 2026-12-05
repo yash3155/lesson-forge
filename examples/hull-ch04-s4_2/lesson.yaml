@@ -1,17 +1,18 @@
-# Worked example / first fixture: Hull 9e, Chapter 4, Section 4.2 only.
+# Worked example / first fixture: Hull 9e, Chapter 4, Section 4.2 only — English + Hindi.
 # Every number spoken or shown is a reference into `calcs`, and every calc output is
 # checked against the value printed in the source (`expect`).
+# Hindi convention (ADR-012): natural Hindi, English finance terms kept in English, LaTeX shared.
 schema: lesson-forge/lesson@1
 
 meta:
   id: hull-9e-ch04-s4-2-sample
-  title: "Interest Rates — 4.2 Measuring interest rates (sample)"
+  title:
+    en: "Interest Rates — 4.2 Measuring interest rates (sample)"
+    hi: "ब्याज दरें — 4.2 ब्याज दरों का मापन (नमूना)"
   book: { id: hull-9e, title: "Options, Futures, and Other Derivatives", edition: 9, chapter: 4 }
-  languages: [en]
+  languages: [en, hi]
   currency: USD
   targetMinutes: 3
-  voice:
-    en: { provider: kokoro, voice: af_heart, rate: 1.0 }
 
 sources:
   - id: hull_4_1
@@ -28,53 +29,71 @@ glossary:
   - id: comp_freq
     term: "compounding frequency"
     symbol: 'm'
-    definition: "How many times per year interest is added to the balance."
-    unit: "times per year"
+    definition:
+      en: "How many times per year interest is added to the balance."
+      hi: "साल में कितनी बार ब्याज को balance में जोड़ा जाता है।"
+    unit: { en: "times per year", hi: "बार प्रति वर्ष" }
     source: hull_4_2
   - id: principal
     term: "principal"
     symbol: 'A'
-    definition: "The amount invested at the start."
-    unit: "dollars"
+    definition:
+      en: "The amount invested at the start."
+      hi: "शुरुआत में निवेश की गई राशि (मूलधन)।"
+    unit: { en: "dollars", hi: "डॉलर" }
     source: hull_4_2
   - id: horizon
     term: "investment horizon"
     symbol: 'n'
-    definition: "How long the money stays invested."
-    unit: "years"
+    definition:
+      en: "How long the money stays invested."
+      hi: "पैसा कितने समय तक निवेशित रहता है।"
+    unit: { en: "years", hi: "वर्ष" }
     source: hull_4_2
   - id: terminal_value
     term: "terminal value"
-    definition: "What the investment is worth at the end of the horizon."
+    definition:
+      en: "What the investment is worth at the end of the horizon."
+      hi: "अवधि के अंत में निवेश का मूल्य।"
     source: hull_4_2
   - id: rate_m
     term: "rate with m-times-a-year compounding"
     symbol: 'R_m'
-    definition: "The quoted annual rate when interest is added m times per year."
-    unit: "per year, as a decimal"
+    definition:
+      en: "The quoted annual rate when interest is added m times per year."
+      hi: "जब ब्याज साल में m बार जोड़ा जाए, तब quote की गई वार्षिक दर।"
+    unit: { en: "per year, as a decimal", hi: "प्रति वर्ष, दशमलव में" }
     say: "R m"
     source: hull_4_2
   - id: continuous_comp
     term: "continuous compounding"
-    definition: "The limit as m grows without bound: interest is added at every instant."
+    definition:
+      en: "The limit as m grows without bound: interest is added at every instant."
+      hi: "जब m असीमित रूप से बढ़े: ब्याज हर पल जुड़ता है।"
     source: hull_4_2
   - id: rate_c
     term: "continuously compounded rate"
     symbol: 'R_c'
-    definition: "The annual rate when interest is compounded continuously."
-    unit: "per year, as a decimal"
+    definition:
+      en: "The annual rate when interest is compounded continuously."
+      hi: "Continuous compounding पर वार्षिक दर।"
+    unit: { en: "per year, as a decimal", hi: "प्रति वर्ष, दशमलव में" }
     say: "R c"
     source: hull_4_2
   - id: euler_e
-    term: "the number e"
+    term: { en: "the number e", hi: "संख्या e" }
     symbol: 'e'
-    definition: "The base of the natural logarithm, about 2.71828."
+    definition:
+      en: "The base of the natural logarithm, about 2.71828."
+      hi: "Natural logarithm का आधार, लगभग 2.71828।"
     source: hull_4_2
   - id: nat_log
     term: "natural logarithm"
     abbr: "ln"
     symbol: '\ln'
-    definition: "The inverse of e to the power x: ln of e to the x equals x."
+    definition:
+      en: "The inverse of e to the power x: ln of e to the x equals x."
+      hi: "e की घात x का उलटा: e की घात x का ln, x के बराबर है।"
     say: "natural log"
     source: hull_4_2
 
@@ -116,39 +135,57 @@ formulas:
     source: hull_4_2
     lines:
       - latex: '\text{Terminal value} = A\left(1 + \frac{R_m}{m}\right)^{mn}'
-        say: "The terminal value is A, times one plus R m over m, raised to the power m times n."
+        say:
+          en: "The terminal value is A, times one plus R m over m, raised to the power m times n."
+          hi: "Terminal value बराबर है A गुणा, एक जमा R m बटा m, की घात m गुणा n।"
   - id: eq4_2
     label: "Equation 4.2"
     source: hull_4_2
     lines:
       - latex: '\text{Terminal value} = A\,e^{R_c n}'
-        say: "With continuous compounding, the terminal value is A times e to the power R c times n."
+        say:
+          en: "With continuous compounding, the terminal value is A times e to the power R c times n."
+          hi: "Continuous compounding में terminal value है A गुणा e की घात R c गुणा n।"
   - id: eq4_3
     label: "Equation 4.3"
     source: hull_4_2
     lines:
       - latex: 'R_c = m \ln\left(1 + \frac{R_m}{m}\right)'
-        say: "R c equals m times the natural log of one plus R m over m."
+        say:
+          en: "R c equals m times the natural log of one plus R m over m."
+          hi: "R c बराबर है m गुणा, एक जमा R m बटा m का natural log।"
       - latex: 'R_c = \val{ex4_1.m|int}\,\ln\left(1 + \frac{\val{ex4_1.Rm|num:2}}{\val{ex4_1.m|int}}\right)'
-        say: "Put in R m equal to {ex4_1.Rm|pct:0} and m equal to {ex4_1.m|int}."
+        say:
+          en: "Put in R m equal to {ex4_1.Rm|pct:0} and m equal to {ex4_1.m|int}."
+          hi: "R m को {ex4_1.Rm|pct:0} और m को {ex4_1.m|int} रखिए।"
       - latex: 'R_c = \val{ex4_1.Rc|num:5} = \val{ex4_1.Rc|pct:3}'
-        say: "R c comes out at {ex4_1.Rc|pct:3} per year."
+        say:
+          en: "R c comes out at {ex4_1.Rc|pct:3} per year."
+          hi: "R c आता है {ex4_1.Rc|pct:3} प्रति वर्ष।"
   - id: eq4_4
     label: "Equation 4.4"
     source: hull_4_2
     lines:
       - latex: 'R_m = m\left(e^{R_c/m} - 1\right)'
-        say: "Going the other way, R m equals m times, e to the power R c over m, minus one."
+        say:
+          en: "Going the other way, R m equals m times, e to the power R c over m, minus one."
+          hi: "उलटी दिशा में, R m बराबर है m गुणा, e की घात R c बटा m, घटा एक।"
       - latex: 'R_m = \val{ex4_2.m|int}\left(e^{\val{ex4_2.Rc|num:2}/\val{ex4_2.m|int}} - 1\right) = \val{ex4_2.Rm|pct:2}'
-        say: "With R c at {ex4_2.Rc|pct:0} and m equal to {ex4_2.m|int}, R m is {ex4_2.Rm|pct:2}."
+        say:
+          en: "With R c at {ex4_2.Rc|pct:0} and m equal to {ex4_2.m|int}, R m is {ex4_2.Rm|pct:2}."
+          hi: "R c {ex4_2.Rc|pct:0} और m {ex4_2.m|int} हो, तो R m होता है {ex4_2.Rm|pct:2}।"
       - latex: '\text{Quarterly interest} = \val{ex4_2.principal|money:0} \times \frac{\val{ex4_2.Rm|num:6}}{\val{ex4_2.m|int}} = \val{ex4_2.payment|money:2}'
-        say: "So on a {ex4_2.principal|money:0} loan, each quarterly interest payment is {ex4_2.payment|money:2}."
+        say:
+          en: "So on a {ex4_2.principal|money:0} loan, each quarterly interest payment is {ex4_2.payment|money:2}."
+          hi: "तो {ex4_2.principal|money:0} के loan पर हर तिमाही का ब्याज भुगतान {ex4_2.payment|money:2} है।"
 
 tables:
   - id: t4_1
     label: "Table 4.1"
     source: hull_4_2
-    columns: ["Compounding", "Value of {t4_1.A|money:0} after {t4_1.n|int} year"]
+    columns:
+      - { en: "Compounding", hi: "Compounding" }
+      - { en: "Value of {t4_1.A|money:0} after {t4_1.n|int} year", hi: "{t4_1.n|int} वर्ष बाद {t4_1.A|money:0} का मूल्य" }
     rows:
       - ["Annual (m = 1)",      "{t4_1.annual|money:2}"]
       - ["Semiannual (m = 2)",  "{t4_1.semiannual|money:2}"]
@@ -158,35 +195,49 @@ tables:
 sections:
   - id: s4_2
     number: "4.2"
-    title: "Measuring interest rates"
+    title: { en: "Measuring interest rates", hi: "ब्याज दरों का मापन" }
     scenes:
       - id: s4_2_roadmap
         template: roadmap
         sources: [hull_4_1, hull_4_3]
         props:
           items:
-            - { id: prev, label: "4.1 Types of rates", state: done }
-            - { id: now,  label: "4.2 Measuring interest rates", state: current }
-            - { id: next, label: "4.3 Zero rates", state: upcoming }
+            - { id: prev, state: done,     label: { en: "4.1 Types of rates", hi: "4.1 दरों के प्रकार" } }
+            - { id: now,  state: current,  label: { en: "4.2 Measuring interest rates", hi: "4.2 ब्याज दरों का मापन" } }
+            - { id: next, state: upcoming, label: { en: "4.3 Zero rates", hi: "4.3 Zero rates" } }
         narration:
-          - say: "In the last section we met the main kinds of interest rates that markets quote."
+          - say:
+              en: "In the last section we met the main kinds of interest rates that markets quote."
+              hi: "पिछले section में हमने बाज़ार में quote होने वाली मुख्य ब्याज दरों को देखा।"
           - cue: now
-          - say: "Now we ask a more basic question. When someone quotes a rate, what exactly does that number mean?"
+          - say:
+              en: "Now we ask a more basic question. When someone quotes a rate, what exactly does that number mean?"
+              hi: "अब एक बुनियादी सवाल। जब कोई दर quote करता है, तो उस संख्या का असल मतलब क्या है?"
           - cue: next
-          - say: "Getting this right is what makes the zero rates of the next section possible."
+          - say:
+              en: "Getting this right is what makes the zero rates of the next section possible."
+              hi: "यही समझ अगले section के zero rates की नींव है।"
 
       - id: s4_2_hook
         template: concept_card
         sources: [hull_4_2]
         props:
-          question: { id: q, text: "Is {t4_1.R|pct:0} a year always {t4_1.R|pct:0}?" }
-          answer:   { id: a, text: "Only once you know how often interest is added." }
+          question:
+            id: q
+            text: { en: "Is {t4_1.R|pct:0} a year always {t4_1.R|pct:0}?", hi: "क्या साल का {t4_1.R|pct:0} हमेशा {t4_1.R|pct:0} ही होता है?" }
+          answer:
+            id: a
+            text: { en: "Only once you know how often interest is added.", hi: "यह इस पर निर्भर है कि ब्याज कितनी बार जुड़ता है।" }
         narration:
           - cue: q
-          - say: "Suppose a bank offers you {t4_1.R|pct:0} a year on {t4_1.A|money:0}. Is that the whole story?"
+          - say:
+              en: "Suppose a bank offers you {t4_1.R|pct:0} a year on {t4_1.A|money:0}. Is that the whole story?"
+              hi: "मान लीजिए bank आपको {t4_1.A|money:0} पर साल का {t4_1.R|pct:0} देता है। क्या बात यहीं पूरी हो जाती है?"
           - pause: 1200
           - cue: a
-          - say: "Not quite. The answer depends on how often the bank adds interest to your balance."
+          - say:
+              en: "Not quite. The answer depends on how often the bank adds interest to your balance."
+              hi: "पूरी तरह नहीं। जवाब इस पर निर्भर है कि bank आपके balance में ब्याज कितनी बार जोड़ता है।"
 
       - id: s4_2_table
         template: comparison_table
@@ -194,15 +245,25 @@ sections:
         defines: [comp_freq]
         props: { table: t4_1 }
         narration:
-          - say: "That 'how often' is called the [[comp_freq]], written m."
+          - say:
+              en: "That 'how often' is called the [[comp_freq]], written m."
+              hi: "इस 'कितनी बार' को [[comp_freq]] कहते हैं, और इसे m लिखते हैं।"
           - cue: t4_1.row1
-          - say: "If interest is added once a year, you end with {t4_1.annual|money:2}."
+          - say:
+              en: "If interest is added once a year, you end with {t4_1.annual|money:2}."
+              hi: "अगर ब्याज साल में एक बार जुड़े, तो आपके पास {t4_1.annual|money:2} होंगे।"
           - cue: t4_1.row2
-          - say: "Twice a year, the second half-year earns interest on the first half's interest. You end with {t4_1.semiannual|money:2}."
+          - say:
+              en: "Twice a year, the second half-year earns interest on the first half's interest. You end with {t4_1.semiannual|money:2}."
+              hi: "साल में दो बार जुड़े, तो दूसरी छमाही में पहली छमाही के ब्याज पर भी ब्याज मिलता है। आपके पास {t4_1.semiannual|money:2} होंगे।"
           - cue: t4_1.row3
-          - say: "Four times a year gives {t4_1.quarterly|money:2}."
+          - say:
+              en: "Four times a year gives {t4_1.quarterly|money:2}."
+              hi: "साल में चार बार जुड़े, तो {t4_1.quarterly|money:2}।"
           - cue: t4_1.row4
-          - say: "And if interest is added at every instant, you reach {t4_1.continuous|money:2}. Same quoted rate, different money."
+          - say:
+              en: "And if interest is added at every instant, you reach {t4_1.continuous|money:2}. Same quoted rate, different money."
+              hi: "और अगर ब्याज हर पल जुड़े, तो आप {t4_1.continuous|money:2} तक पहुँचते हैं। Quote की गई दर एक ही, पर पैसा अलग।"
 
       - id: s4_2_discrete
         template: formula_derivation
@@ -210,9 +271,13 @@ sections:
         defines: [principal, horizon, rate_m, terminal_value]
         props: { formula: eq4_1 }
         narration:
-          - say: "Let's write this down. Invest a [[principal]] A for an [[horizon|investment horizon]] of n years, at a quoted rate R m, compounded m times a year."
+          - say:
+              en: "Let's write this down. Invest a [[principal]] A for an [[horizon|investment horizon]] of n years, at a quoted rate R m, compounded m times a year."
+              hi: "इसे लिखकर देखते हैं। एक [[principal]] A को n वर्षों के [[horizon|investment horizon]] के लिए quoted दर R m पर निवेश कीजिए, जो साल में m बार compound होती है।"
           - cue: eq4_1.line1
-          - say: "Each period earns R m over m. There are m times n periods, so the [[terminal_value]] is A times one plus R m over m, to the power m n."
+          - say:
+              en: "Each period earns R m over m. There are m times n periods, so the [[terminal_value]] is A times one plus R m over m, to the power m n."
+              hi: "हर अवधि में R m बटा m मिलता है। कुल m गुणा n अवधियाँ हैं, इसलिए [[terminal_value]] है A गुणा, एक जमा R m बटा m, की घात m n।"
 
       - id: s4_2_continuous
         template: formula_derivation
@@ -220,10 +285,16 @@ sections:
         defines: [continuous_comp, rate_c, euler_e]
         props: { formula: eq4_2 }
         narration:
-          - say: "Now let m grow without limit: interest added every instant. This is [[continuous_comp]]."
+          - say:
+              en: "Now let m grow without limit: interest added every instant. This is [[continuous_comp]]."
+              hi: "अब m को असीमित रूप से बढ़ने दीजिए: ब्याज हर पल जुड़ता है। इसे [[continuous_comp]] कहते हैं।"
           - cue: eq4_2.line1
-          - say: "The power expression simplifies to A times e to the R c n, where e is the base of natural logarithms and R c is the continuously compounded rate."
-          - say: "Derivatives pricing uses this form almost everywhere, because exponentials are easy to combine over time."
+          - say:
+              en: "The power expression simplifies to A times e to the R c n, where e is the base of natural logarithms and R c is the continuously compounded rate."
+              hi: "तब यह expression बन जाता है A गुणा e की घात R c n, जहाँ e natural logarithm का आधार है और R c continuously compounded दर है।"
+          - say:
+              en: "Derivatives pricing uses this form almost everywhere, because exponentials are easy to combine over time."
+              hi: "Derivatives pricing में लगभग हर जगह यही रूप इस्तेमाल होता है, क्योंकि exponentials को समय के साथ जोड़ना आसान है।"
 
       - id: s4_2_ex4_1
         template: worked_example
@@ -231,51 +302,81 @@ sections:
         defines: [nat_log]
         props: { formula: eq4_3, calc: ex4_1 }
         narration:
-          - say: "How do we translate a rate quoted one way into the other? Set the two terminal values equal and solve, using the [[nat_log]]."
+          - say:
+              en: "How do we translate a rate quoted one way into the other? Set the two terminal values equal and solve, using the [[nat_log]]."
+              hi: "एक तरह से quote की गई दर को दूसरी तरह में कैसे बदलें? दोनों terminal values को बराबर रखिए और [[nat_log]] की मदद से हल कीजिए।"
           - cue: eq4_3.line1
-          - say: "This gives equation four point three."
+          - say:
+              en: "This gives equation {lit:4.3}."
+              hi: "इससे equation {lit:4.3} मिलता है।"
           - cue: eq4_3.line2
-          - say: "Take Example four point one: {ex4_1.Rm|pct:0} with semiannual compounding."
+          - say:
+              en: "Take Example {lit:4.1}: {ex4_1.Rm|pct:0} with semiannual compounding."
+              hi: "Example {lit:4.1} लीजिए: semiannual compounding के साथ {ex4_1.Rm|pct:0}।"
           - cue: eq4_3.line3
-          - say: "The equivalent continuous rate is {ex4_1.Rc|pct:3}. A little lower, because continuous compounding works harder on every dollar."
+          - say:
+              en: "The equivalent continuous rate is {ex4_1.Rc|pct:3}. A little lower, because continuous compounding works harder on every dollar."
+              hi: "बराबर continuous दर है {ex4_1.Rc|pct:3}। थोड़ी कम, क्योंकि continuous compounding हर डॉलर पर ज़्यादा तेज़ी से काम करती है।"
 
       - id: s4_2_ex4_2
         template: worked_example
         sources: [hull_4_2]
         props: { formula: eq4_4, calc: ex4_2 }
         narration:
-          - say: "The reverse conversion is just as useful. A lender quotes {ex4_2.Rc|pct:0} continuously compounded, but you pay interest quarterly."
+          - say:
+              en: "The reverse conversion is just as useful. A lender quotes {ex4_2.Rc|pct:0} continuously compounded, but you pay interest quarterly."
+              hi: "उलटा बदलाव भी उतना ही काम का है। एक lender {ex4_2.Rc|pct:0} continuously compounded quote करता है, पर आप ब्याज हर तिमाही चुकाते हैं।"
           - cue: eq4_4.line1
-          - say: "Rearranging gives equation four point four."
+          - say:
+              en: "Rearranging gives equation {lit:4.4}."
+              hi: "Equation को पलटने से equation {lit:4.4} मिलता है।"
           - cue: eq4_4.line2
-          - say: "The equivalent quarterly-compounded rate is {ex4_2.Rm|pct:2} per year."
+          - say:
+              en: "The equivalent quarterly-compounded rate is {ex4_2.Rm|pct:2} per year."
+              hi: "बराबर quarterly-compounded दर है {ex4_2.Rm|pct:2} प्रति वर्ष।"
           - cue: eq4_4.line3
-          - say: "Divide by four and apply it to the loan: each quarter you pay {ex4_2.payment|money:2} in interest."
+          - say:
+              en: "Divide by four and apply it to the loan: each quarter you pay {ex4_2.payment|money:2} in interest."
+              hi: "इसे चार से भाग देकर loan पर लगाइए: हर तिमाही आप {ex4_2.payment|money:2} ब्याज चुकाते हैं।"
 
       - id: s4_2_myth
         template: misconception_split
         sources: [hull_4_2]
         props:
-          myth:    { id: myth,    text: "The same percentage always earns the same money." }
-          reality: { id: reality, text: "{ex4_1.Rc|pct:3} continuous equals {ex4_1.Rm|pct:0} semiannual." }
+          myth:
+            id: myth
+            text: { en: "The same percentage always earns the same money.", hi: "एक ही प्रतिशत हमेशा उतना ही पैसा कमाता है।" }
+          reality:
+            id: reality
+            text: { en: "{ex4_1.Rc|pct:3} continuous equals {ex4_1.Rm|pct:0} semiannual.", hi: "{ex4_1.Rc|pct:3} continuous = {ex4_1.Rm|pct:0} semiannual।" }
         narration:
           - cue: myth
-          - say: "A common trap: thinking the same percentage always means the same money."
+          - say:
+              en: "A common trap: thinking the same percentage always means the same money."
+              hi: "एक आम गलतफ़हमी: यह मान लेना कि एक ही प्रतिशत का मतलब हमेशा उतना ही पैसा है।"
           - cue: reality
-          - say: "To match a semiannual rate of {ex4_1.Rm|pct:0}, a continuous rate only needs to be {ex4_1.Rc|pct:3}. Always ask which compounding a rate uses."
+          - say:
+              en: "To match a semiannual rate of {ex4_1.Rm|pct:0}, a continuous rate only needs to be {ex4_1.Rc|pct:3}. Always ask which compounding a rate uses."
+              hi: "{ex4_1.Rm|pct:0} की semiannual दर की बराबरी के लिए continuous दर का सिर्फ़ {ex4_1.Rc|pct:3} होना काफ़ी है। हमेशा पूछिए कि दर किस compounding में है।"
 
       - id: s4_2_recap
         template: recap
         sources: [hull_4_2, hull_4_3]
         props:
           points:
-            - { id: p1, text: "A rate is incomplete without its compounding frequency m." }
-            - { id: p2, text: "Continuous compounding:", latex: '\text{TV} = A\,e^{R_c n}' }
-            - { id: p3, text: "Convert between conventions:", latex: 'R_c = m\ln\left(1 + \tfrac{R_m}{m}\right) \quad R_m = m\left(e^{R_c/m} - 1\right)' }
+            - { id: p1, text: { en: "A rate is incomplete without its compounding frequency m.", hi: "Compounding frequency m के बिना कोई भी दर अधूरी है।" } }
+            - { id: p2, text: { en: "Continuous compounding:", hi: "Continuous compounding:" }, latex: '\text{TV} = A\,e^{R_c n}' }
+            - { id: p3, text: { en: "Convert between conventions:", hi: "Conventions के बीच बदलाव:" }, latex: 'R_c = m\ln\left(1 + \tfrac{R_m}{m}\right) \quad R_m = m\left(e^{R_c/m} - 1\right)' }
         narration:
           - cue: p1
-          - say: "To recap: a quoted rate means nothing until you know its compounding frequency."
+          - say:
+              en: "To recap: a quoted rate means nothing until you know its compounding frequency."
+              hi: "सार: कोई भी quoted दर तब तक अधूरी है जब तक उसकी compounding frequency पता न हो।"
           - cue: p2
-          - say: "Continuous compounding is the standard language of derivatives."
+          - say:
+              en: "Continuous compounding is the standard language of derivatives."
+              hi: "Continuous compounding, derivatives की मानक भाषा है।"
           - cue: p3
-          - say: "And the two conversion formulas let us move between conventions. Next, we use them to define zero rates."
+          - say:
+              en: "And the two conversion formulas let us move between conventions. Next, we use them to define zero rates."
+              hi: "और ये दो conversion formulas हमें conventions के बीच ले जाते हैं। आगे, इन्हीं से हम zero rates को परिभाषित करेंगे।"

@@ -18,6 +18,7 @@ Quality is mainly achieved **by construction** (see ARCHITECTURE §3). QA confir
 | Code | Severity | Check |
 | --- | --- | --- |
 | SCHEMA | BLOCKER | `lesson.yaml` matches `schemas/lesson.schema.json` and the template props schemas. |
+| I18N-MISSING | BLOCKER | Every per-language field has text for every language in `meta.languages`. |
 | ID-DUP / REF-UNKNOWN | BLOCKER | Unique ids; every `{calc.var}`, `\val{}`, `[[term]]`, cue target, source id and formula/table id resolves. |
 | CALC-EVAL | BLOCKER | Every expression evaluates; only allowed functions; no NaN/∞. |
 | CALC-MISMATCH | BLOCKER | `\|computed − expect\| ≤ tol`. |
@@ -49,6 +50,9 @@ Quality is mainly achieved **by construction** (see ARCHITECTURE §3). QA confir
 | Code | Severity | Check |
 | --- | --- | --- |
 | TTS-FAIL | BLOCKER | Every segment produced decodable audio longer than 0.3 s. |
+| VOICE-UNAVAILABLE | BLOCKER | The online voice could not be reached for an unfrozen segment. The message names the fallback (`--voice-fallback`). |
+| VOICE-MISSING | BLOCKER | `--offline` and a segment is not frozen yet. |
+| VOICE-MIXED | BLOCKER | A language's frozen segments come from more than one voice (no silent voice switching mid-chapter). |
 | TTS-RATE | HIGH | Measured words-per-minute per segment within 110–190 (catches skipped or garbled text). |
 | SILENCE | HIGH | No internal silence longer than 1.2 s except authored `pause`. |
 | LOUDNESS | HIGH | Narration −16 LUFS ±1, true peak ≤ −1 dBTP. |

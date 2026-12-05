@@ -58,14 +58,14 @@
         "targetMinutes": { "type": "number", "exclusiveMinimum": 0 },
         "voice": {
           "type": "object",
-          "description": "Per-language voice selection. Keys are language codes.",
+          "description": "Optional per-language override of config/voices.yaml. Keys are language codes. Avoid: changing voice re-synthesizes the whole language.",
           "propertyNames": { "$ref": "#/$defs/lang" },
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
             "required": ["provider", "voice"],
             "properties": {
-              "provider": { "enum": ["kokoro", "piper", "edge", "mock"] },
+              "provider": { "enum": ["kokoro", "edge", "indic-parler", "mock"] },
               "voice": { "type": "string" },
               "rate": { "type": "number", "minimum": 0.5, "maximum": 2 }
             }

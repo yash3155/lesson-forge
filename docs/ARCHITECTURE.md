@@ -16,7 +16,7 @@ Owner: main architect. Implementers: sub-agents (see `WORK_PACKAGES.md`). Change
 **Non-goals (v1).**
 
 - Researching or writing the lesson. The script comes from you (NotebookLM/Gemini + review). An optional *authoring assistant* (WP-12) converts the draft into `lesson.yaml`, but it lives **outside** the build path.
-- Avatar/talking-head video, music beds, Shorts. Shorts are post-production only, from an approved master.
+- Avatar/talking-head video. Music beds and Shorts are optional enhancements (`docs/ENHANCEMENTS.md`); Shorts are made only from an approved master.
 - Supporting every motion/3D skill pack. Optional modules come later, one at a time (see blueprint table).
 
 ## 2. Why the previous approach kept producing QA issues
@@ -41,7 +41,7 @@ Lessons from the donor project (`..\Video-Generator`, OpenLectern):
 - **P3 — Formulas and speech are data.** A formula is LaTeX lines (a derivation) plus an authored or derived *speakable* form for each line. On-screen text and spoken text are produced by two separate renderers from the same value. A lexicon maps acronyms and symbols to pronunciations per language.
 - **P4 — Timing is measured, never estimated.** Narration is split into **segments** at every cue. Each segment is synthesized separately, its real duration is measured, and the timeline is the sum of those durations. A cue therefore fires *exactly* when its segment starts, minus a configurable lead (default 150 ms), so visuals appear just before they are spoken. No word-timestamp guessing is required.
 - **P5 — Templates enforce their own limits.** Each scene template declares a typed props schema plus budgets: max lines, characters per line, formula width in em, table rows and columns, and minimum font px at 1080p. `check` measures text with the real pinned fonts and fails over-budget content. `prepare` confirms the layout with a DOM probe on real stills.
-- **P6 — Deterministic, offline build.** `check → package` never calls the network and never calls an LLM. Tool versions, fonts, browser, TTS model and voice files are pinned and checksummed in `toolchain.lock.json`. The same inputs and the same lock produce the same audio and the same frames, apart from encoder byte-level noise, which is checked via frame hashes.
+- **P6 — Deterministic, offline-first build.** `check → package` never calls an LLM. The only network use after `setup` is synthesizing *new or edited* segments with an online voice (Hindi, ADR-006). Every synthesized segment is then **frozen** into the project, so rebuilds are offline and the audio never changes underneath you. Tool versions, fonts, browser, TTS models and voice files are pinned and checksummed in `toolchain.lock.json`. The same inputs, the same frozen voice and the same lock produce the same frames, apart from encoder byte-level noise, which is checked via frame hashes.
 - **P7 — Bounded QA.** Most checks run statically, in milliseconds. Only a few check rendered media. Findings have a fixed severity. BLOCKER/HIGH must be fixed or **waived by a human** with a reason. Waivers are keyed by a finding fingerprint and persist across rebuilds. There is no automatic rewrite loop.
 - **P8 — Incremental by content hash.** Every derived artifact is cached under the hash of its exact inputs: text, voice, model hash, template version, theme and fonts. Editing one scene re-synthesizes and re-renders only that scene, then concatenates.
 
@@ -59,7 +59,8 @@ Lessons from the donor project (`..\Video-Generator`, OpenLectern):
             → build/ir/lesson.ir.json                               (Gate 1: static)
   [prepare] render "final-state" still per scene → DOM layout probe → contact sheet
             → script_preview.md (what will be spoken, per scene)   (Gate 2: layout)
-  [build]   per segment: TTS → wav (cached) → measure → loudness-normalize
+  [build]   voice stage: per segment & language → frozen wav? reuse : synthesize + freeze (voice.lock.json)
+            → measure → loudness-normalize → (optional) word alignment
             → timeline.json (frame-exact) → per-scene render (cached) → concat
             → narration track mix → mux → captions (from text, timed by segments)
                                                                     (Gate 3: audio/media)
@@ -70,7 +71,7 @@ Lessons from the donor project (`..\Video-Generator`, OpenLectern):
 
 ## 5. Module boundaries (`src/`)
 
-TypeScript (Node ≥ 22) for orchestration and rendering. The speech engine is a small **Python sidecar**, pinned via `uv`, because the best offline multilingual TTS (Kokoro, including Hindi) and ASR (faster-whisper) are Python-native. The two runtimes talk through one JSON-over-stdio CLI contract, never through shared state.
+TypeScript (Node ≥ 22) for orchestration and rendering. The speech engine is a small **Python sidecar**, pinned via `uv`, because the chosen voices (Kokoro for English, `edge-tts` and Indic Parler-TTS for Hindi) and the ASR/alignment engine (faster-whisper) are Python-native. The two runtimes talk through one JSON-over-stdio CLI contract, never through shared state.
 
 | Module | Responsibility | Depends on |
 | --- | --- | --- |
@@ -78,13 +79,14 @@ TypeScript (Node ≥ 22) for orchestration and rendering. The speech engine is a
 | `lesson/` | YAML load (with source positions), Zod schema, reference resolver, IR compiler | core |
 | `math/` | calc evaluation (mathjs, fixed precision), expect/tolerance, KaTeX strict compile, placeholder substitution, number formatting (display + spoken, per locale) | core |
 | `speech/text/` | verbalizer: display text → spoken text (numbers, units, symbols, lexicon, LaTeX speakables) | math |
-| `speech/tts/` | provider interface; `kokoro` (sidecar, default), `piper` (sidecar), `edge` (optional, online, cache-only in build) | core |
+| `speech/tts/` | provider interface; `kokoro` (en, offline), `edge` (hi, online), `indic-parler` (hi, offline fallback), `mock`; **voice store** (frozen segments + `voice.lock.json`) | core |
 | `timeline/` | segments + measured durations → frame-exact timeline; captions; chapter markers | speech, lesson |
 | `render/` | renderer interface; `remotion` implementation; theme tokens; templates; KaTeX component; layout probe | lesson, timeline |
 | `media/` | ffmpeg/ffprobe wrappers: concat, mix, loudnorm, mux, probe, blackdetect/freezedetect, contact sheet | core |
 | `qa/` | check registry, gates, waivers, report (json/md), delta report | all |
 | `cli/` | `setup doctor check prepare build review package` | all |
-| `sidecar/` (Python) | `speech-sidecar synth|transcribe|info` | — |
+| `sidecar/` (Python) | `speech-sidecar synth|align|transcribe|info` | — |
+| `plugins/` | optional enhancements at fixed plugin points (`docs/ENHANCEMENTS.md`) | per point |
 
 Rule: modules only import "downward" in this table. `render/` never computes numbers, and `speech/` never reads YAML.
 
@@ -137,7 +139,7 @@ A scene picks one template. Anything that does not fit a template is a template 
 
 ### 6.5 Caching
 
-`cache/<kind>/<sha256>.<ext>`, where the key is the canonical JSON of the inputs plus the tool and model versions from `toolchain.lock.json`. Kinds include `tts`, `still`, `scene-video` and `katex`. The cache is safe to delete. The **audio cache can be archived with the project**, so a chapter rebuilt years later uses the identical voice even if the TTS model changes.
+`cache/<kind>/<sha256>.<ext>`, where the key is the canonical JSON of the inputs plus the tool and model versions from `toolchain.lock.json`. Kinds include `still`, `scene-video` and `katex`. The cache is safe to delete. **Voice audio is not cache:** it is frozen per project in `voice/<lang>/` with `voice.lock.json` (ADR-006), so a chapter rebuilt years later uses the identical voice even if the TTS model or online service changes.
 
 ### 6.6 Rendering and assembly
 
@@ -145,12 +147,13 @@ A scene picks one template. Anything that does not fit a template is a template 
 - Mix the narration track separately as one continuous WAV, normalized to −16 LUFS integrated and ≤ −1 dBTP, then mux it once. This avoids audio pops at scene joins.
 - Output: H.264 High, yuv420p, 1920×1080, 30 fps, AAC 48 kHz stereo, faststart.
 
-## 7. Multilingual
+## 7. Multilingual: English + Hindi (ADR-012)
 
-- A lesson can have per-language `say`/display overrides (`say: { en: "...", hi: "..." }`). Calcs, formulas and cues are shared, so teaching depth is structurally identical.
-- Number and unit verbalization, lexicon and fonts are defined per locale. Hindi uses Noto Sans Devanagari.
-- Each language variant is a separate full-length build that shares the visual cache except for text-bearing scenes.
+- Every lesson ships in **en and hi**. Narrated and on-screen prose is a per-language map (`say: { en: "...", hi: "..." }`). Calcs, formulas, LaTeX, cues and visuals are shared, so the teaching depth is structurally identical. A missing translation is a BLOCKER.
+- Hindi narration keeps standard English finance terms in English (Hinglish, as finance is taught in India). Spoken numbers use Hindi words; on-screen digits stay 0–9.
+- Number and unit verbalization, lexicon (`config/lexicon/<lang>.yaml`), voice (`config/voices.yaml`) and fonts (Noto Sans Devanagari for hi) are defined per locale.
+- Each language is a separate full-length build. Text-free visuals share the render cache.
 
-## 8. Extension points (later, optional)
+## 8. Enhancements
 
-Each item is behind an interface and off by default: Three.js scene template, Whisper ASR back-check, OCR check, alternative renderer (HyperFrames or Motion Canvas), Shorts cutter, a yt-dlp asset adapter for licensed media only, and editor integration. See the blueprint's tool table in `docs/reference/`.
+The image's tools, plus better alternatives, plug in at fixed plugin points. Highest-impact first: formula morphing, annotation layer, animated charts, scene transitions, word-level alignment, and audio polish. 3D, Shorts and the alternative renderer come later. All of them are optional, pinned and individually QA'd. See `docs/ENHANCEMENTS.md`.

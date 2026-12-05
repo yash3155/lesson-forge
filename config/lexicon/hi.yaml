@@ -1,0 +1,15 @@
+# Pronunciation lexicon (Hindi narration). Applied to SPOKEN text only.
+# English finance terms stay in Latin script (ADR-012); entries here only fix acronyms and symbols
+# that the Hindi voice would otherwise read wrongly.
+LIBOR: "लाइबोर"
+SOFR: "सोफ़र"
+OIS: "O I S"
+FRA: "F R A"
+FRAs: "F R As"
+bp: "basis point"
+bps: "basis points"
+ln: "natural log"
+e.g.: "जैसे"
+i.e.: "यानी"
+vs.: "बनाम"
+p.a.: "प्रति वर्ष"

@@ -19,12 +19,13 @@ Everything else is fetched by `video setup` into `./.toolchain/` (git-ignored), 
 | Chrome Headless Shell | Remotion's `ensureBrowser()` at the pinned Remotion version | rendering |
 | ffmpeg + ffprobe | static binaries (pinned build, checksum) | assembly, probing, loudnorm |
 | `uv` | pinned release | creates `.toolchain/py` venv from `sidecar/uv.lock` |
-| Kokoro-82M ONNX model + voice packs | Hugging Face revision hash + checksum | default offline TTS (en, hi, …) |
-| espeak-ng data | pinned | Kokoro G2P for non-English languages |
-| faster-whisper model (optional) | revision hash + checksum | ASR back-check |
+| Kokoro-82M ONNX model + `af_heart` / `am_michael` voices | Hugging Face revision hash + checksum | English TTS (offline) |
+| `edge-tts` (Python package, exact version) | `sidecar/uv.lock` | Hindi TTS (online, used only for segments not yet frozen) |
+| Indic Parler-TTS (optional, about 3.8 GB) | revision hash + checksum | Offline Hindi fallback; `video setup --with hi-offline` |
+| faster-whisper `large-v3-turbo` (optional) | revision hash + checksum | Word alignment + ASR number check (E4); `video setup --with align` |
 | Fonts | npm `@fontsource/*` (Inter, JetBrains Mono, Noto Sans Devanagari) + KaTeX fonts | never system fonts |
 
-After `setup`, **every build command works with the network unplugged**. `video doctor` verifies this: it checks presence, versions and checksums, and makes a 1-second TTS plus a 1-frame render smoke test.
+After `setup`, **every build command works with the network unplugged** except for one case: voicing *new or edited* Hindi segments with the online voice. Once a segment is voiced it is frozen into the project (`voice/<lang>/`) and never needs the network again. `video build --offline` enforces this. `video doctor` checks presence, versions and checksums, and makes a 1-second TTS plus a 1-frame render smoke test.
 
 ## `toolchain.lock.json` (shape)
 
