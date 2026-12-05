@@ -12,3 +12,8 @@ coverage/
 projects/*/chapters/*/build/
 projects/*/chapters/*/output/
 projects/*/chapters/*/assets/generated/
+# Frozen voice is local (can be large); back it up with the library if you want. The example's voice IS committed.
+projects/*/chapters/*/voice/
+# In case the library or toolchain is pointed inside the repo
+library/
+.lesson-forge/

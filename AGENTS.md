@@ -13,11 +13,12 @@ You are implementing one work package (WP) of `lesson-forge`. The architect revi
 - **Never re-synthesize a frozen voice segment** and never mix voices within one language of a chapter.
 - **Exact dependency versions** (`save-exact`). Every new dependency is justified in `docs/BUILD_LOG.md` (why, license, size). Prefer MIT/Apache-2.0/BSD/ISC.
 - **Never modify user inputs**: `projects/**/inputs/**`, `projects/**/assets/user-provided/**`.
-- **Cross-platform:** use `node:path`, never hard-code `/` or `\`; spawn binaries from `.toolchain/` paths resolved by `src/core/paths.ts`; quote arguments with arrays, not shell strings.
+- **Cross-platform:** use `node:path`, never hard-code `/` or `\`; spawn binaries from the shared toolchain folder resolved by `src/core/paths.ts` (never from the repo, never from PATH); quote arguments with arrays, not shell strings.
 - **Determinism:** no `Date.now()`, `Math.random()` or locale-dependent formatting in anything that feeds a hash, a frame or an audio file.
 - **Numbers:** never format a number outside `src/math/format.ts`.
 - **Modules import only "downward"** (ARCHITECTURE §5).
-- **Copying from the donor** (`..\Video-Generator`): only files named in your WP; log each copy in `docs/DONOR_LOG.md`.
+- **Keep the repo small (ADR-014):** never commit downloads, models, `node_modules`, rendered media, frozen voice (except the example's) or generated prompt output other than `prompts/research/`. Large test assets → store hashes, not files.
+- **Copying from the donor** (`..\Video-Generator`, currently absent): optional; only files named in your WP; log each copy in `docs/DONOR_LOG.md`.
 
 ## Definition of done
 - `npm run check` (lint + typecheck + tests) passes.

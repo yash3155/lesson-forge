@@ -102,7 +102,7 @@ export interface Finding { code: string; severity: "BLOCKER" | "HIGH" | "MEDIUM"
 - **Accept:** M1 demo.
 
 ## WP-04 Speech sidecar, voices & voice freezing — *Neon*
-- **Build:** `sidecar/` (Python, `uv` project, locked): `speech-sidecar synth --json` (batch of segments → WAV 48 kHz mono + measured duration) and `info`. Providers exactly as in ADR-006 / `config/voices.yaml`: `kokoro` (en `af_heart`), `edge` (hi `hi-IN-SwaraNeural`, pinned `edge-tts`, retry with backoff), `indic-parler` (hi offline fallback, fixed speaker + seed; optional download), `mock`. Node `src/speech/tts/`: provider interface + **voice store**: `projects/<book>/chapters/<ch>/voice/<lang>/<sha>.wav` + `voice.lock.json`; frozen segments are never re-synthesized; findings VOICE-UNAVAILABLE / VOICE-MISSING (`--offline`).
+- **Build:** `sidecar/` (Python, `uv` project, locked): `speech-sidecar synth --json` (batch of segments → WAV 48 kHz mono + measured duration) and `info`. Providers exactly as in ADR-006 / `config/voices.yaml`: `kokoro` (en `af_heart`), `edge` (hi `hi-IN-SwaraNeural`, pinned `edge-tts`, retry with backoff), `indic-parler` (hi offline fallback, fixed speaker + seed; optional download), `mock`. Node `src/speech/tts/`: provider interface + **voice store**: `projects/<book>/chapters/<ch>/voice/<lang>/<sha>.<flac|mp3>` (native provider format, ADR-014) + `voice.lock.json`; frozen segments are never re-synthesized; findings VOICE-UNAVAILABLE / VOICE-MISSING (`--offline`).
 - **Accept:** synth of all sample segments in en (offline) and hi (online once); a second run makes **zero** provider calls; `--offline` passes after freezing; the mock provider gives deterministic durations for CI; switching `hi` to `indic-parler` works offline.
 - **Donor:** `..\Video-Generator\src\tts\` (Edge proxy handling, D-005/D-006/D-013).
 
@@ -133,15 +133,15 @@ export interface Finding { code: string; severity: "BLOCKER" | "HIGH" | "MEDIUM"
 - **Accept:** waived HIGH no longer blocks `package`; a changed-content waiver is annotated.
 
 ## WP-10 `video package` — *Sonnet*
-- **Build:** refuses on unwaived BLOCKER/HIGH; copies mp4, srt/vtt, `chapters.txt`, `sources.json` (from `sources` + per-scene usage), QA report into `output/`; writes a `manifest.json` with every input hash and the toolchain lock hash.
-- **Accept:** a re-run with no changes is a no-op; manifest reproduces the build.
+- **Build:** refuses on unwaived BLOCKER/HIGH; writes into the **common library** (ADR-014, ARCHITECTURE §9): `<library>/<book>/<chNN-slug>/<english|hindi>/` with `<book>_<chNN>_<slug>_<lang>.mp4`, `.srt`, `.vtt`, `chapters_<lang>.txt`, `thumbnail_<lang>.png`, `qa_report_<lang>.md`; chapter-level `sources.json` + `manifest.json` (every input hash, frozen-voice lock hash, toolchain lock hash); regenerates `<library>/index.md` and `<library>/<book>/index.md`; deletes build intermediates unless `build.keepIntermediates`.
+- **Accept:** packaging en then hi produces exactly the tree in ARCHITECTURE §9; a re-run with no changes is a no-op; the library path may be on another drive (absolute path, spaces in path).
 
 ## WP-11 Golden tests, CI, setup/bundle, container — *Sonnet*
-- **Build:** `video setup` (all downloads in TOOLCHAIN, checksums, proxy, `--bundle`/`--from`), golden render test of the sample (mock TTS for CI, Kokoro locally), GitHub Actions matrix (windows, macos, ubuntu), optional Dockerfile.
+- **Build:** `video setup` (all downloads in TOOLCHAIN into the shared toolchain folder **outside** the repo, including pointing Remotion's browser download there; checksums, proxy, `--with align|hi-offline`, `--bundle`/`--from`), golden render test of the sample (mock TTS for CI, Kokoro locally), GitHub Actions matrix (windows, macos, ubuntu), optional Dockerfile; a CI check that the git repo stays < 25 MB.
 - **Accept:** fresh clone → `npm ci && video setup && video build examples/... --offline` succeeds with the network disabled after setup (using the committed frozen voice of the sample for hi).
 
 ## WP-12 Authoring assistant (outside build path) — *Sonnet*
-- **Build:** `prompts/author_lesson.md`: a prompt that turns `inputs/draft_script.md` + `inputs/research_notes.md` + chapter map into a **bilingual** `authoring/lesson.yaml` (English first, then natural Hindi following ADR-012 conventions), iterating against `video check` until there are 0 BLOCKERs; `video import-map` converting `chapter_map.md` → `chapter-map.json`.
+- **Build:** `prompts/author_lesson.md`: a prompt that turns `inputs/draft_script.md` + `inputs/research_notes.md` (both produced with the prompt packs in `prompts/research/<book>/`, whose headings it can rely on) + chapter map into a **bilingual** `authoring/lesson.yaml`. It writes English first, then natural Hindi following ADR-012 conventions. Calcs take their `expect` values from the research notes' **Fact register**. It iterates against `video check` until there are 0 BLOCKERs; `video import-map` converts `chapter_map.md` → `chapter-map.json`.
 - **Accept:** produces a full Ch. 4 `lesson.yaml` (en + hi) from `projects/hull-9e/chapters/ch04/inputs/` that passes `video check`; the human-readable `script_preview.<lang>.md` files are reviewed by the product owner.
 
 ## WP-14 Word alignment, ASR number check, audio polish (E4, E7) — *Sonnet*

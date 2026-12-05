@@ -6,6 +6,7 @@ Format: context → decision → consequences. Status: **Accepted** unless marke
 - Context: The donor (`..\Video-Generator`) works but carries 49 checks, an LLM repair loop and 15 stages.
 - Decision: Start clean. Copy individual **files** from the donor only when a work package names them. Record each copy in `docs/DONOR_LOG.md` with the source path and the changes made.
 - Consequences: Smaller surface; proven pieces (Remotion conventions, ffmpeg wrappers, KaTeX setup, backslash lessons) are reused deliberately.
+- Update (5 Dec 2026): the donor folder is **no longer present** at `..\Video-Generator`. All specifications in this repository are self-contained. "Donor" lines in work packages are optional hints, used only if a copy of OpenLectern is available.
 
 ## ADR-002 Correct by construction over post-hoc QA
 - Decision: Numbers are computed, formulas are data, timing is measured and templates have budgets (ARCHITECTURE §3). QA confirms; it does not drive rewrites.
@@ -69,3 +70,12 @@ Format: context → decision → consequences. Status: **Accepted** unless marke
 
 ## ADR-013 Enhancement plugins are optional and stage-scoped
 - Decision: Third-party tools (including the 15 repositories from the reference image) integrate only through the plugin points in `docs/ENHANCEMENTS.md`. Each plugin is opt-in per chapter or per scene, pinned, and has its own QA. If a plugin is missing or fails, the core video still builds, without that enhancement and with a reported finding.
+
+## ADR-014 Storage: small repo, shared toolchain, one common video library
+- Decision:
+  - The **git repository** holds only source, docs, prompts, lessons and tiny fixtures (target < 25 MB).
+  - **Heavy downloads** (Chrome Headless Shell, ffmpeg, Python env, Kokoro/ASR/Indic models) go to a per-user toolchain folder **outside** the project (`paths.toolchain`, `LESSON_FORGE_HOME`), shared by all projects and never committed. `node_modules` stays in the project folder (required by Node) but is git-ignored.
+  - **Finished videos** go to one common library folder outside the project: `<library>/<book>/<chNN-slug>/<english|hindi>/`.
+  - **Frozen voice** is stored in the provider's native compressed format (Edge MP3 as received; Kokoro as FLAC 24 kHz) and git-ignored; it is resampled to 48 kHz only inside the throwaway `build/`.
+  - Build intermediates are deleted after a successful package (`build.keepIntermediates: false`); the render cache is capped (`build.maxCacheGB`).
+- Consequences: Cloning or backing up the project stays small. Re-running `video setup` on a new machine restores the toolchain. The library can live on any drive.

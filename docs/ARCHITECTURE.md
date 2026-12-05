@@ -66,7 +66,8 @@ Lessons from the donor project (`..\Video-Generator`, OpenLectern):
                                                                     (Gate 3: audio/media)
   [review]  ffprobe, black/freeze detect, A/V duration, optional ASR back-check, OCR
             → qa/report.json + report.md + contact sheet + waivers applied  (Gate 4)
-  [package] output/chapter_<lang>.mp4, .srt/.vtt, chapters.txt, sources.json, qa report
+  [package] <library>/<book>/<chNN-slug>/<english|hindi>/  video, captions, chapter markers, thumbnail, QA report
+            <library>/<book>/<chNN-slug>/  sources.json + manifest.json (shared by both languages)
 ```
 
 ## 5. Module boundaries (`src/`)
@@ -157,3 +158,35 @@ A scene picks one template. Anything that does not fit a template is a template 
 ## 8. Enhancements
 
 The image's tools, plus better alternatives, plug in at fixed plugin points. Highest-impact first: formula morphing, annotation layer, animated charts, scene transitions, word-level alignment, and audio polish. 3D, Shorts and the alternative renderer come later. All of them are optional, pinned and individually QA'd. See `docs/ENHANCEMENTS.md`.
+
+## 9. Where things live (ADR-014)
+
+```text
+lesson-forge/                               ← git repo, ≈ 20 MB
+  projects/<book>/chapter_map.md
+  projects/<book>/chapters/chNN/
+    inputs/       research_notes.md, draft_script.md   (from prompts/research/<book>/chNN-*.md)
+    authoring/    lesson.yaml                          (single source of truth, en + hi)
+    voice/        en/*.flac, hi/*.mp3, voice.lock.json (frozen narration; git-ignored)
+    build/        throwaway intermediates              (git-ignored, auto-cleaned)
+  prompts/research/<book>/chNN-<slug>.md      copy-paste NotebookLM / RAG prompt packs
+
+<toolchain>  (outside; e.g. %LOCALAPPDATA%\lesson-forge)  browser, ffmpeg, Python env, models
+
+<library>    (outside; default ~/Videos/lesson-forge-library) ← ONE common folder for all finished videos
+  index.md                                    all books
+  hull-9e/
+    index.md                                  chapter list, durations, both languages
+    ch04-interest-rates/
+      english/
+        hull-9e_ch04_interest-rates_en.mp4
+        hull-9e_ch04_interest-rates_en.srt / .vtt
+        chapters_en.txt  thumbnail_en.png  qa_report_en.md
+      hindi/
+        hull-9e_ch04_interest-rates_hi.mp4
+        hull-9e_ch04_interest-rates_hi.srt / .vtt
+        chapters_hi.txt  thumbnail_hi.png  qa_report_hi.md
+      sources.json   manifest.json            shared by both languages
+```
+
+File names repeat book, chapter and language, so a file stays identifiable when it is copied out of the library. Shorts and extras (E8, E9) go to `<language>/extras/`.

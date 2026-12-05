@@ -1,11 +1,24 @@
 # Project defaults. Per-book or per-chapter files may override any key.
+paths:
+  # Heavy downloads (browser, ffmpeg, Python env, voice/ASR models) live OUTSIDE the project folder,
+  # shared by all projects. Override with the LESSON_FORGE_HOME environment variable.
+  toolchain: "{userCache}/lesson-forge"     # Windows: %LOCALAPPDATA%\lesson-forge, macOS: ~/Library/Caches/lesson-forge, Linux: ~/.cache/lesson-forge
+  # One common folder for every finished video: <library>/<book>/<chapter>/<language>/
+  library: "~/Videos/lesson-forge-library"   # macOS users may prefer ~/Movies/lesson-forge-library
+library:
+  languageFolders: { en: english, hi: hindi }
+  fileStem: "{book}_{chapterFolder}_{chapterSlug}_{lang}"   # e.g. hull-9e_ch04_interest-rates_en
+build:
+  keepIntermediates: false   # `video package` deletes per-scene renders after a successful package
+  maxCacheGB: 5              # oldest still/scene cache entries are evicted beyond this
 video:
   width: 1920
   height: 1080
   fps: 30
   codec: h264
   pixelFormat: yuv420p
-  crf: 18
+  crf: 20                 # 18 = larger/sharper, 23 = smaller; text-and-diagram lessons look clean at 20
+  preset: slow
 audio:
   sampleRate: 48000
   channels: 2

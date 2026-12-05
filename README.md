@@ -13,14 +13,18 @@ Most "AI video" pipelines generate content and then run long lists of QA checks 
 ## User-facing flow
 
 ```text
-video setup                         # once per machine: download pinned toolchain (Chromium, TTS model, fonts…)
+# 0. Research (manual, once per chapter): open prompts/research/<book>/chNN-<slug>.md,
+#    paste its prompts into NotebookLM (or any RAG), save answers to projects/<book>/chapters/chNN/inputs/
+video setup                         # once per machine: download pinned toolchain OUTSIDE the project
 video doctor                        # verify toolchain + checksums, offline
-video check   <book> <chapter>      # static validation of lesson.yaml — no audio, no render (seconds)
+video check   <book> <chapter>      # static validation of lesson.yaml (en + hi) — no audio, no render (seconds)
 video prepare <book> <chapter>      # layout stills + storyboard preview + script preview (no audio)
-video build   <book> <chapter>      # TTS + timeline + render + mux (incremental, cached per scene)
+video build   <book> <chapter>      # voice (frozen) + timeline + render + mux, per language, incremental
 video review  <book> <chapter>      # one consolidated QA report + contact sheet
-video package <book> <chapter>      # final mp4, captions, chapter markers, source manifest
+video package <book> <chapter>      # → <library>/<book>/<chNN-slug>/english|hindi/
 ```
+
+All finished videos land in **one common library folder** (default `~/Videos/lesson-forge-library`), organised as book → chapter → `english` / `hindi`. The git repository stays around **20 MB**: Remotion's browser, ffmpeg, voice models and videos are downloaded or written **outside** the project (see `docs/TOOLCHAIN.md` → *Disk footprint*).
 
 No command silently runs past the stage you ask for.
 
@@ -42,5 +46,7 @@ No command silently runs past the stage you ask for.
 | `schemas/lesson.schema.json` | Contract for `lesson.yaml` (draft v1). |
 | `config/` | Defaults, voices (`voices.yaml`) and pronunciation lexicons (en, hi). |
 | `examples/` | Worked bilingual (en + hi) example lesson (Hull 9e §4.2), used as the first fixture. |
-| `projects/<book>/` | Real book/chapter workspaces (inputs → authoring → build → output). |
+| `projects/<book>/` | Real book/chapter workspaces (inputs → authoring → voice → build). |
+| `prompts/research/<book>/` | **Copy-paste NotebookLM / RAG prompt packs, one per chapter** (all 36 Hull chapters). |
+| `tools/gen_research_prompts.py` | Regenerates the prompt packs from any chapter map (stdlib Python). |
 | `AGENTS.md` | Rules every coding sub-agent must follow. |
