@@ -1,0 +1,17 @@
+# Pronunciation lexicon (English). Applied to SPOKEN text only; display text is unchanged.
+# Whole-word, case-sensitive matches. Glossary `say` fields take precedence for their terms.
+LIBOR: "lie-bore"
+SOFR: "so-fer"
+OIS: "O I S"
+FRA: "F R A"
+FRAs: "F R As"
+TED: "ted"
+BBA: "B B A"
+bp: "basis point"
+bps: "basis points"
+repo: "ree-poe"
+ln: "natural log"
+e.g.: "for example"
+i.e.: "that is"
+vs.: "versus"
+p.a.: "per annum"

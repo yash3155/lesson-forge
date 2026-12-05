@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lesson-forge.local/schemas/lesson.schema.json",
+  "title": "lesson-forge lesson v1 (draft)",
+  "description": "Single source of truth for one chapter video. Semantic rules (reference resolution, calc verification, term ordering, template budgets) are enforced by `video check`, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "meta", "sources", "glossary", "sections"],
+  "properties": {
+    "schema": { "const": "lesson-forge/lesson@1" },
+    "meta": { "$ref": "#/$defs/meta" },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+    "glossary": { "type": "array", "items": { "$ref": "#/$defs/glossaryEntry" } },
+    "calcs": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/calc" }
+    },
+    "formulas": { "type": "array", "items": { "$ref": "#/$defs/formula" } },
+    "tables": { "type": "array", "items": { "$ref": "#/$defs/table" } },
+    "sections": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/section" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 64 },
+    "varName": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "maxLength": 32 },
+    "lang": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+    "localizedText": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/lang" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "book", "languages"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "title": { "$ref": "#/$defs/localizedText" },
+        "book": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "chapter"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+            "title": { "type": "string" },
+            "edition": { "type": "integer", "minimum": 1 },
+            "chapter": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "languages": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/lang" } },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "default": "USD" },
+        "targetMinutes": { "type": "number", "exclusiveMinimum": 0 },
+        "voice": {
+          "type": "object",
+          "description": "Per-language voice selection. Keys are language codes.",
+          "propertyNames": { "$ref": "#/$defs/lang" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["provider", "voice"],
+            "properties": {
+              "provider": { "enum": ["kokoro", "piper", "edge", "mock"] },
+              "voice": { "type": "string" },
+              "rate": { "type": "number", "minimum": 0.5, "maximum": 2 }
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "ref"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["textbook", "external", "hypothetical"] },
+        "ref": { "type": "string", "minLength": 3 },
+        "url": { "type": "string", "format": "uri" },
+        "rights": { "type": "string" }
+      }
+    },
+    "glossaryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "term", "definition"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "term": { "$ref": "#/$defs/localizedText" },
+        "abbr": { "type": "string" },
+        "symbol": { "type": "string", "description": "LaTeX for the symbol, e.g. 'R_c'." },
+        "definition": { "$ref": "#/$defs/localizedText" },
+        "unit": { "$ref": "#/$defs/localizedText" },
+        "say": { "$ref": "#/$defs/localizedText" },
+        "source": { "$ref": "#/$defs/id" }
+      }
+    },
+    "calcInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "symbol": { "type": "string" }
+      }
+    },
+    "calcOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expr"],
+      "properties": {
+        "expr": { "type": "string", "minLength": 1 },
+        "expect": { "type": "number" },
+        "tol": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string" },
+        "symbol": { "type": "string" }
+      }
+    },
+    "calc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inputs", "outputs"],
+      "properties": {
+        "label": { "type": "string" },
+        "source": { "$ref": "#/$defs/id" },
+        "hypothetical": { "type": "boolean", "default": false },
+        "inputs": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/varName" },
+          "additionalProperties": { "$ref": "#/$defs/calcInput" }
+        },
+        "outputs": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/varName" },
+          "additionalProperties": { "$ref": "#/$defs/calcOutput" }
+        }
+      },
+      "if": { "properties": { "hypothetical": { "const": false } } },
+      "then": { "required": ["source"] }
+    },
+    "formula": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "lines"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "source": { "$ref": "#/$defs/id" },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["latex"],
+            "properties": {
+              "latex": { "type": "string", "minLength": 1 },
+              "say": { "$ref": "#/$defs/localizedText" },
+              "note": { "$ref": "#/$defs/localizedText" }
+            }
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "columns", "rows"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "source": { "$ref": "#/$defs/id" },
+        "columns": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/localizedText" } },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/localizedText" } }
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "number", "title", "scenes"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "number": { "type": "string", "pattern": "^[0-9A-Za-z]+(\\.[0-9A-Za-z]+)*$" },
+        "title": { "$ref": "#/$defs/localizedText" },
+        "scenes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/scene" } }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "template", "narration"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "template": {
+          "enum": [
+            "title_card",
+            "roadmap",
+            "concept_card",
+            "definition_card",
+            "formula_derivation",
+            "worked_example",
+            "comparison_table",
+            "line_chart",
+            "cashflow_timeline",
+            "misconception_split",
+            "recap"
+          ]
+        },
+        "title": { "$ref": "#/$defs/localizedText" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "defines": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "props": { "type": "object", "description": "Template-specific; validated by the template's Zod schema." },
+        "narration": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/narrationItem" } }
+      }
+    },
+    "cueTarget": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$" },
+    "narrationItem": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["say"],
+          "properties": { "say": { "$ref": "#/$defs/localizedText" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cue"],
+          "properties": {
+            "cue": {
+              "oneOf": [
+                { "$ref": "#/$defs/cueTarget" },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "maxProperties": 1,
+                  "properties": {
+                    "reveal": { "$ref": "#/$defs/cueTarget" },
+                    "highlight": { "$ref": "#/$defs/cueTarget" },
+                    "clear": { "$ref": "#/$defs/cueTarget" }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pause"],
+          "properties": { "pause": { "type": "integer", "minimum": 100, "maximum": 10000 } }
+        }
+      ]
+    }
+  }
+}

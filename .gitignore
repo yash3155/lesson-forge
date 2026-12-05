@@ -1,0 +1,14 @@
+node_modules/
+.toolchain/
+cache/
+build/
+dist/
+coverage/
+*.log
+.env
+.vs/
+.vscode/*
+!.vscode/extensions.json
+projects/*/chapters/*/build/
+projects/*/chapters/*/output/
+projects/*/chapters/*/assets/generated/

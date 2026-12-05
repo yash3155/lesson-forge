@@ -1,0 +1,34 @@
+# Project defaults. Per-book or per-chapter files may override any key.
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  codec: h264
+  pixelFormat: yuv420p
+  crf: 18
+audio:
+  sampleRate: 48000
+  channels: 2
+  loudnessLUFS: -16
+  truePeakDb: -1
+timing:
+  cueLeadMs: 150          # visual appears this long before its segment starts
+  segmentGapMs: 180       # natural breath between consecutive segments
+  sceneIntroMs: 400
+  sceneOutroMs: 600
+captions:
+  maxCharsPerLine: 42
+  maxLines: 2
+layout:
+  safeAreaPct: 5
+  minFormulaGlyphPx: 28
+qa:
+  paceMaxWordsPerSegment: 45
+  paceMaxWordsPerSentence: 35
+  ttsWpmRange: [110, 190]
+  maxInternalSilenceMs: 1200
+  asr:
+    enabled: false
+    maxWer: 0.08
+tts:
+  default: { provider: kokoro, voice: af_heart, rate: 1.0 }
