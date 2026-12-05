@@ -1,0 +1,28 @@
+schema: lesson-forge/lesson@1
+meta:
+  id: term-before-def
+  title: { en: "Test", hi: "परीक्षण" }
+  book: { id: hull-9e, chapter: 4 }
+  languages: [en, hi]
+sources:
+  - { id: s1, kind: textbook, ref: "Hull 9e, p. 1" }
+glossary:
+  - id: rate_m
+    term: "rate m"
+    symbol: 'R_m'
+    definition: { en: "Quoted rate.", hi: "Quoted दर।" }
+    source: s1
+sections:
+  - id: sec1
+    number: "1.1"
+    title: { en: "Intro", hi: "परिचय" }
+    scenes:
+      - id: sc1
+        template: title_card
+        narration:
+          - say: { en: "We use [[rate_m]] here.", hi: "यहाँ [[rate_m]] का उपयोग है।" }
+      - id: sc2
+        template: title_card
+        defines: [rate_m]
+        narration:
+          - say: { en: "Now defined.", hi: "अब परिभाषित।" }

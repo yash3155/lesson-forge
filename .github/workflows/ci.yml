@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@v5
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: node bin/video.mjs doctor
+      - run: node bin/video.mjs check examples/hull-ch04-s4_2
+      - name: Verify repo size < 25 MB
+        shell: bash
+        run: |
+          SIZE_KB=$(du -sk --exclude=.git --exclude=node_modules --exclude=dist --exclude=sidecar/.venv . | cut -f1)
+          echo "Repo working tree size (excluding ignored dirs): ${SIZE_KB} KB"
+          test "$SIZE_KB" -lt 25600

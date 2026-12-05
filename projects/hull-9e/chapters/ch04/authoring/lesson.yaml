@@ -1,0 +1,1332 @@
+# Hull 9e, Chapter 4: Interest Rates — Full 10-Section Bilingual Lesson (en + hi)
+schema: lesson-forge/lesson@1
+
+meta:
+  id: hull-9e-ch04-interest-rates
+  title:
+    en: "Chapter 4: Interest Rates"
+    hi: "अध्याय 4: ब्याज दरें (Interest Rates)"
+  book: { id: hull-9e, title: "Options, Futures, and Other Derivatives", edition: 9, chapter: 4 }
+  languages: [en, hi]
+  currency: USD
+
+sources:
+  - { id: hull_4_1, kind: textbook, ref: "Hull 9e, §4.1, pp. 77–79" }
+  - { id: hull_4_2, kind: textbook, ref: "Hull 9e, §4.2, pp. 79–82" }
+  - { id: hull_4_3, kind: textbook, ref: "Hull 9e, §4.3, p. 82" }
+  - { id: hull_4_4, kind: textbook, ref: "Hull 9e, §4.4, pp. 82–84" }
+  - { id: hull_4_5, kind: textbook, ref: "Hull 9e, §4.5, pp. 84–86" }
+  - { id: hull_4_6, kind: textbook, ref: "Hull 9e, §4.6, pp. 86–88" }
+  - { id: hull_4_7, kind: textbook, ref: "Hull 9e, §4.7, pp. 88–91" }
+  - { id: hull_4_8, kind: textbook, ref: "Hull 9e, §4.8, pp. 91–95" }
+  - { id: hull_4_9, kind: textbook, ref: "Hull 9e, §4.9, pp. 95–96" }
+  - { id: hull_4_10, kind: textbook, ref: "Hull 9e, §4.10, pp. 96–98" }
+  - { id: nyfed_sofr, kind: external, ref: "Federal Reserve Bank of New York, SOFR definition and methodology", url: "https://www.newyorkfed.org/markets/reference-rates/sofr" }
+  - { id: usd_libor_transition, kind: external, ref: "U.S. federal banking agencies, Joint Statement on Completing the LIBOR Transition (2023)", url: "https://www.fdic.gov/news/financial-institution-letters/2023/fil23020.html" }
+
+glossary:
+  - id: basis_point
+    term: "basis point"
+    abbr: "bp"
+    definition:
+      en: "One hundredth of one percent (0.0001)."
+      hi: "एक प्रतिशत का सौवाँ हिस्सा (0.0001)।"
+    source: hull_4_1
+  - id: comp_freq
+    term: "compounding frequency"
+    symbol: 'm'
+    definition:
+      en: "How many times per year interest is added."
+      hi: "साल में कितनी बार ब्याज जोड़ा जाता है।"
+    source: hull_4_2
+  - id: compounding_years
+    term: "investment horizon"
+    symbol: 'n'
+    definition: { en: "The investment length in years in a compounding formula.", hi: "Compounding formula में निवेश की अवधि, वर्षों में।" }
+    source: hull_4_2
+  - id: rate_m
+    term: "m-compounded rate"
+    symbol: 'R_m'
+    definition:
+      en: "Annual rate compounded m times per year."
+      hi: "साल में m बार compound होने वाली वार्षिक दर।"
+    say: "R m"
+    source: hull_4_2
+  - id: rate_c
+    term: "continuously compounded rate"
+    symbol: 'R_c'
+    definition:
+      en: "Annual rate when interest compounds at every instant."
+      hi: "हर पल compound होने वाली वार्षिक दर।"
+    say: "R c"
+    source: hull_4_2
+  - id: nat_log
+    term: "natural logarithm"
+    abbr: "ln"
+    symbol: '\ln'
+    definition:
+      en: "Inverse of the exponential function."
+      hi: "Exponential फलन का उलटा।"
+    say: "natural log"
+    source: hull_4_2
+  - id: principal
+    term: "principal"
+    symbol: 'A'
+    definition:
+      en: "Initial amount invested."
+      hi: "शुरुआती निवेशित राशि।"
+    source: hull_4_3
+  - id: euler_e
+    term: "Euler's number"
+    symbol: 'e'
+    definition:
+      en: "Base of natural logarithms."
+      hi: "Natural logarithm का आधार।"
+    source: hull_4_3
+  - id: horizon
+    term: "maturity"
+    symbol: 'T'
+    definition:
+      en: "Time horizon in years."
+      hi: "वर्षों में अवधि।"
+    source: hull_4_3
+  - id: zero_rate
+    term: "zero rate"
+    symbol: 'R'
+    definition:
+      en: "Yield on a zero-coupon investment maturing at time T."
+      hi: "समय T पर परिपक्व होने वाले zero-coupon निवेश की दर।"
+    source: hull_4_3
+  - id: forward_rate
+    term: "forward rate"
+    symbol: 'R_F'
+    definition:
+      en: "Implied future rate between two maturities."
+      hi: "दो अवधियों के बीच निहित भविष्य की दर।"
+    say: "R F"
+    source: hull_4_6
+  - id: rate_1
+    term: "first zero rate"
+    symbol: 'R_1'
+    definition:
+      en: "Zero rate for maturity T1."
+      hi: "अवधि T1 के लिए zero rate।"
+    say: "R one"
+    source: hull_4_6
+  - id: rate_2
+    term: "second zero rate"
+    symbol: 'R_2'
+    definition:
+      en: "Zero rate for maturity T2."
+      hi: "अवधि T2 के लिए zero rate।"
+    say: "R two"
+    source: hull_4_6
+  - id: time_1
+    term: "first maturity"
+    symbol: 'T_1'
+    definition:
+      en: "Start time of the forward period."
+      hi: "Forward अवधि का शुरुआती समय।"
+    say: "T one"
+    source: hull_4_6
+  - id: time_2
+    term: "second maturity"
+    symbol: 'T_2'
+    definition:
+      en: "End time of the forward period."
+      hi: "Forward अवधि का अंतिम समय।"
+    say: "T two"
+    source: hull_4_6
+  - id: duration
+    term: "duration"
+    symbol: 'D'
+    definition:
+      en: "Weighted average time until bond cash flows."
+      hi: "Bond के cash flows तक का भारित औसत समय।"
+    source: hull_4_8
+  - id: bond_price
+    term: "bond price"
+    symbol: 'B'
+    definition:
+      en: "Present value of bond cash flows."
+      hi: "Bond के cash flows का वर्तमान मूल्य।"
+    source: hull_4_8
+  - id: yield_y
+    term: "yield"
+    symbol: 'y'
+    definition:
+      en: "Continuously compounded bond yield."
+      hi: "Bond की continuously compounded yield।"
+    source: hull_4_8
+  - id: convexity
+    term: "convexity"
+    symbol: 'C'
+    definition:
+      en: "Second-order curvature of bond price with respect to yield."
+      hi: "Yield के सापेक्ष bond price की दूसरी कोटि की वक्रता।"
+    source: hull_4_9
+  - id: credit_risk
+    term: "credit risk"
+    definition: { en: "The chance that a borrower will not make promised payments.", hi: "उधारकर्ता के वादा किए गए भुगतान न कर पाने की संभावना।" }
+    source: hull_4_1
+  - id: collateral
+    term: "collateral"
+    definition: { en: "An asset pledged to protect a lender if repayment fails.", hi: "भुगतान न होने पर lender की सुरक्षा के लिए गिरवी रखी संपत्ति।" }
+    source: hull_4_1
+  - id: treasury_rate
+    term: "Treasury yield"
+    definition: { en: "Yield on U.S. government debt; a benchmark, not a universal rate for every contract.", hi: "U.S. government debt की yield; benchmark, हर contract की सार्वभौमिक दर नहीं।" }
+    source: hull_4_1
+  - id: libor
+    term: "LIBOR"
+    definition: { en: "A historical unsecured term interbank benchmark discussed in the textbook.", hi: "पुस्तक में चर्चा किया गया ऐतिहासिक unsecured term interbank benchmark।" }
+    source: hull_4_1
+  - id: sofr
+    term: "SOFR"
+    definition: { en: "An overnight borrowing-cost measure backed by U.S. Treasury securities.", hi: "U.S. Treasury securities के बदले overnight borrowing cost का माप।" }
+    source: nyfed_sofr
+  - id: coupon_rate
+    term: "coupon rate"
+    symbol: 'c'
+    definition: { en: "The stated annual coupon divided by face value.", hi: "Face value से भाग दिया गया stated annual coupon।" }
+    source: hull_4_4
+  - id: yield_to_maturity
+    term: "yield to maturity"
+    symbol: 'y'
+    definition: { en: "One rate that equates all promised bond cash flows to its price.", hi: "वह एक दर जो bond के सभी वादित cash flows को उसकी कीमत के बराबर करती है।" }
+    source: hull_4_4
+  - id: par_yield
+    term: "par yield"
+    definition: { en: "The coupon rate that makes bond price equal face value.", hi: "वह coupon rate जिस पर bond price, face value के बराबर हो।" }
+    source: hull_4_4
+  - id: cashflow
+    term: "bond cash flow"
+    symbol: 'C_i'
+    definition: { en: "A coupon or principal payment at time t_i.", hi: "समय t_i पर coupon या principal का भुगतान।" }
+    source: hull_4_4
+  - id: face_value
+    term: "face value"
+    symbol: 'M'
+    definition: { en: "The principal repaid at bond maturity.", hi: "Bond maturity पर लौटाया जाने वाला principal।" }
+    source: hull_4_4
+  - id: payment_time
+    term: "payment time"
+    symbol: 't_i'
+    definition: { en: "The time in years when a bond cash flow is paid.", hi: "वर्षों में वह समय जब bond cash flow मिलता है।" }
+    source: hull_4_4
+  - id: final_payment_time
+    term: "final payment time"
+    symbol: 't_n'
+    definition: { en: "The time in years of the bond's final cash flow.", hi: "वर्षों में bond के अंतिम cash flow का समय।" }
+    source: hull_4_4
+  - id: cashflow_index
+    term: "cash-flow index"
+    symbol: 'i'
+    definition: { en: "An index identifying one dated cash flow in a sum.", hi: "योग में किसी तारीख़ वाले cash flow की पहचान करने वाला index।" }
+    source: hull_4_4
+  - id: final_discount_factor
+    term: "final discount factor"
+    symbol: 'd_T'
+    definition: { en: "Today's value of one unit paid at the final maturity T.", hi: "अंतिम maturity T पर मिलने वाली एक इकाई का आज का मूल्य।" }
+    source: hull_4_4
+  - id: final_coupon
+    term: "final coupon"
+    symbol: 'C_T'
+    definition: { en: "The coupon paid with principal on the bond's final date.", hi: "Bond की अंतिम तारीख़ पर principal के साथ दिया जाने वाला coupon।" }
+    source: hull_4_5
+  - id: bond_market_price
+    term: "market price"
+    symbol: 'P'
+    definition: { en: "The observed price paid for a bond today.", hi: "आज bond के लिए चुकाई गई देखी गई कीमत।" }
+    source: hull_4_5
+  - id: discount_factor
+    term: "discount factor"
+    symbol: 'd'
+    definition: { en: "Today's value of one unit received at a specified future date.", hi: "तय भविष्य की तारीख़ पर मिलने वाली एक इकाई का आज का मूल्य।" }
+    source: hull_4_3
+  - id: annuity_factor
+    term: "annuity factor"
+    symbol: 'A_c'
+    definition: { en: "The sum of discount factors on coupon dates.", hi: "Coupon dates के discount factors का योग।" }
+    source: hull_4_4
+  - id: notional
+    term: "notional principal"
+    symbol: 'L'
+    definition: { en: "A reference amount for calculating an FRA payment; it is not exchanged.", hi: "FRA भुगतान निकालने की संदर्भ राशि; इसका आदान-प्रदान नहीं होता।" }
+    source: hull_4_7
+  - id: fra_value
+    term: "FRA settlement value"
+    symbol: 'V'
+    definition: { en: "The value of the settlement payment from the rate difference.", hi: "दर के अंतर से निकले settlement payment का मूल्य।" }
+    source: hull_4_7
+  - id: fra_value_today
+    term: "FRA value today"
+    symbol: 'V_0'
+    definition: { en: "The present value today of the future FRA settlement.", hi: "भविष्य के FRA settlement का आज का present value।" }
+    source: hull_4_7
+  - id: fra
+    term: "Forward Rate Agreement"
+    abbr: "FRA"
+    definition: { en: "A contract that settles the difference between a fixed rate and a reference market rate for a future interest period.", hi: "भविष्य की ब्याज अवधि के लिए fixed rate और reference market rate के अंतर का settlement करने वाला contract।" }
+    source: hull_4_7
+  - id: contract_rate
+    term: "fixed contract rate"
+    symbol: 'R_K'
+    definition: { en: "The rate fixed in an FRA contract.", hi: "FRA contract में तय की गई दर।" }
+    source: hull_4_7
+  - id: market_rate
+    term: "realized market rate"
+    symbol: 'R_M'
+    definition: { en: "The floating rate observed when the FRA period begins.", hi: "FRA अवधि शुरू होने पर देखी गई floating rate।" }
+    source: hull_4_7
+  - id: accrual_period
+    term: "accrual period"
+    symbol: '\tau'
+    definition: { en: "The length of the interest period in years.", hi: "वर्षों में ब्याज अवधि की लंबाई।" }
+    source: hull_4_7
+  - id: expectations_theory
+    term: "Expectations Theory"
+    definition: { en: "A model relating long rates to expected future short rates.", hi: "Long rates को अपेक्षित future short rates से जोड़ने वाला model।" }
+    source: hull_4_10
+  - id: market_segmentation
+    term: "Market Segmentation Theory"
+    definition: { en: "A model emphasizing supply and demand within maturity groups.", hi: "Maturity groups के भीतर supply और demand पर ज़ोर देने वाला model।" }
+    source: hull_4_10
+  - id: liquidity_preference
+    term: "Liquidity Preference Theory"
+    definition: { en: "A model adding compensation for committing funds for longer.", hi: "लंबे समय के लिए धन देने पर अतिरिक्त compensation जोड़ने वाला model।" }
+    source: hull_4_10
+  - id: zero_rate_i
+    term: "zero rate at payment date"
+    symbol: 'R_i'
+    definition: { en: "The zero rate matching cash flow i's payment date.", hi: "Cash flow i की भुगतान तारीख़ से मेल खाने वाली zero rate।" }
+    source: hull_4_4
+  - id: zero_rate_n
+    term: "final-maturity zero rate"
+    symbol: 'R_n'
+    definition: { en: "The zero rate for the bond's final maturity.", hi: "Bond की अंतिम maturity की zero rate।" }
+    source: hull_4_4
+  - id: bootstrap_rate
+    term: "unknown final zero rate"
+    symbol: 'R_T'
+    definition: { en: "The zero rate being solved at the final cash-flow date.", hi: "अंतिम cash-flow तारीख़ पर हल की जा रही zero rate।" }
+    source: hull_4_5
+
+calcs:
+  t4_1:
+    label: "Hull Table 4.1: $100 at 10% for one year"
+    source: hull_4_2
+    inputs:
+      A: { value: 100, unit: USD }
+      R: { value: 0.10 }
+      n: { value: 1 }
+    outputs:
+      annual: { expr: "A * (1 + R)^n", expect: 110.00, tol: 0.005 }
+      semiannual: { expr: "A * (1 + R/2)^(2*n)", expect: 110.25, tol: 0.005 }
+      quarterly: { expr: "A * (1 + R/4)^(4*n)", expect: 110.38, tol: 0.005 }
+      continuous: { expr: "A * exp(R*n)", expect: 110.52, tol: 0.005 }
+  ex4_1:
+    label: "Example 4.1"
+    source: hull_4_2
+    inputs:
+      Rm: { value: 0.10 }
+      m:  { value: 2 }
+    outputs:
+      Rc: { expr: "m * log(1 + Rm / m)", expect: 0.09758, tol: 0.000005 }
+  ex4_2:
+    label: "Hull Example 4.2"
+    source: hull_4_2
+    inputs:
+      Rc: { value: 0.08 }
+      m: { value: 4 }
+      principal: { value: 1000, unit: USD }
+    outputs:
+      Rm: { expr: "m * (exp(Rc/m) - 1)", expect: 0.080805, tol: 0.00001 }
+      payment: { expr: "principal * Rm/m", expect: 20.20, tol: 0.005, unit: USD }
+  ex4_3_zero:
+    label: "Section 4.3 Zero Rate"
+    source: hull_4_3
+    inputs:
+      A: { value: 100, unit: USD }
+      R: { value: 0.05 }
+      T: { value: 5 }
+    outputs:
+      FV: { expr: "A * exp(R * T)", expect: 128.40, tol: 0.005, unit: USD }
+  ex_fwd:
+    label: "Section 4.6 Forward Rate"
+    source: hull_4_6
+    inputs:
+      R1: { value: 0.03 }
+      T1: { value: 1 }
+      R2: { value: 0.04 }
+      T2: { value: 2 }
+    outputs:
+      RF: { expr: "(R2 * T2 - R1 * T1) / (T2 - T1)", expect: 0.05, tol: 0.0001 }
+  ex4_4:
+    label: "Hull Table 4.2: two-year coupon bond"
+    source: hull_4_4
+    inputs:
+      c: { value: 3, unit: USD }
+      M: { value: 100, unit: USD }
+      r05: { value: 0.05 }
+      r1: { value: 0.058 }
+      r15: { value: 0.064 }
+      r2: { value: 0.068 }
+    outputs:
+      pv05: { expr: "c * exp(-r05 * 0.5)", expect: 2.9259, tol: 0.001 }
+      pv1: { expr: "c * exp(-r1)", expect: 2.8310, tol: 0.001 }
+      pv15: { expr: "c * exp(-r15 * 1.5)", expect: 2.7254, tol: 0.001 }
+      pv2: { expr: "(M + c) * exp(-r2 * 2)", expect: 89.903, tol: 0.01 }
+      price: { expr: "pv05 + pv1 + pv15 + pv2", expect: 98.39, tol: 0.01, unit: USD }
+      annuity: { expr: "exp(-r05*0.5) + exp(-r1) + exp(-r15*1.5) + exp(-r2*2)", expect: 3.70027, tol: 0.0001 }
+      par: { expr: "2*(M - M*exp(-r2*2))/(M*annuity)", expect: 0.0687, tol: 0.0001 }
+      yield: { expr: "6.76/100", expect: 0.0676, tol: 0.00005 }
+  boot4_5:
+    label: "Hull Tables 4.3 and 4.4: bootstrap"
+    source: hull_4_5
+    inputs:
+      p025: { value: 97.5 }
+      p05: { value: 94.9 }
+      p1: { value: 90 }
+      p15: { value: 96 }
+      p2: { value: 101.6 }
+    outputs:
+      r025: { expr: "log(100/p025)/0.25", expect: 0.10127, tol: 0.00001 }
+      r05: { expr: "log(100/p05)/0.5", expect: 0.10469, tol: 0.00001 }
+      r1: { expr: "log(100/p1)", expect: 0.10536, tol: 0.00001 }
+      r15: { expr: "-log((p15 - 4*exp(-r05*0.5) - 4*exp(-r1))/104)/1.5", expect: 0.10681, tol: 0.00002 }
+      r2: { expr: "-log((p2 - 6*exp(-r05*0.5) - 6*exp(-r1) - 6*exp(-r15*1.5))/106)/2", expect: 0.10808, tol: 0.00003 }
+  fwd3:
+    label: "Hull Table 4.5: year-three forward"
+    source: hull_4_6
+    inputs: { R1: { value: 0.04 }, T1: { value: 2 }, R2: { value: 0.046 }, T2: { value: 3 } }
+    outputs: { RF: { expr: "(R2*T2-R1*T1)/(T2-T1)", expect: 0.058, tol: 0.0001 } }
+  fwd4:
+    label: "Hull Table 4.5: year-four forward"
+    source: hull_4_6
+    inputs: { R1: { value: 0.046 }, T1: { value: 3 }, R2: { value: 0.05 }, T2: { value: 4 } }
+    outputs: { RF: { expr: "(R2*T2-R1*T1)/(T2-T1)", expect: 0.062, tol: 0.0001 } }
+  fwd5:
+    label: "Hull Table 4.5: year-five forward"
+    source: hull_4_6
+    inputs: { R1: { value: 0.05 }, T1: { value: 4 }, R2: { value: 0.053 }, T2: { value: 5 } }
+    outputs: { RF: { expr: "(R2*T2-R1*T1)/(T2-T1)", expect: 0.065, tol: 0.0001 } }
+  fra43:
+    label: "Hull Example 4.3: advance settlement"
+    source: hull_4_7
+    inputs: { L: { value: 100000000, unit: USD }, RK: { value: 0.04 }, RM: { value: 0.045 }, tau: { value: 0.25 } }
+    outputs:
+      endPay: { expr: "L*(RK-RM)*tau", expect: -125000, tol: 0.01, unit: USD }
+      startPay: { expr: "endPay/(1+RM*tau)", expect: -123609, tol: 1, unit: USD }
+  fra44:
+    label: "Hull Example 4.4: current FRA value"
+    source: hull_4_7
+    inputs: { L: { value: 100000000, unit: USD }, RK: { value: 0.058 }, RF: { value: 0.05 }, tau: { value: 0.5 }, R2: { value: 0.04 }, T2: { value: 2 } }
+    outputs: { value: { expr: "L*(RK-RF)*tau*exp(-R2*T2)", expect: 369200, tol: 50, unit: USD } }
+  dur48:
+    label: "Hull Example 4.5: duration"
+    source: hull_4_8
+    inputs: { y: { value: 0.12 } }
+    outputs:
+      pv1: { expr: "5*exp(-y*0.5)", expect: 4.709, tol: 0.001 }
+      pv2: { expr: "5*exp(-y)", expect: 4.435, tol: 0.001 }
+      pv3: { expr: "5*exp(-y*1.5)", expect: 4.176, tol: 0.001 }
+      pv4: { expr: "5*exp(-y*2)", expect: 3.933, tol: 0.001 }
+      pv5: { expr: "5*exp(-y*2.5)", expect: 3.704, tol: 0.001 }
+      pv6: { expr: "105*exp(-y*3)", expect: 73.256, tol: 0.002 }
+      B: { expr: "pv1+pv2+pv3+pv4+pv5+pv6", expect: 94.213, tol: 0.002, unit: USD }
+      D: { expr: "(0.5*pv1+pv2+1.5*pv3+2*pv4+2.5*pv5+3*pv6)/B", expect: 2.653, tol: 0.001 }
+      deltaB: { expr: "-B*D*0.001", expect: -0.250, tol: 0.002, unit: USD }
+      priceAfter: { expr: "B+deltaB", expect: 93.963, tol: 0.003, unit: USD }
+      semiY: { expr: "2*(exp(y/2)-1)", expect: 0.123673, tol: 0.00001 }
+      Dstar: { expr: "D/(1+semiY/2)", expect: 2.499, tol: 0.002 }
+  conv49:
+    label: "Hull bond: duration and convexity comparison"
+    source: hull_4_9
+    inputs: { y: { value: 0.12 }, dy: { value: 0.01 } }
+    outputs:
+      pv1: { expr: "5*exp(-y*0.5)", expect: 4.709, tol: 0.001 }
+      pv2: { expr: "5*exp(-y)", expect: 4.435, tol: 0.001 }
+      pv3: { expr: "5*exp(-y*1.5)", expect: 4.176, tol: 0.001 }
+      pv4: { expr: "5*exp(-y*2)", expect: 3.933, tol: 0.001 }
+      pv5: { expr: "5*exp(-y*2.5)", expect: 3.704, tol: 0.001 }
+      pv6: { expr: "105*exp(-y*3)", expect: 73.256, tol: 0.002 }
+      B: { expr: "pv1+pv2+pv3+pv4+pv5+pv6", expect: 94.213, tol: 0.002, unit: USD }
+      D: { expr: "(0.5*pv1+pv2+1.5*pv3+2*pv4+2.5*pv5+3*pv6)/B", expect: 2.653, tol: 0.001 }
+      C: { expr: "(0.25*pv1+pv2+2.25*pv3+4*pv4+6.25*pv5+9*pv6)/B", expect: 7.57, tol: 0.01 }
+      linearPrice: { expr: "B*(1-D*dy)", expect: 91.714, tol: 0.01, unit: USD }
+      curvedPrice: { expr: "B*(1-D*dy+0.5*C*dy^2)", expect: 91.749, tol: 0.01, unit: USD }
+      fullPrice: { expr: "5*exp(-0.13*0.5)+5*exp(-0.13)+5*exp(-0.13*1.5)+5*exp(-0.13*2)+5*exp(-0.13*2.5)+105*exp(-0.13*3)", expect: 91.749, tol: 0.01, unit: USD }
+
+formulas:
+  - id: eq_rc
+    label: "Equation 4.3"
+    source: hull_4_2
+    lines:
+      - latex: 'R_c = m \ln\left(1 + \frac{R_m}{m}\right)'
+        say:
+          en: "R c equals m times the natural log of one plus R m over m."
+          hi: "R c बराबर है m गुणा, एक जमा R m बटा m का natural log।"
+      - latex: 'R_c = \val{ex4_1.Rc|num:5} = \val{ex4_1.Rc|pct:3}'
+        say:
+          en: "For Example {lit:4.1}, R c equals {ex4_1.Rc|pct:3}."
+          hi: "Example {lit:4.1} के लिए R c आता है {ex4_1.Rc|pct:3}।"
+  - id: eq_zero
+    label: "Zero Rate Growth"
+    source: hull_4_3
+    lines:
+      - latex: 'A\,e^{R T} = \val{ex4_3_zero.FV|money:2}'
+        say:
+          en: "A times e to the R T equals {ex4_3_zero.FV|money:2}."
+          hi: "A गुणा e की घात R T बराबर है {ex4_3_zero.FV|money:2}।"
+  - id: eq_fwd
+    label: "Equation 4.5"
+    source: hull_4_6
+    lines:
+      - latex: 'R_F = \frac{R_2 T_2 - R_1 T_1}{T_2 - T_1}'
+        say:
+          en: "The forward rate R F equals R two T two minus R one T one over T two minus T one."
+          hi: "Forward दर R F बराबर है R two T two घटा R one T one बटा T two घटा T one।"
+      - latex: 'R_F = \val{ex_fwd.RF|pct:1}'
+        say:
+          en: "With our inputs, R F equals {ex_fwd.RF|pct:1}."
+          hi: "इन मानों के साथ R F बराबर है {ex_fwd.RF|pct:1}।"
+  - id: eq_dur
+    label: "Duration Approximation"
+    source: hull_4_8
+    lines:
+      - latex: '\frac{\Delta B}{B} = -D\,\Delta y'
+        say:
+          en: "The fractional bond price change equals minus duration times delta y."
+          hi: "Bond price में प्रतिशत बदलाव बराबर है घटा duration गुणा delta y।"
+  - id: eq_conv
+    label: "Convexity Taylor Expansion"
+    source: hull_4_9
+    lines:
+      - latex: '\frac{\Delta B}{B} = -D\,\Delta y + \frac{1}{2} C (\Delta y)^2'
+        say:
+          en: "Adding convexity gives minus D delta y plus one half C delta y squared."
+          hi: "Convexity जोड़ने पर मिलता है घटा D delta y जमा आधा C delta y वर्ग।"
+  - id: eq_discrete
+    label: "Equation 4.1: discrete compounding"
+    source: hull_4_2
+    lines:
+      - latex: 'A\left(1+\frac{R_m}{m}\right)^{mn}'
+        say: { en: "The ending amount is A times one plus the rate per period, raised to the total number of periods.", hi: "अंत की राशि A गुणा प्रति अवधि की दर में एक जोड़कर, कुल अवधियों की घात है।" }
+  - id: eq_cont
+    label: "Equation 4.2: continuous compounding"
+    source: hull_4_2
+    lines:
+      - latex: 'A e^{R_c n}'
+        say: { en: "With continuous compounding, the ending amount is A times e to the power R c n.", hi: "Continuous compounding में अंत की राशि A गुणा e की घात R c n है।" }
+  - id: eq_rm
+    label: "Equation 4.4: convert to a discrete quote"
+    source: hull_4_2
+    lines:
+      - latex: 'R_m=m\left(e^{R_c/m}-1\right)'
+        say: { en: "Solve the equal-growth equation for the annual rate quoted with m compounding periods.", hi: "समान growth वाली equation को m compounding periods के annual quote के लिए हल करें।" }
+      - latex: 'R_m=\val{ex4_2.Rm|pct:3}'
+        say: { en: "The equivalent annual quote is {ex4_2.Rm|pct:2}.", hi: "बराबर annual quote {ex4_2.Rm|pct:2} है।" }
+  - id: eq_bond
+    label: "Bond price from zero rates"
+    source: hull_4_4
+    lines:
+      - latex: 'B=\sum_i C_i e^{-R_i t_i}+M e^{-R_n t_n}'
+        say: { en: "Discount each coupon and principal payment at the zero rate for its payment date, then add the present values.", hi: "हर coupon और principal payment को उसकी भुगतान तारीख़ की zero rate से discount करके present values जोड़ें।" }
+      - latex: 'B=\val{ex4_4.price|money:2}'
+        say: { en: "The four cash flows together give {ex4_4.price|money:2}.", hi: "चारों cash flows मिलकर {ex4_4.price|money:2} देते हैं।" }
+  - id: eq_par
+    label: "Par coupon from the zero curve"
+    source: hull_4_4
+    lines:
+      - latex: 'c=\frac{2(1-d_T)}{A_c}'
+        say: { en: "The annual par coupon rate is twice one minus the final discount factor, divided by the sum of coupon-date discount factors.", hi: "Annual par coupon rate, अंतिम discount factor को एक से घटाकर दो गुणा करने और coupon-date discount factors के योग से भाग देने पर मिलती है।" }
+      - latex: 'c=\val{ex4_4.par|pct:2}'
+        say: { en: "For this curve, the annual par coupon rate is {ex4_4.par|pct:2}.", hi: "इस curve पर annual par coupon rate {ex4_4.par|pct:2} है।" }
+  - id: eq_boot
+    label: "Solve a final zero rate by bootstrapping"
+    source: hull_4_5
+    lines:
+      - latex: 'P=\sum_{i<T}C_i e^{-R_i t_i}+(C_T+M)e^{-R_T T}'
+        say: { en: "Known earlier zero rates price the earlier coupons; the final coupon and principal share the unknown final zero rate.", hi: "पहले की zero rates शुरुआती coupons की कीमत देती हैं; अंतिम coupon और principal पर वही अज्ञात अंतिम zero rate लागू होती है।" }
+      - latex: 'R_T=-\frac{1}{T}\ln\left(\frac{P-\sum_{i<T}C_i e^{-R_i t_i}}{C_T+M}\right)'
+        say: { en: "Subtract the known earlier coupon values and solve the remaining final coupon and principal for R T.", hi: "पहले के ज्ञात coupon values घटाकर बचे अंतिम coupon और principal से R T हल करें।" }
+  - id: eq_fra_pay
+    label: "Advance settlement of an FRA"
+    source: hull_4_7
+    lines:
+      - latex: 'V_{T_1}=\frac{L(R_K-R_M)\tau}{1+R_M\tau}'
+        say: { en: "The notional is not exchanged; the interest difference is settled at the start of the loan period.", hi: "Notional का आदान-प्रदान नहीं होता; loan अवधि शुरू होने पर ब्याज का अंतर settle होता है।" }
+      - latex: 'V_{T_1}=\val{fra43.startPay|money:0}'
+        say: { en: "For the fixed receiver in Example 4.3, the negative sign means that this side pays.", hi: "Example 4.3 में fixed receiver के लिए minus sign का अर्थ है कि यह पक्ष भुगतान करता है।" }
+  - id: eq_fra_value
+    label: "Value an FRA today"
+    source: hull_4_7
+    lines:
+      - latex: 'V_0=L(R_K-R_F)\tau e^{-R_2 T_2}'
+        say: { en: "Use today's forward rate for the future floating rate, then discount the difference back to today.", hi: "भविष्य की floating rate के लिए आज की forward rate लेकर अंतर को आज तक discount करें।" }
+      - latex: 'V_0=\val{fra44.value|money:0}'
+        say: { en: "Example 4.4 values the fixed-receiver position at {fra44.value|money:0}.", hi: "Example 4.4 में fixed-receiver position का मूल्य {fra44.value|money:0} है।" }
+  - id: eq_mod_dur
+    label: "Modified duration"
+    source: hull_4_8
+    lines:
+      - latex: 'D^*=\frac{D}{1+y/m}'
+        say: { en: "Modified duration adjusts Macaulay duration for a discretely compounded yield quote.", hi: "Modified duration, discrete compounding quote के लिए Macaulay duration को adjust करती है।" }
+      - latex: 'D^*=\val{dur48.Dstar|num:3}'
+        say: { en: "For Hull's semiannual quote, modified duration is {dur48.Dstar|num:3}.", hi: "Hull के semiannual quote पर modified duration {dur48.Dstar|num:3} है।" }
+
+tables:
+  - id: t_rates
+    label: "Rates describe different markets"
+    source: hull_4_1
+    columns: [{ en: "Rate", hi: "दर" }, { en: "Market", hi: "Market" }, { en: "Key distinction", hi: "मुख्य अंतर" }]
+    rows:
+      - [{ en: "Treasury yield", hi: "Treasury yield" }, { en: "U.S. government debt", hi: "U.S. government debt" }, { en: "Not a universal derivatives rate", hi: "हर derivative की एकमात्र दर नहीं" }]
+      - [{ en: "Federal Funds", hi: "Federal Funds" }, { en: "Overnight unsecured bank lending", hi: "Overnight unsecured bank lending" }, { en: "Market rate, not the Fed target", hi: "Market rate, Fed target नहीं" }]
+      - [{ en: "Repo", hi: "Repo" }, { en: "Cash against securities", hi: "Securities के बदले cash" }, { en: "Secured by collateral", hi: "Collateral से secured" }]
+      - [{ en: "LIBOR (historical)", hi: "LIBOR (ऐतिहासिक)" }, { en: "Unsecured term interbank quote", hi: "Unsecured term interbank quote" }, { en: "USD panels ended in 2023", hi: "USD panels 2023 में समाप्त" }]
+      - [{ en: "SOFR", hi: "SOFR" }, { en: "Overnight Treasury-repo financing", hi: "Overnight Treasury-repo financing" }, { en: "Secured; not identical to LIBOR", hi: "Secured; LIBOR के समान नहीं" }]
+  - id: t_comp
+    label: "Same nominal quote, different ending value"
+    source: hull_4_2
+    columns: [{ en: "Convention", hi: "Convention" }, { en: "Periods per year", hi: "साल में periods" }, { en: "Value after one year", hi: "एक साल बाद मूल्य" }]
+    rows:
+      - [{ en: "Annual", hi: "Annual" }, "1", "{t4_1.annual|money:2}"]
+      - [{ en: "Semiannual", hi: "Semiannual" }, "2", "{t4_1.semiannual|money:2}"]
+      - [{ en: "Quarterly", hi: "Quarterly" }, "4", "{t4_1.quarterly|money:2}"]
+      - [{ en: "Continuous", hi: "Continuous" }, { en: "Limit", hi: "सीमा" }, "{t4_1.continuous|money:2}"]
+  - id: t_curve
+    label: "Hull Table 4.2: cash flows discounted at matching zero rates"
+    source: hull_4_4
+    columns: [{ en: "Payment date", hi: "भुगतान तारीख़" }, { en: "Zero rate", hi: "Zero rate" }, { en: "Cash flow", hi: "Cash flow" }, { en: "Present value", hi: "Present value" }]
+    rows:
+      - ["6 months", "5.0%", "$3.00", "{ex4_4.pv05|money:2}"]
+      - ["1 year", "5.8%", "$3.00", "{ex4_4.pv1|money:2}"]
+      - ["18 months", "6.4%", "$3.00", "{ex4_4.pv15|money:2}"]
+      - ["2 years", "6.8%", "$103.00", "{ex4_4.pv2|money:2}"]
+  - id: t_boot
+    label: "Hull Table 4.4: bootstrapped zero rates"
+    source: hull_4_5
+    columns: [{ en: "Maturity", hi: "Maturity" }, { en: "Instrument", hi: "Instrument" }, { en: "Zero rate", hi: "Zero rate" }]
+    rows:
+      - ["3 months", "Bill", "{boot4_5.r025|pct:3}"]
+      - ["6 months", "Bill", "{boot4_5.r05|pct:3}"]
+      - ["1 year", "Bill", "{boot4_5.r1|pct:3}"]
+      - ["18 months", "Coupon bond", "{boot4_5.r15|pct:3}"]
+      - ["2 years", "Coupon bond", "{boot4_5.r2|pct:3}"]
+  - id: t_fwd
+    label: "Hull Table 4.5: implied annual forward rates"
+    source: hull_4_6
+    columns: [{ en: "Future period", hi: "आगे की अवधि" }, { en: "Forward rate", hi: "Forward rate" }]
+    rows:
+      - ["Year 2", "{ex_fwd.RF|pct:1}"]
+      - ["Year 3", "{fwd3.RF|pct:1}"]
+      - ["Year 4", "{fwd4.RF|pct:1}"]
+      - ["Year 5", "{fwd5.RF|pct:1}"]
+  - id: t_theory
+    label: "Three explanations of the yield curve"
+    source: hull_4_10
+    columns: [{ en: "Model", hi: "Model" }, { en: "What it emphasizes", hi: "किस पर ज़ोर" }, { en: "Possible meaning of an upward curve", hi: "ऊपर जाती curve का अर्थ" }]
+    rows:
+      - [{ en: "Expectations", hi: "Expectations" }, { en: "Expected future short rates", hi: "Expected future short rates" }, { en: "Expected short rates are higher", hi: "Short rates बढ़ने की अपेक्षा" }]
+      - [{ en: "Market segmentation", hi: "Market segmentation" }, { en: "Supply and demand by maturity", hi: "Maturity के अनुसार supply और demand" }, { en: "Maturity groups differ", hi: "Maturity समूह अलग हैं" }]
+      - [{ en: "Liquidity preference", hi: "Liquidity preference" }, { en: "Expectations plus term compensation", hi: "Expectations और term compensation" }, { en: "A premium can lift long rates", hi: "Premium long rates बढ़ा सकता है" }]
+  - id: t_conv
+    label: "Same bond: duration, convexity, and full repricing"
+    source: hull_4_9
+    columns: [{ en: "Method", hi: "तरीका" }, { en: "Estimated price", hi: "अनुमानित कीमत" }]
+    rows:
+      - [{ en: "Duration only", hi: "केवल duration" }, "{conv49.linearPrice|money:2}"]
+      - [{ en: "Duration plus convexity", hi: "Duration और convexity" }, "{conv49.curvedPrice|money:2}"]
+      - [{ en: "Full repricing", hi: "पूरा repricing" }, "{conv49.fullPrice|money:2}"]
+
+sections:
+  - id: s4_1
+    number: "4.1"
+    title: { en: "Types of rates", hi: "ब्याज दरों के प्रकार" }
+    scenes:
+      - id: s4_1_intro
+        template: concept_card
+        sources: [hull_4_1]
+        defines: [basis_point, credit_risk, collateral]
+        props:
+          question:
+            id: q4_1
+            text: { en: "Why can two borrowers pay different rates?", hi: "दो borrowers अलग दरें क्यों चुका सकते हैं?" }
+          answer:
+            id: a4_1
+            text: { en: "A rate depends on the market, borrower, collateral, and payment terms.", hi: "दर market, borrower, collateral और भुगतान की शर्तों पर निर्भर करती है।" }
+        narration:
+          - cue: q4_1
+          - say:
+              en: "Imagine borrowing money for a year. The price depends on who borrows, what protects the lender, and how the contract works."
+              hi: "एक साल के लिए पैसे उधार लेने की कल्पना करें। कीमत इस पर निर्भर करती है कि कौन उधार लेता है, lender को क्या सुरक्षा है, और contract कैसे काम करता है।"
+          - cue: a4_1
+          - say:
+              en: "Credit risk is the chance of missed repayment. Collateral is an asset the lender can claim if repayment fails."
+              hi: "Credit risk भुगतान छूटने की संभावना है। Collateral वह संपत्ति है जिस पर भुगतान न होने पर lender दावा कर सकता है।"
+          - say:
+              en: "A secured loan and an unsecured loan can therefore carry different rates even when the time period is similar."
+              hi: "इसलिए secured और unsecured loan की दरें अलग हो सकती हैं, भले अवधि मिलती-जुलती हो।"
+
+      - id: s4_1_market_map
+        template: comparison_table
+        sources: [hull_4_1, nyfed_sofr, usd_libor_transition]
+        defines: [treasury_rate, libor, sofr]
+        props: { table: t_rates }
+        narration:
+          - cue: t_rates.row1
+          - say:
+              en: "Treasury yield describes government borrowing. It is a useful reference, but not a universal discount rate for every derivative."
+              hi: "Treasury yield सरकार के उधार की दर बताती है। यह उपयोगी reference है, लेकिन हर derivative की universal discount rate नहीं।"
+          - cue: t_rates.row2
+          - say:
+              en: "Federal Funds describes overnight unsecured lending between eligible banks. It is a market rate, not the Federal Reserve target range."
+              hi: "Federal Funds eligible banks के बीच overnight unsecured lending बताती है। यह market rate है, Federal Reserve की target range नहीं।"
+          - cue: t_rates.row3
+          - say:
+              en: "A repo is cash borrowed against securities. The security is collateral, so the loan is secured."
+              hi: "Repo में securities के बदले cash उधार लिया जाता है। Security collateral होती है, इसलिए loan secured है।"
+          - cue: t_rates.row4
+          - say:
+              en: "Hull uses LIBOR as a historical term interbank benchmark. United States dollar LIBOR panels ended in June two thousand twenty-three."
+              hi: "Hull LIBOR को ऐतिहासिक term interbank benchmark के रूप में इस्तेमाल करते हैं। U.S. dollar LIBOR panels जून दो हज़ार तेईस में समाप्त हुए।"
+          - cue: t_rates.row5
+          - say:
+              en: "SOFR measures overnight borrowing costs backed by Treasury securities. It is secured and overnight, so it is not simply LIBOR under a new name."
+              hi: "SOFR Treasury securities के बदले overnight borrowing cost मापता है। यह secured और overnight है, इसलिए केवल नए नाम वाला LIBOR नहीं।"
+          - say:
+              en: "The key question is always: which market, borrower, maturity, and contract does this rate describe?"
+              hi: "मुख्य सवाल हमेशा यही है: यह दर किस market, borrower, maturity और contract के बारे में है?"
+
+  - id: s4_2
+    number: "4.2"
+    title: { en: "Measuring interest rates", hi: "ब्याज दरों का मापन" }
+    scenes:
+      - id: s4_2_intro
+        template: concept_card
+        sources: [hull_4_2]
+        defines: [comp_freq, rate_m, rate_c]
+        props:
+          question:
+            id: q4_2
+            text: { en: "Why can the same quoted rate produce different amounts?", hi: "एक ही quoted rate से अलग अंतिम रकम क्यों मिल सकती है?" }
+          answer:
+            id: a4_2
+            text: { en: "The compounding convention changes how often interest earns interest.", hi: "Compounding convention बदलती है कि ब्याज कितनी बार आगे ब्याज कमाता है।" }
+        narration:
+          - cue: q4_2
+          - say:
+              en: "A rate quote is incomplete unless we know how often interest compounds. This matters when comparing deposits, loans, and bonds with different conventions."
+              hi: "Rate quote तब तक अधूरी है जब तक compounding की आवृत्ति न पता हो। अलग conventions वाले deposits, loans और bonds की तुलना में यह महत्वपूर्ण है।"
+          - cue: a4_2
+          - say:
+              en: "We will compare the same principal and annual quote under different conventions, then convert between them by matching the ending value."
+              hi: "हम एक ही principal और annual quote को अलग conventions में compare करेंगे, फिर ending value समान रखकर इनके बीच conversion करेंगे।"
+      - id: s4_2_rates
+        template: worked_example
+        sources: [hull_4_2]
+        defines: [comp_freq, rate_m, rate_c, nat_log]
+        props: { formula: eq_rc, calc: ex4_1 }
+        narration:
+          - cue: eq_rc.line1
+          - say:
+              en: "We first equate the ending amount under both conventions. The natural log then converts the m-times-a-year quote to a continuous rate."
+              hi: "पहले दोनों conventions में अंत की राशि बराबर रखते हैं। फिर natural log, साल में m बार वाली quote को continuous rate में बदलता है।"
+          - cue: eq_rc.line2
+          - say:
+              en: "In Example {lit:4.1}, {ex4_1.Rm|pct:0} semiannual equals {ex4_1.Rc|pct:3} continuous."
+              hi: "Example {lit:4.1} में {ex4_1.Rm|pct:0} semiannual बराबर है {ex4_1.Rc|pct:3} continuous के।"
+          - say:
+              en: "These rates look different because their conventions differ; they produce the same growth over the same period."
+              hi: "ये rates अलग दिखती हैं क्योंकि conventions अलग हैं; समान अवधि में इनसे growth समान होती है।"
+      - id: s4_2_compounding_table
+        template: comparison_table
+        sources: [hull_4_2]
+        defines: [principal, comp_freq, rate_m]
+        props: { table: t_comp }
+        narration:
+          - cue: t_comp.row1
+          - say:
+              en: "Hull compares the same one-hundred-dollar principal at ten percent for one year. Annual compounding ends at {t4_1.annual|money:2}."
+              hi: "Hull एक ही one-hundred-dollar principal को ten percent पर एक साल के लिए compare करते हैं। Annual compounding पर अंत में {t4_1.annual|money:2} मिलते हैं।"
+          - cue: t_comp.row2
+          - say:
+              en: "With semiannual compounding, the first interest payment also earns interest in the second half. The ending value is {t4_1.semiannual|money:2}."
+              hi: "Semiannual compounding में पहले आधे साल का ब्याज भी दूसरे आधे साल में ब्याज कमाता है। अंत की राशि {t4_1.semiannual|money:2} है।"
+          - cue: t_comp.row3
+          - say:
+              en: "Quarterly compounding gives {t4_1.quarterly|money:2}. More frequent compounding raises the ending value here."
+              hi: "Quarterly compounding से {t4_1.quarterly|money:2} मिलते हैं। यहाँ अधिक बार compounding से अंतिम राशि बढ़ती है।"
+          - cue: t_comp.row4
+          - say:
+              en: "Continuous compounding gives {t4_1.continuous|money:2}."
+              hi: "Continuous compounding से {t4_1.continuous|money:2} मिलते हैं।"
+          - say:
+              en: "Only the compounding convention changed. So never compare rate quotes until their compounding conventions match."
+              hi: "केवल compounding convention बदला। इसलिए rate quotes की तुलना से पहले conventions समान करें।"
+      - id: s4_2_formula_meaning
+        template: formula_derivation
+        sources: [hull_4_2]
+        defines: [principal, comp_freq, rate_m, rate_c, horizon, compounding_years, euler_e]
+        props: { formula: eq_discrete }
+        narration:
+          - cue: eq_discrete.line1
+          - say:
+              en: "A is the starting amount. R m divided by m is the interest rate for one period, and m times n counts all periods."
+              hi: "A शुरुआती राशि है। R m को m से भाग देने पर एक period की दर मिलती है, और m गुणा n कुल periods गिनता है।"
+          - say:
+              en: "Now compare this with continuous compounding, the limiting case where interest is added continuously."
+              hi: "अब इसकी तुलना continuous compounding से करें, जहाँ सीमा की स्थिति में ब्याज लगातार जुड़ता है।"
+      - id: s4_2_continuous
+        template: formula_derivation
+        sources: [hull_4_2]
+        defines: [principal, rate_c, horizon, compounding_years, euler_e]
+        props: { formula: eq_cont }
+        narration:
+          - cue: eq_cont.line1
+          - say:
+              en: "R c is the continuously compounded annual rate. The exponential records how the balance grows through time."
+              hi: "R c continuous compounding वाली annual rate है। Exponential समय के साथ balance की growth बताता है।"
+          - say:
+              en: "We can convert either direction because both formulas describe the same ending amount under a chosen convention."
+              hi: "हम दोनों दिशाओं में conversion कर सकते हैं, क्योंकि दोनों formulas चुने हुए convention में एक ही ending amount बताते हैं।"
+      - id: s4_2_reverse_conversion
+        template: worked_example
+        sources: [hull_4_2]
+        defines: [rate_c, rate_m, comp_freq, principal]
+        props: { formula: eq_rm, calc: ex4_2 }
+        narration:
+          - cue: eq_rm.line1
+          - say:
+              en: "Example {lit:4.2} converts an eight-percent continuous quote to the equivalent quarterly convention."
+              hi: "Example {lit:4.2} eight-percent continuous quote को बराबर quarterly convention में बदलता है।"
+          - cue: eq_rm.line2
+          - say:
+              en: "The annual quoted rate is {ex4_2.Rm|pct:2}; one quarter's interest on one thousand dollars is {ex4_2.payment|money:2}."
+              hi: "Annual quoted rate {ex4_2.Rm|pct:2} है; one-thousand-dollar principal पर एक quarter का ब्याज {ex4_2.payment|money:2} है।"
+
+  - id: s4_3
+    number: "4.3"
+    title: { en: "Zero rates", hi: "Zero दरें" }
+    scenes:
+      - id: s4_3_intro
+        template: concept_card
+        sources: [hull_4_3]
+        defines: [zero_rate, horizon]
+        props:
+          question:
+            id: q4_3
+            text: { en: "How do we compare money received on one future date with money today?", hi: "एक भविष्य की तारीख़ पर मिलने वाले पैसे की आज के पैसे से तुलना कैसे करें?" }
+          answer:
+            id: a4_3
+            text: { en: "Use the zero rate for that exact maturity to discount it.", hi: "उसे discount करने के लिए उसी maturity की zero rate लें।" }
+        narration:
+          - cue: q4_3
+          - say:
+              en: "Suppose an investment pays once, at a known future date. To compare it fairly with money today, we need a rate tied to that date."
+              hi: "मान लें investment एक बार, तय भविष्य की तारीख़ पर भुगतान करता है। आज के पैसे से उचित तुलना के लिए उसी तारीख़ से जुड़ी दर चाहिए।"
+          - cue: a4_3
+          - say:
+              en: "That is the role of a zero rate. It isolates one maturity, which will become the building block for pricing bonds with several payment dates."
+              hi: "Zero rate यही काम करती है। यह एक maturity को अलग रखती है और कई तारीख़ों पर भुगतान करने वाले bonds की कीमत के लिए building block बनती है।"
+      - id: s4_3_zero
+        template: formula_derivation
+        sources: [hull_4_3]
+        defines: [principal, euler_e, horizon, zero_rate]
+        props: { formula: eq_zero }
+        narration:
+          - cue: eq_zero.line1
+          - say:
+              en: "Investing {ex4_3_zero.A|money:0} for five years at {ex4_3_zero.R|pct:0} continuous grows to {ex4_3_zero.FV|money:2}."
+              hi: "{ex4_3_zero.A|money:0} को पाँच वर्ष के लिए {ex4_3_zero.R|pct:0} continuous पर निवेश करने से {ex4_3_zero.FV|money:2} मिलते हैं।"
+          - say:
+              en: "The rate belongs to this one maturity. A coupon bond is different because it pays at several dates."
+              hi: "यह दर इसी एक maturity से जुड़ी है। Coupon bond अलग है क्योंकि वह कई तारीख़ों पर भुगतान करता है।"
+      - id: s4_3_zero_vs_yield
+        template: misconception_split
+        sources: [hull_4_3, hull_4_4]
+        defines: [zero_rate, coupon_rate, yield_to_maturity]
+        props:
+          myth: { id: myth_zero_yield, text: { en: "A bond's coupon or yield is its zero rate.", hi: "Bond की coupon या yield ही उसकी zero rate है।" } }
+          reality: { id: reality_zero_yield, text: { en: "A zero rate belongs to one maturity; a coupon bond's yield summarizes cash flows across dates.", hi: "Zero rate एक maturity की होती है; coupon bond की yield कई तारीख़ों के cash flows summarize करती है।" } }
+        narration:
+          - cue: myth_zero_yield
+          - say:
+              en: "A coupon bond returns some money before maturity. Its yield compresses payments from several dates into one comparison rate."
+              hi: "Coupon bond कुछ पैसा maturity से पहले लौटाता है। उसकी yield कई तारीख़ों के payments को एक comparison rate में समेटती है।"
+          - cue: reality_zero_yield
+          - say:
+              en: "A zero rate isolates one payment date. In the next section, we will use several zero rates to price a coupon bond."
+              hi: "Zero rate एक payment date को अलग करती है। अगले section में कई zero rates से coupon bond की कीमत निकालेंगे।"
+
+  - id: s4_4
+    number: "4.4"
+    title: { en: "Bond pricing", hi: "Bond का मूल्यांकन" }
+    scenes:
+      - id: s4_4_bond
+        template: concept_card
+        sources: [hull_4_4]
+        defines: [coupon_rate, yield_to_maturity, par_yield]
+        props:
+          question:
+            id: q4_4
+            text: { en: "How do we price a coupon bond from zero rates?", hi: "Zero दरों से coupon bond की कीमत कैसे निकालते हैं?" }
+          answer:
+            id: a4_4
+            text: { en: "Discount each cash flow at the zero rate for its exact maturity.", hi: "हर cash flow को उसकी अवधि की zero दर से discount कीजिए।" }
+        narration:
+          - cue: q4_4
+          - say:
+              en: "How do we value a bond when interest rates vary with maturity?"
+              hi: "जब ब्याज दरें अवधि के साथ बदलती हैं, तो bond की कीमत कैसे निकालें?"
+          - cue: a4_4
+          - say:
+              en: "Discount each coupon and the principal using the matching zero rate."
+              hi: "हर coupon और मूलधन को उसकी अवधि की zero दर से discount कीजिए।"
+          - say:
+              en: "The coupon rate sets scheduled interest. Yield to maturity summarizes the market price. Par yield asks which coupon makes price equal face value."
+              hi: "Coupon rate तय interest बताती है। Yield to maturity market price summarize करती है। Par yield पूछती है कि कौन-सा coupon price को face value के बराबर करेगा।"
+      - id: s4_4_cashflow_dates
+        template: cashflow_timeline
+        sources: [hull_4_4]
+        defines: [cashflow, payment_time, face_value]
+        props:
+          events:
+            - { id: bond_cf1, time: { en: "6 months", hi: "6 महीने" }, amount: "{ex4_4.c|money:2}", direction: in }
+            - { id: bond_cf2, time: { en: "1 year", hi: "1 साल" }, amount: "{ex4_4.c|money:2}", direction: in }
+            - { id: bond_cf3, time: { en: "18 months", hi: "18 महीने" }, amount: "{ex4_4.c|money:2}", direction: in }
+            - { id: bond_cf4, time: { en: "2 years", hi: "2 साल" }, amount: "{ex4_4.M|money:2} plus coupon", direction: in }
+        narration:
+          - cue: bond_cf1
+          - say:
+              en: "Table {lit:4.2} uses a two-year bond with a six-percent annual coupon, paid every six months. Each coupon is three dollars."
+              hi: "Table {lit:4.2} में two-year bond का annual coupon six percent है और भुगतान हर छह महीने होता है। हर coupon तीन डॉलर है।"
+          - cue: bond_cf2
+          - cue: bond_cf3
+          - cue: bond_cf4
+          - say:
+              en: "At the final date, the investor receives the last coupon plus the one-hundred-dollar principal. These dated payments are the pieces we price."
+              hi: "अंतिम तारीख़ पर investor को आख़िरी coupon और one-hundred-dollar principal मिलता है। इन्हीं अलग-अलग भुगतानों की कीमत निकालेंगे।"
+      - id: s4_4_discount_each
+        template: comparison_table
+        sources: [hull_4_4]
+        defines: [zero_rate, cashflow, bond_market_price]
+        props: { table: t_curve }
+        narration:
+          - cue: t_curve.row1
+          - say:
+              en: "The first coupon is discounted with the half-year zero rate; its present value is {ex4_4.pv05|money:2}."
+              hi: "पहले coupon को half-year zero rate से discount करते हैं; उसका present value {ex4_4.pv05|money:2} है।"
+          - cue: t_curve.row2
+          - say:
+              en: "The one-year coupon contributes {ex4_4.pv1|money:2}."
+              hi: "One-year coupon {ex4_4.pv1|money:2} का योगदान देता है।"
+          - cue: t_curve.row3
+          - say:
+              en: "The eighteen-month coupon contributes {ex4_4.pv15|money:2}."
+              hi: "Eighteen-month coupon {ex4_4.pv15|money:2} का योगदान देता है।"
+          - cue: t_curve.row4
+          - say:
+              en: "The final principal and coupon contribute {ex4_4.pv2|money:2}. Add all four present values to get {ex4_4.price|money:2}."
+              hi: "अंतिम principal और coupon {ex4_4.pv2|money:2} देते हैं। चारों present values जोड़ने पर {ex4_4.price|money:2} मिलता है।"
+      - id: s4_4_pricing_equation
+        template: formula_derivation
+        sources: [hull_4_4]
+        defines: [bond_price, cashflow, zero_rate_i, zero_rate_n, payment_time, final_payment_time, cashflow_index, face_value]
+        props: { formula: eq_bond }
+        narration:
+          - cue: eq_bond.line1
+          - say:
+              en: "This is the rule behind the table: discount each dated cash flow at its matching zero rate, then sum the present values."
+              hi: "Table के पीछे यही rule है: हर तारीख़ वाले cash flow को matching zero rate से discount करें, फिर present values जोड़ें।"
+          - cue: eq_bond.line2
+          - say:
+              en: "The theoretical price is {ex4_4.price|money:2}. A single yield to maturity can summarize that price, but does not replace the date-by-date method."
+              hi: "सैद्धांतिक कीमत {ex4_4.price|money:2} है। एक yield to maturity इस कीमत को summarize कर सकती है, पर date-by-date method की जगह नहीं लेती।"
+      - id: s4_4_par_yield
+        template: worked_example
+        sources: [hull_4_4]
+        defines: [par_yield, coupon_rate, annuity_factor, discount_factor, final_discount_factor]
+        props: { formula: eq_par, calc: ex4_4 }
+        narration:
+          - cue: eq_par.line1
+          - say:
+              en: "Par yield solves for the annual coupon that makes this bond price exactly one hundred dollars. It is a different question from the yield to maturity."
+              hi: "Par yield उस annual coupon को निकालती है जिससे bond की कीमत ठीक one hundred dollars हो। यह yield to maturity से अलग सवाल है।"
+          - cue: eq_par.line2
+          - say:
+              en: "For this curve, the par coupon is {ex4_4.par|pct:2}; the bond's yield to maturity is {ex4_4.yield|pct:2}. Keep both distinct from the zero rates."
+              hi: "इस curve पर par coupon {ex4_4.par|pct:2}; bond की yield to maturity {ex4_4.yield|pct:2} है। दोनों को zero rates से अलग रखें।"
+
+  - id: s4_5
+    number: "4.5"
+    title: { en: "Determining Treasury zero rates", hi: "Treasury zero दरें निकालना" }
+    scenes:
+      - id: s4_5_boot
+        template: concept_card
+        sources: [hull_4_5]
+        props:
+          question:
+            id: q4_5
+            text: { en: "How is the zero curve built from market bond prices?", hi: "बाज़ार की bond कीमतों से zero curve कैसे बनता है?" }
+          answer:
+            id: a4_5
+            text: { en: "Use the bootstrap method from shortest to longest maturity.", hi: "सबसे छोटी से सबसे बड़ी अवधि तक bootstrap विधि का उपयोग कीजिए।" }
+        narration:
+          - cue: q4_5
+          - say:
+              en: "How do traders extract zero rates when long-dated bonds pay coupons?"
+              hi: "जब लंबी अवधि के bonds coupon देते हैं, तो traders zero दरें कैसे निकालते हैं?"
+          - cue: a4_5
+          - say:
+              en: "The bootstrap method solves sequentially from short bills to longer coupon bonds."
+              hi: "Bootstrap विधि छोटे bills से शुरू होकर लंबे coupon bonds तक क्रमिक रूप से हल करती है।"
+      - id: s4_5_why
+        template: concept_card
+        sources: [hull_4_5]
+        defines: [bond_market_price, discount_factor, zero_rate_i, zero_rate_n]
+        props:
+          question:
+            id: q4_5_why
+            text: { en: "Why can’t we price every coupon bond with one rate?", hi: "हर coupon bond की कीमत एक ही दर से क्यों नहीं निकालते?" }
+          answer:
+            id: a4_5_why
+            text: { en: "Each dated payment needs its own discount factor.", hi: "हर अलग तारीख़ के भुगतान के लिए अपना discount factor चाहिए।" }
+        narration:
+          - cue: q4_5_why
+          - say:
+              en: "A coupon bond pays at several dates. Short bills reveal the shortest zero rates first; those rates let us remove the value of early coupons from longer bonds."
+              hi: "Coupon bond कई तारीख़ों पर भुगतान करता है। छोटे bills पहले छोटी अवधि की zero rates बताते हैं; फिर उन्हीं दरों से लंबे bonds के शुरुआती coupons का मूल्य अलग करते हैं।"
+          - cue: a4_5_why
+          - say:
+              en: "The remaining price belongs to the final payment. Solving that payment gives the next zero rate. Then we repeat, moving outward along the curve."
+              hi: "बची हुई कीमत अंतिम भुगतान की होती है। उससे अगली zero rate हल होती है। फिर यही कदम दोहराकर curve की अगली अवधि तक जाते हैं।"
+      - id: s4_5_worked
+        template: worked_example
+        sources: [hull_4_5]
+        defines: [bond_market_price, cashflow, face_value, zero_rate_i, bootstrap_rate, horizon, cashflow_index, final_coupon]
+        props: { formula: eq_boot, calc: boot4_5 }
+        narration:
+          - cue: eq_boot.line1
+          - say:
+              en: "Start with the eighteen-month bond in Hull’s table. Its market price is ninety-six dollars. It pays four dollars at six months, four dollars at one year, and one hundred four dollars at eighteen months."
+              hi: "Hull की table के eighteen-month bond से शुरू करें। इसकी market price छियानवे डॉलर है। यह छह महीने पर चार डॉलर, एक साल पर चार डॉलर, और eighteen months पर एक सौ चार डॉलर देता है।"
+          - cue: eq_boot.line2
+          - say:
+              en: "The six-month and one-year zero rates are already known. Discount those first two coupons, subtract their values from the market price, and solve the remaining final payment. The resulting eighteen-month zero rate is {boot4_5.r15|pct:3}."
+              hi: "छह महीने और एक साल की zero rates पहले से ज्ञात हैं। पहले दो coupons को discount करें, उनके मूल्य market price से घटाएँ, फिर अंतिम भुगतान से दर हल करें। Eighteen-month zero rate {boot4_5.r15|pct:3} आती है।"
+      - id: s4_5_curve
+        template: comparison_table
+        sources: [hull_4_5]
+        defines: [zero_rate]
+        props: { table: t_boot }
+        narration:
+          - cue: t_boot.row1
+          - say:
+              en: "The table builds from short maturities to long ones. Each new coupon bond uses the earlier zero rates already found."
+              hi: "यह table छोटी maturity से लंबी maturity तक बनती है। हर नया coupon bond पहले मिल चुकी zero rates का उपयोग करता है।"
+          - cue: t_boot.row2
+          - say:
+              en: "The six-month bill gives the next zero rate."
+              hi: "Six-month bill अगली zero rate देता है।"
+          - cue: t_boot.row3
+          - say:
+              en: "The one-year bill extends the curve using the same zero-coupon pricing idea."
+              hi: "One-year bill उसी zero-coupon pricing idea से curve को आगे बढ़ाता है।"
+          - cue: t_boot.row4
+          - say:
+              en: "The sequence matters: the eighteen-month rate depends on the six-month and one-year rates. This is why bootstrapping is a step-by-step method, not a single average yield."
+              hi: "क्रम महत्वपूर्ण है: eighteen-month दर, छह महीने और एक साल की दरों पर निर्भर करती है। इसलिए bootstrapping क्रमिक तरीका है, एक औसत yield नहीं।"
+          - cue: t_boot.row5
+          - say:
+              en: "The two-year bond uses all of those earlier rates to solve the final point."
+              hi: "Two-year bond इन सभी पहले की दरों से अंतिम point हल करता है।"
+
+  - id: s4_6
+    number: "4.6"
+    title: { en: "Forward rates", hi: "Forward दरें" }
+    scenes:
+      - id: s4_6_intro
+        template: concept_card
+        sources: [hull_4_6]
+        defines: [zero_rate, forward_rate]
+        props:
+          question:
+            id: q4_6
+            text: { en: "What rate is implied for a period that starts later?", hi: "बाद में शुरू होने वाली अवधि के लिए कौन-सी दर implied है?" }
+          answer:
+            id: a4_6
+            text: { en: "Today’s zero curve implies a break-even forward rate.", hi: "आज की zero curve break-even forward rate बताती है।" }
+        narration:
+          - cue: q4_6
+          - say:
+              en: "After building zero rates across maturities, we can ask what rate for a later period makes two investment paths equivalent today."
+              hi: "अलग maturities की zero rates बनाने के बाद हम पूछ सकते हैं: बाद की अवधि की कौन-सी दर दो investment paths को आज बराबर बनाती है?"
+          - cue: a4_6
+          - say:
+              en: "That break-even rate is implied by today’s curve. It is useful for pricing and comparison, but it is not itself a promise about the future."
+              hi: "यह break-even rate आज की curve से implied होती है। यह pricing और comparison में उपयोगी है, पर अपने आप में भविष्य का वादा नहीं।"
+      - id: s4_6_fwd
+        template: worked_example
+        sources: [hull_4_6]
+        defines: [forward_rate, rate_1, rate_2, time_1, time_2]
+        props: { formula: eq_fwd, calc: ex_fwd }
+        narration:
+          - cue: eq_fwd.line1
+          - say:
+              en: "A [[forward_rate]] is the break-even rate implied between two maturities by today’s zero curve. A forward contract can lock in a rate; the curve-implied rate alone cannot."
+              hi: "[[forward_rate]] आज की zero curve से दो maturities के बीच implied break-even दर है। Forward contract दर lock कर सकता है; curve से मिली दर अकेले ऐसा नहीं करती।"
+          - cue: eq_fwd.line2
+          - say:
+              en: "Here the implied one-year forward rate is {ex_fwd.RF|pct:1}."
+              hi: "यहाँ निहित एक-वर्षीय forward दर {ex_fwd.RF|pct:1} है।"
+      - id: s4_6_curve
+        template: comparison_table
+        sources: [hull_4_6]
+        defines: [forward_rate]
+        props: { table: t_fwd }
+        narration:
+          - cue: t_fwd.row1
+          - say:
+              en: "These rates come from today’s zero curve. They are break-even rates implied by that curve, not guaranteed predictions of what future market rates will be."
+              hi: "ये दरें आज की zero curve से निकलती हैं। ये curve से implied break-even दरें हैं, भविष्य की market rates की पक्की भविष्यवाणी नहीं।"
+          - cue: t_fwd.row2
+          - say:
+              en: "For example, the curve implies five percent for the year beginning one year from now. The same no-arbitrage logic extends to later years."
+              hi: "उदाहरण के लिए, curve आज से एक साल बाद शुरू होने वाले वर्ष के लिए पाँच प्रतिशत implied करती है। यही no-arbitrage logic आगे के वर्षों पर भी लागू होती है।"
+          - cue: t_fwd.row3
+          - say:
+              en: "The following one-year forward is {fwd3.RF|pct:1}."
+              hi: "इसके बाद वाले one-year forward की दर {fwd3.RF|pct:1} है।"
+          - cue: t_fwd.row4
+          - say:
+              en: "The next two one-year forwards are {fwd4.RF|pct:1} and {fwd5.RF|pct:1}."
+              hi: "अगली दो one-year forward दरें {fwd4.RF|pct:1} और {fwd5.RF|pct:1} हैं।"
+
+  - id: s4_7
+    number: "4.7"
+    title: { en: "Forward rate agreements", hi: "Forward rate agreements (FRAs)" }
+    scenes:
+      - id: s4_7_fra
+        template: concept_card
+        sources: [hull_4_7]
+        defines: [fra]
+        props:
+          question:
+            id: q4_7
+            text: { en: "What does an FRA lock in?", hi: "एक FRA क्या तय करता है?" }
+          answer:
+            id: a4_7
+            text: { en: "An OTC agreement fixing the rate on a future principal.", hi: "भविष्य के मूलधन पर ब्याज दर तय करने वाला एक अनुबंध।" }
+        narration:
+          - cue: q4_7
+          - say:
+              en: "What is a Forward Rate Agreement, or FRA?"
+              hi: "Forward Rate Agreement, या FRA क्या होता है?"
+          - cue: a4_7
+          - say:
+              en: "It locks in a fixed rate for a future borrowing or lending period."
+              hi: "यह भविष्य की उधार या निवेश अवधि के लिए एक निश्चित दर तय करता है।"
+      - id: s4_7_example
+        template: worked_example
+        sources: [hull_4_7]
+        defines: [notional, contract_rate, market_rate, accrual_period, fra_value]
+        props: { formula: eq_fra_pay, calc: fra43 }
+        narration:
+          - cue: eq_fra_pay.line1
+          - say:
+              en: "Suppose a company has agreed to receive four percent on a one-hundred-million-dollar notional for a three-month period. At the start of that period, the observed market rate is four and a half percent. The notional is only a calculator; it is not exchanged."
+              hi: "मान लें company ने तीन महीने के लिए one-hundred-million-dollar notional पर चार प्रतिशत पाने का समझौता किया। अवधि शुरू होने पर market rate साढ़े चार प्रतिशत है। Notional केवल गणना का आधार है; इसका आदान-प्रदान नहीं होता।"
+          - cue: eq_fra_pay.line2
+          - say:
+              en: "Because the market rate is higher than the fixed rate, the fixed receiver pays the difference. At the period end that is one hundred twenty-five thousand dollars; paid at the start, its discounted amount is about {fra43.startPay|money:0}."
+              hi: "Market rate fixed rate से अधिक है, इसलिए fixed receiver अंतर चुकाता है। अवधि के अंत में यह one hundred twenty-five thousand dollars है; शुरुआत में भुगतान करने पर discounted राशि लगभग {fra43.startPay|money:0} है।"
+      - id: s4_7_valuation
+        template: formula_derivation
+        sources: [hull_4_7]
+        defines: [forward_rate, market_rate, contract_rate, notional, accrual_period, rate_2, time_2, fra_value_today]
+        props: { formula: eq_fra_value }
+        narration:
+          - cue: eq_fra_value.line1
+          - say:
+              en: "To value an existing FRA today, use today’s forward rate as the market’s break-even rate for the future period. Compare it with the contract rate, then discount that payment back to today."
+              hi: "मौजूदा FRA का आज मूल्य निकालने के लिए भविष्य की अवधि की आज की forward rate लें। उसकी तुलना contract rate से करें, फिर भुगतान को आज तक discount करें।"
+          - cue: eq_fra_value.line2
+          - say:
+              en: "In Hull’s next example, the fixed-receiver position is worth about {fra44.value|money:0}. The sign and value belong to that position; the counterparty has the opposite value."
+              hi: "Hull के अगले example में fixed-receiver position का मूल्य लगभग {fra44.value|money:0} है। यह मूल्य उस position का है; दूसरी party का मूल्य विपरीत होगा।"
+
+  - id: s4_8
+    number: "4.8"
+    title: { en: "Duration", hi: "Duration" }
+    scenes:
+      - id: s4_8_dur
+        template: formula_derivation
+        sources: [hull_4_8]
+        defines: [duration, bond_price, yield_y]
+        props: { formula: eq_dur }
+        narration:
+          - cue: eq_dur.line1
+          - say:
+              en: "[[duration]] measures first-order sensitivity of bond prices to yield shifts."
+              hi: "[[duration]] yield में बदलाव के प्रति bond price की संवेदनशीलता मापती है।"
+      - id: s4_8_intuition
+        template: concept_card
+        sources: [hull_4_8]
+        defines: [duration, bond_price, yield_y]
+        props:
+          question:
+            id: q4_8
+            text: { en: "Why does a bond price move when its yield changes?", hi: "Yield बदलने पर bond की कीमत क्यों बदलती है?" }
+          answer:
+            id: a4_8
+            text: { en: "A yield change alters the present value of every future payment.", hi: "Yield बदलने से हर भविष्य के भुगतान का present value बदलता है।" }
+        narration:
+          - cue: q4_8
+          - say:
+              en: "Think of a bond as a schedule of future cash payments. When the market demands a higher yield, those same payments are discounted more heavily, so the price falls."
+              hi: "Bond को भविष्य के cash payments की सूची समझें। Market अधिक yield माँगे तो उन्हीं भुगतानों को ज़्यादा discount किया जाता है, इसलिए कीमत गिरती है।"
+          - cue: a4_8
+          - say:
+              en: "Duration gives a first estimate of how large that price move will be. It weights each payment by when it arrives and by how much of the bond’s price it represents."
+              hi: "Duration कीमत में बदलाव का पहला अनुमान देती है। यह हर भुगतान को उसके आने के समय और bond की कीमत में उसके हिस्से के अनुसार weight करती है।"
+      - id: s4_8_example
+        template: worked_example
+        sources: [hull_4_8]
+        defines: [duration, bond_price, yield_y]
+        props: { formula: eq_dur, calc: dur48 }
+        narration:
+          - cue: eq_dur.line1
+          - say:
+              en: "Hull’s example bond is priced at {dur48.B|money:2} and has duration {dur48.D|num:3} years. If its continuously compounded yield rises by ten basis points, duration predicts a price change of about {dur48.deltaB|money:2}, to {dur48.priceAfter|money:2}."
+              hi: "Hull के example bond की कीमत {dur48.B|money:2} है और duration {dur48.D|num:3} वर्ष है। Continuously compounded yield दस basis points बढ़े तो duration कीमत में लगभग {dur48.deltaB|money:2} बदलाव, यानी नई कीमत {dur48.priceAfter|money:2}, बताती है।"
+          - say:
+              en: "This is an approximation for a small yield move. The bond’s actual cash flows have not changed; only their discounted values have."
+              hi: "यह छोटे yield बदलाव का अनुमान है। Bond के actual cash flows नहीं बदले; केवल उनके discounted values बदले हैं।"
+      - id: s4_8_quote
+        template: formula_derivation
+        sources: [hull_4_8]
+        defines: [duration, yield_y]
+        props: { formula: eq_mod_dur }
+        narration:
+          - cue: eq_mod_dur.line1
+          - say:
+              en: "Macaulay duration uses time weights. When yield is quoted with discrete compounding, modified duration adjusts for that convention before estimating price sensitivity."
+              hi: "Macaulay duration समय के weights का उपयोग करती है। Discrete compounding में yield quote हो तो modified duration, price sensitivity बताने से पहले उस convention का समायोजन करती है।"
+          - cue: eq_mod_dur.line2
+          - say:
+              en: "For Hull’s semiannual quote, modified duration is {dur48.Dstar|num:3} years. Always match the duration measure to the yield convention."
+              hi: "Hull के semiannual quote पर modified duration {dur48.Dstar|num:3} वर्ष है। Duration measure को yield convention से हमेशा मिलाएँ।"
+
+  - id: s4_9
+    number: "4.9"
+    title: { en: "Convexity", hi: "Convexity" }
+    scenes:
+      - id: s4_9_conv
+        template: formula_derivation
+        sources: [hull_4_9]
+        defines: [convexity]
+        props: { formula: eq_conv }
+        narration:
+          - cue: eq_conv.line1
+          - say:
+              en: "[[convexity]] adds the second-order curvature term for large yield moves."
+              hi: "[[convexity]] yield के बड़े बदलावों के लिए दूसरी कोटि का सुधार जोड़ती है।"
+      - id: s4_9_intuition
+        template: concept_card
+        sources: [hull_4_9]
+        defines: [convexity, duration, bond_price, yield_y]
+        props:
+          question:
+            id: q4_9
+            text: { en: "Why is duration alone not enough for a larger yield move?", hi: "बड़े yield बदलाव के लिए केवल duration पर्याप्त क्यों नहीं?" }
+          answer:
+            id: a4_9
+            text: { en: "The price-yield relationship is curved, not a straight line.", hi: "Price-yield संबंध सीधी रेखा नहीं, बल्कि वक्र है।" }
+        narration:
+          - cue: q4_9
+          - say:
+              en: "Duration treats the price-yield curve like a straight line near today’s yield. But the curve bends. As the yield move grows, that bend makes the straight-line estimate less accurate."
+              hi: "Duration आज की yield के पास price-yield curve को सीधी रेखा मानती है। लेकिन curve मुड़ी हुई है। Yield बदलाव बड़ा हो तो यह मोड़ straight-line अनुमान को कम सटीक बनाता है।"
+          - cue: a4_9
+          - say:
+              en: "Convexity measures that curvature and adds a second-order correction. It improves the estimate; full repricing remains the direct calculation for the new yield."
+              hi: "Convexity उस वक्रता को मापती है और दूसरी कोटि का सुधार जोड़ती है। इससे अनुमान बेहतर होता है; नई yield पर full repricing सीधी गणना है।"
+      - id: s4_9_example
+        template: comparison_table
+        sources: [hull_4_9]
+        defines: [duration, convexity, bond_price, yield_y]
+        props: { table: t_conv }
+        narration:
+          - cue: t_conv.row1
+          - say:
+              en: "For the same bond, a one-percentage-point yield increase gives a duration-only estimate of {conv49.linearPrice|money:2}."
+              hi: "इसी bond के लिए yield एक percentage point बढ़ने पर duration-only अनुमानित कीमत {conv49.linearPrice|money:2} है।"
+          - cue: t_conv.row2
+          - say:
+              en: "Adding convexity moves the estimate to {conv49.curvedPrice|money:2}. Repricing all six cash flows at the new yield gives {conv49.fullPrice|money:2}."
+              hi: "Convexity जोड़ने पर अनुमान {conv49.curvedPrice|money:2} होता है। नई yield पर सभी छह cash flows को फिर price करने पर {conv49.fullPrice|money:2} मिलता है।"
+          - cue: t_conv.row3
+          - say:
+              en: "Here the convexity estimate is close to full repricing. This example shows the correction’s role; it does not mean duration and convexity are exact for every bond or every rate move."
+              hi: "यहाँ convexity अनुमान full repricing के क़रीब है। यह example सुधार की भूमिका दिखाता है; इसका अर्थ यह नहीं कि हर bond या हर rate move के लिए duration और convexity exact हैं।"
+
+  - id: s4_10
+    number: "4.10"
+    title: { en: "Theories of the term structure of interest rates", hi: "Term structure के सिद्धांत" }
+    scenes:
+      - id: s4_10_intro
+        template: concept_card
+        sources: [hull_4_10]
+        props:
+          question:
+            id: q4_10
+            text: { en: "What can an upward-sloping yield curve mean?", hi: "ऊपर जाती yield curve का क्या अर्थ हो सकता है?" }
+          answer:
+            id: a4_10
+            text: { en: "Several theories explain it, and each emphasizes a different force.", hi: "इसे कई सिद्धांत समझाते हैं, और हर एक अलग कारण पर ज़ोर देता है।" }
+        narration:
+          - cue: q4_10
+          - say:
+              en: "The yield curve shows rates across maturities. Its shape is an observation; a theory is an explanation of why that shape might appear."
+              hi: "Yield curve अलग-अलग maturities की दरें दिखाती है। उसका आकार एक observation है; theory बताती है कि ऐसा आकार क्यों दिख सकता है।"
+          - cue: a4_10
+          - say:
+              en: "Compare three explanations. None should be treated as a guaranteed forecast by itself."
+              hi: "तीन explanations की तुलना करें। किसी एक को अपने आप में निश्चित forecast नहीं मानना चाहिए।"
+      - id: s4_10_theories
+        template: comparison_table
+        sources: [hull_4_10]
+        defines: [expectations_theory, market_segmentation, liquidity_preference]
+        props: { table: t_theory }
+        narration:
+          - cue: t_theory.row1
+          - say:
+              en: "Expectations Theory focuses on expected future short rates."
+              hi: "Expectations Theory अपेक्षित future short rates पर ध्यान देती है।"
+          - cue: t_theory.row2
+          - say:
+              en: "Market Segmentation focuses on supply and demand among investors who prefer different maturities."
+              hi: "Market Segmentation अलग maturities पसंद करने वाले investors की supply और demand पर ध्यान देती है।"
+          - cue: t_theory.row3
+          - say:
+              en: "Liquidity Preference adds compensation investors may require for tying up money for longer. That premium can lift long rates, even when expected short rates alone do not explain the curve."
+              hi: "Liquidity Preference उस अतिरिक्त compensation को जोड़ती है जो लंबे समय तक पैसा लगाने के लिए investors माँग सकते हैं। यह premium long rates बढ़ा सकता है, भले expected short rates अकेले curve न समझाएँ।"
+      - id: s4_10_recap
+        template: recap
+        sources: [hull_4_10]
+        props:
+          points:
+            - { id: recap_curve, text: { en: "A curve describes rates across maturities.", hi: "Curve अलग-अलग maturities की दरें दिखाती है।" } }
+            - { id: recap_models, text: { en: "Theories offer different explanations, not certainties.", hi: "सिद्धांत अलग explanations देते हैं, निश्चितताएँ नहीं।" } }
+        narration:
+          - cue: recap_curve
+          - say:
+              en: "We began with different kinds of rates, then used them to price dated payments and understand risk. The curve connects those ideas across time."
+              hi: "हमने अलग प्रकार की दरों से शुरुआत की, फिर dated payments की कीमत और risk समझा। Curve इन विचारों को समय के पार जोड़ती है।"
+          - cue: recap_models
+          - say:
+              en: "Pause and explain in your own words: why does a forward rate not guarantee a future rate, and why does a coupon bond need several zero rates?"
+              hi: "रुककर अपने शब्दों में समझाएँ: forward rate भविष्य की दर की guarantee क्यों नहीं है, और coupon bond के लिए कई zero rates क्यों चाहिए?"

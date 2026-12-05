@@ -34,7 +34,7 @@ Quality is mainly achieved **by construction** (see ARCHITECTURE §3). QA confir
 | LEXICON | MEDIUM | An all-caps token or symbol has no pronunciation in the glossary or lexicon. |
 | NUM-LITERAL-DISPLAY / NUM-WORDS | MEDIUM | See LESSON_FORMAT. |
 | CUE-ORPHAN | HIGH | A revealable element is never revealed, or a cue is the last item with no following `say`. |
-| PACE | MEDIUM | Segment > 45 words, sentence > 35 words, or estimated chapter duration outside ±25 % of `targetMinutes`. |
+| PACE | MEDIUM | Segment > 45 words or sentence > 35 words. There is no fixed chapter-duration target or maximum; teach the material to the depth it needs and avoid padding. |
 
 ### Gate 2 — `video prepare` (stills, about 1 s per scene)
 

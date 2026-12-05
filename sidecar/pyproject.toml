@@ -1,0 +1,22 @@
+[project]
+name = "speech-sidecar"
+version = "0.1.0"
+description = "Speech synthesis, alignment, and transcription sidecar for lesson-forge"
+requires-python = ">=3.11,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+edge = ["edge-tts==7.4.2"]
+kokoro = ["kokoro-onnx==0.4.9", "soundfile==0.13.1", "numpy==2.2.4"]
+indic = ["parler-tts==0.2.3", "transformers==4.46.1", "torch==2.5.1", "soundfile==0.13.1"]
+align = ["faster-whisper==1.1.1"]
+
+[project.scripts]
+speech-sidecar = "speech_sidecar.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/speech_sidecar"]

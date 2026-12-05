@@ -75,7 +75,7 @@ Keep inputs, generated intermediates, and final outputs separate. Never overwrit
 
 ## Chapter workflow
 
-1. **Project setup** — Read the chapter map and project configuration. Confirm the assigned chapter sections, edition, language, aspect ratio, target duration, output location, and whether rendering is requested.
+1. **Project setup** — Read the chapter map and project configuration. Confirm the assigned chapter sections, edition, language, aspect ratio, output location, and whether rendering is requested. Treat any explicitly supplied duration as a soft estimate only; by default, let the lesson run as long as needed for clear teaching, without padding or a chapter-length cap.
 2. **Manual research handoff** — The user saves the NotebookLM/Gemini research packet and draft script under that chapter's `inputs/`. Keep source links and book page/section references with claims. Missing or contradictory facts are flagged rather than guessed.
 3. **One-pass input audit** — Check scope, citations, definitions, formula assumptions, example calculations, units, terminology, and coverage across the full chapter. Return one grouped report of missing or conflicting items.
 4. **Normalize to lesson data** — Convert the approved source notes and draft into a typed lesson specification and scene-ready teaching script. Preserve the user's approved meaning; do not rewrite it repeatedly to satisfy stylistic heuristics.

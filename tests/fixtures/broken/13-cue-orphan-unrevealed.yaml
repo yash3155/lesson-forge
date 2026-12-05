@@ -1,0 +1,32 @@
+schema: lesson-forge/lesson@1
+meta:
+  id: cue-orphan-unrevealed
+  title: { en: "Test", hi: "परीक्षण" }
+  book: { id: hull-9e, chapter: 4 }
+  languages: [en, hi]
+sources:
+  - { id: s1, kind: textbook, ref: "Hull 9e, p. 1" }
+glossary:
+  - id: rate_c
+    term: "rate c"
+    symbol: 'R_c'
+    definition: { en: "Continuous rate.", hi: "निरंतर दर।" }
+    source: s1
+formulas:
+  - id: eq1
+    source: s1
+    lines:
+      - latex: 'R_c = 1'
+        say: { en: "R c equals one.", hi: "R c बराबर एक।" }
+sections:
+  - id: sec1
+    number: "1.1"
+    title: { en: "Intro", hi: "परिचय" }
+    scenes:
+      - id: sc1
+        template: formula_derivation
+        sources: [s1]
+        defines: [rate_c]
+        props: { formula: eq1 }
+        narration:
+          - say: { en: "Forgot to reveal the line.", hi: "लाइन दिखाना भूल गए।" }

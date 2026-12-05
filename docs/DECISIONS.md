@@ -66,7 +66,7 @@ Format: context → decision → consequences. Status: **Accepted** unless marke
   - On-screen digits are Western (0–9); math symbols and LaTeX are identical across languages.
   - Spoken numbers use Hindi words ("नौ दशमलव सात पाँच आठ प्रतिशत"). Money is spoken in the lesson currency ("बीस डॉलर बीस सेंट"). Indian digit grouping (lakh/crore) is used only when `meta.currency` is INR.
   - Fonts: Noto Sans Devanagari for Hindi text, including inside KaTeX `\text{}`. Caption line limits are measured in rendered width, not characters.
-  - Pacing: Hindi runs about 10–20 % longer, so `targetMinutes` applies per language with the same ±25 % tolerance.
+  - Pacing: Hindi may run longer than English. Chapter duration is adaptive and has no fixed target or maximum; preserve equivalent teaching depth in both languages without padding either version.
 
 ## ADR-013 Enhancement plugins are optional and stage-scoped
 - Decision: Third-party tools (including the 15 repositories from the reference image) integrate only through the plugin points in `docs/ENHANCEMENTS.md`. Each plugin is opt-in per chapter or per scene, pinned, and has its own QA. If a plugin is missing or fails, the core video still builds, without that enhancement and with a reported finding.

@@ -1,0 +1,24 @@
+schema: lesson-forge/lesson@1
+meta:
+  id: calc-eval-bad
+  title: { en: "Test", hi: "परीक्षण" }
+  book: { id: hull-9e, chapter: 4 }
+  languages: [en, hi]
+sources:
+  - { id: s1, kind: textbook, ref: "Hull 9e, p. 1" }
+glossary: []
+calcs:
+  c1:
+    source: s1
+    inputs: { x: { value: 2 } }
+    outputs:
+      y: { expr: "sin(x)", expect: 0.9 }
+sections:
+  - id: sec1
+    number: "1.1"
+    title: { en: "Intro", hi: "परिचय" }
+    scenes:
+      - id: sc1
+        template: title_card
+        narration:
+          - say: { en: "Hello.", hi: "नमस्ते।" }

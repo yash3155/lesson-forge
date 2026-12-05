@@ -20,7 +20,7 @@ Hindi narration: natural Hindi in Devanagari, English finance terms kept in Lati
 | Key | Required | Purpose |
 | --- | --- | --- |
 | `schema` | ✔ | Always `lesson-forge/lesson@1`. |
-| `meta` | ✔ | id, title, book/chapter, languages, voice, currency, target duration. |
+| `meta` | ✔ | id, title, book/chapter, languages, voice, currency. Optional duration guidance is advisory only; there is no maximum chapter length. |
 | `sources` | ✔ | Every citable source: textbook section/page, external URL, or `hypothetical`. |
 | `glossary` | ✔ | Every term, acronym and symbol the learner meets: meaning, unit, pronunciation. |
 | `calcs` |  | Worked numbers: typed inputs → expressions → outputs with `expect` from the source. |

@@ -12,7 +12,6 @@ meta:
   book: { id: hull-9e, title: "Options, Futures, and Other Derivatives", edition: 9, chapter: 4 }
   languages: [en, hi]
   currency: USD
-  targetMinutes: 3
 
 sources:
   - id: hull_4_1

@@ -1,0 +1,168 @@
+{
+  "lessonFile": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+  "hasBlocker": false,
+  "counts": {
+    "BLOCKER": 0,
+    "HIGH": 0,
+    "MEDIUM": 13,
+    "LOW": 0
+  },
+  "findings": [
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_2_compounding_table' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_2_compounding_table:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 752,
+        "col": 15,
+        "path": "sections.[1].scenes.[2].narration.[1].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_2_compounding_table' (hi) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_2_compounding_table:seg1:hi",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 752,
+        "col": 15,
+        "path": "sections.[1].scenes.[2].narration.[1].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_2_reverse_conversion' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_2_reverse_conversion:seg3:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 807,
+        "col": 15,
+        "path": "sections.[1].scenes.[5].narration.[3].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_4_cashflow_dates' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_4_cashflow_dates:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 904,
+        "col": 15,
+        "path": "sections.[3].scenes.[1].narration.[1].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_4_cashflow_dates' (hi) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_4_cashflow_dates:seg1:hi",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 904,
+        "col": 15,
+        "path": "sections.[3].scenes.[1].narration.[1].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_4_par_yield' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_4_par_yield:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 956,
+        "col": 15,
+        "path": "sections.[3].scenes.[4].narration.[1].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_4_par_yield' (hi) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_4_par_yield:seg1:hi",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 956,
+        "col": 15,
+        "path": "sections.[3].scenes.[4].narration.[1].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_5_worked' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_5_worked:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1014,
+        "col": 15,
+        "path": "sections.[4].scenes.[2].narration.[1].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_6_curve' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_6_curve:seg3:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1097,
+        "col": 15,
+        "path": "sections.[5].scenes.[2].narration.[3].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_7_example' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_7_example:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1140,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[1].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_7_example' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_7_example:seg3:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1144,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[3].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_7_example' (hi) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_7_example:seg3:hi",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1144,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[3].say"
+      }
+    },
+    {
+      "code": "NUM-WORDS",
+      "severity": "MEDIUM",
+      "message": "Spelled-out quantity in 's4_8_example' (en) narration; prefer a calc ref",
+      "fingerprint": "NUM-WORDS:s4_8_example:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1203,
+        "col": 15,
+        "path": "sections.[7].scenes.[2].narration.[1].say"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+schema: lesson-forge/lesson@1
+meta:
+  id: sym-undefined
+  title: { en: "Test", hi: "परीक्षण" }
+  book: { id: hull-9e, chapter: 4 }
+  languages: [en, hi]
+sources:
+  - { id: s1, kind: textbook, ref: "Hull 9e, p. 1" }
+glossary: []
+formulas:
+  - id: eq1
+    source: s1
+    lines:
+      - latex: 'R_x = 1'
+        say: { en: "R x equals one.", hi: "R x बराबर एक।" }
+sections:
+  - id: sec1
+    number: "1.1"
+    title: { en: "Intro", hi: "परिचय" }
+    scenes:
+      - id: sc1
+        template: formula_derivation
+        sources: [s1]
+        props: { formula: eq1 }
+        narration:
+          - cue: eq1.line1
+          - say: { en: "Here is the equation.", hi: "यहाँ समीकरण है।" }

@@ -5,6 +5,7 @@ Derived from the original blueprint (`docs/reference/NEW_VIDEO_PROJECT_BLUEPRINT
 | Rule | Enforcement |
 | --- | --- |
 | One coherent whole-chapter lesson; sections are navigation points, not separate videos. | One `lesson.yaml` per chapter → one master video + chapter markers from `sections`. |
+| No fixed duration cap: spend enough time to teach the material clearly; do not pad to a runtime. | Omit `meta.targetMinutes` unless the user explicitly requests a soft planning estimate. It never limits or blocks a chapter. |
 | Orient the learner: where we are, why it matters, what came before and what comes next. | `COVERAGE` check; a `roadmap` scene is recommended at the start of each section (MEDIUM if missing). |
 | Concrete situation first, intuition before terminology. | Human review. Supported by `concept_card` / `comparison_table` templates. |
 | Define every term, symbol, unit and convention when it first matters. | `glossary` + `defines` + `TERM-BEFORE-DEF` and `SYM-UNDEFINED` (BLOCKER); `LEXICON` for pronunciations. |
