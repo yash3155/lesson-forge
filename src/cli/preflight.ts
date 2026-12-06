@@ -86,9 +86,13 @@ export function findOfflineRemotionBrowser(params: {
     try {
       const versions = readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory());
       for (const ver of versions) {
-        const candidate = path.join(root, ver.name, platFolder, exeName);
-        if (existsSync(candidate)) {
-          return candidate;
+        const direct = path.join(root, ver.name, platFolder, exeName);
+        if (existsSync(direct)) {
+          return direct;
+        }
+        const nested = path.join(root, ver.name, platFolder, `chrome-headless-shell-${platFolder}`, exeName);
+        if (existsSync(nested)) {
+          return nested;
         }
       }
     } catch {

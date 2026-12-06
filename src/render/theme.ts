@@ -8,16 +8,22 @@ export const THEME = {
   safeMarginY: 54, // 5% of 1080
   captionZoneHeight: 120,
   colors: {
-    bg: "#171717",
-    surface: "#242424",
-    surfaceAlt: "#2E2E2E",
-    border: "#484848",
-    text: "#F3F6FF",
-    textMuted: "#B8B8B8",
-    accent: "#E8C45A",
-    positive: "#67C8C6",
-    warning: "#F87171",
-    highlight: "#F0CF69",
+    bg: "#171815",
+    bgHaze: "#20211D",
+    bgVignette: "#11120F",
+    surface: "#20211E",
+    surfaceAlt: "#262722",
+    border: "#363730",
+    borderSubtle: "rgba(255, 255, 255, 0.10)",
+    text: "#F2EFE9",
+    textMuted: "#A8A59B",
+    accent: "#E2C15A", // warm gold (active focus)
+    positive: "#5EC9A7", // mint/teal (result / confirmed explanation)
+    info: "#7AA8D8", // muted blue (inputs / data)
+    warning: "#E07A68", // coral (warnings / myth)
+    highlight: "#E2C15A", // warm gold highlight
+    violet: "#A89AD8", // lavender (alternatives)
+    railInactive: "#3A3B35",
   },
   fonts: {
     sansEn: "'Inter', sans-serif",
