@@ -50,6 +50,7 @@ export interface BuildLangSummary {
   vttPath: string;
   chaptersPath: string;
   narrationWavPath: string;
+  finalMp4Path: string;
   buildLogPath: string;
   findings: Finding[];
 }
@@ -66,6 +67,7 @@ export async function runBuild(
     offline?: boolean;
     provider?: TtsProvider;
     voiceFallback?: boolean;
+    renderMp4?: boolean;
   } = {},
 ): Promise<BuildResult> {
   const checkRes = await runStaticCheck(lessonFile, { writeArtifacts: true });
@@ -126,6 +128,7 @@ export async function runBuild(
         vttPath: "",
         chaptersPath: "",
         narrationWavPath: "",
+        finalMp4Path: "",
         buildLogPath,
         findings,
       });
@@ -192,9 +195,9 @@ export async function runBuild(
     const narrationWavPath = path.join(outDir, `narration_${lang}.wav`);
     await mixNarrationWav(ir, timeline, voiceRes.audioPaths, narrationWavPath);
 
-    // If ffmpeg + browser toolchain are installed and not in mock-only CI, encode & mux MP4
+    // If ffmpeg + browser toolchain are installed and MP4 rendering is enabled, encode & mux MP4
     const finalMp4Path = path.join(outDir, `${ir.lessonId}_${lang}.mp4`);
-    if (hasFfmpegToolchain() && process.env.LESSON_FORGE_RENDER_MP4 === "1") {
+    if (hasFfmpegToolchain() && (options.renderMp4 || process.env.LESSON_FORGE_RENDER_MP4 === "1")) {
       const { renderSceneMp4 } = await import("../render/remotion-render.js");
       const concatListPath = path.join(outDir, "concat.txt");
       const concatLines: string[] = [];
@@ -254,6 +257,7 @@ export async function runBuild(
       vttPath,
       chaptersPath,
       narrationWavPath,
+      finalMp4Path: existsSync(finalMp4Path) ? finalMp4Path : "",
       buildLogPath,
       findings,
     });

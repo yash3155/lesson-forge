@@ -55,11 +55,13 @@ export async function renderSceneMp4(params: {
     gl: process.platform === "win32" ? "swangle" as const : hw.remotionGl,
     enableMultiProcessOnLinux: true,
   };
+  const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || undefined;
   const composition = await selectComposition({
     serveUrl,
     id: "LessonVideo",
     inputProps,
     chromiumOptions,
+    ...(browserExecutable ? { browserExecutable } : {}),
   });
 
   await renderMedia({
@@ -70,6 +72,7 @@ export async function renderSceneMp4(params: {
     concurrency: Math.min(2, hw.remotionConcurrency),
     hardwareAcceleration: "disable",
     chromiumOptions,
+    ...(browserExecutable ? { browserExecutable } : {}),
     outputLocation: outMp4Path,
     inputProps,
     frameRange: [sceneTL.startFrame, sceneTL.startFrame + sceneTL.durationFrames - 1],
@@ -90,11 +93,13 @@ export async function renderThumbnailPng(params: {
     gl: hw.remotionGl,
     enableMultiProcessOnLinux: true,
   };
+  const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || undefined;
   const composition = await selectComposition({
     serveUrl,
     id: "LessonVideo",
     inputProps,
     chromiumOptions,
+    ...(browserExecutable ? { browserExecutable } : {}),
   });
 
   await renderStill({
@@ -103,6 +108,7 @@ export async function renderThumbnailPng(params: {
     output: outPngPath,
     frame,
     chromiumOptions,
+    ...(browserExecutable ? { browserExecutable } : {}),
     inputProps,
   });
 }

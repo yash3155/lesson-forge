@@ -10,6 +10,49 @@ Turn a **source-grounded lesson script** into a **complete, narrated, formula-ac
 
 Most "AI video" pipelines generate content and then run long lists of QA checks after the fact. They then loop: rewriting, re-rendering and re-checking. `lesson-forge` inverts that. The author writes **one typed lesson file** (`lesson.yaml`) in which narration, formulas, calculations, definitions, visual cues and sources live **together**. Every number that is spoken or shown is **computed** from declared inputs and cross-checked against the textbook value. Every visual cue is placed **at a narration boundary**, and timing comes from **measured audio**, not estimates. Every template **rejects content that will not fit** before anything renders. The build needs no LLM and uses pinned tools. Voices are the best available per language: Kokoro `af_heart` (English, offline) and Microsoft `hi-IN-SwaraNeural` (Hindi). Each sentence is voiced **once and frozen**, so a voice service changing later cannot alter a finished video. Most "QA issues" therefore become **compile errors** that are caught in seconds by `video check`, instead of defects found in a finished video.
 
+## Produce a chapter video from the command line (macOS and Windows)
+
+No IDE, editor, or GUI is required. Every step below works from Terminal on macOS (Apple Silicon `darwin-arm64` or Intel `darwin-x64`) or Command Prompt on Windows (`win32-x64`) using a keyboard and screen reader.
+
+1. Confirm you are in the `lesson-forge` repository root directory (the folder containing `package.json`).
+2. Ensure Node.js 22 LTS (or `>=22 <27`) is installed and local npm dependencies (`node_modules`) are present.
+3. Ensure `dist/` is compiled by running `npm run build` once after cloning or updating source files.
+4. Provision the offline toolchain outside the repository once per machine before running production:
+   - On Windows (`win32-x64`), `ffmpeg`, `ffprobe`, and Remotion's Chrome Headless Shell must exist in `%LOCALAPPDATA%\lesson-forge` (or `node_modules\.remotion`).
+   - On macOS (`darwin-arm64` or `darwin-x64`), a fresh Mac cannot render without prerequisites. Note that `toolchain.lock.json` currently has `"items": {}` and does not yet include macOS download entries. You must first copy a Mac-compatible offline toolchain bundle (containing `ffmpeg`, `ffprobe`, and Remotion's `chrome-headless-shell` for `mac-arm64` or `mac-x64`) to the Mac and install it offline with `node ./bin/video.mjs setup --from <offline-bundle-dir>`.
+5. Ensure the chapter has frozen voice segments under `projects/<book>/chapters/<chapter>/voice/en/` (and `voice/hi/` if producing Hindi). Production is offline by default and will not synthesize or download audio.
+6. Run the single production command, replacing `<book>` and `<chapter>` with your target project (for example `hull-9e` and `ch04`):
+
+```text
+npm run produce:chapter -- --book hull-9e --chapter ch04
+```
+
+7. Read the plain-text stage log. It prints your detected platform and architecture (for example `Platform: darwin-arm64` or `Platform: win32-x64`), then runs Stages 0 through 8 in order:
+   - Stage 0: Offline preflight (Node, dependencies, `toolchain.lock.json`, `ffmpeg`, `ffprobe`, Remotion browser)
+   - Stage 1: Locate and validate chapter script (`authoring/lesson.yaml` or `inputs/draft_script.md`, plus optional `inputs/draft_script.hi.md`)
+   - Stage 2: Prepare machine-readable lesson data
+   - Stage 3: Run static checks
+   - Stage 4: Prepare layouts and verify safe areas
+   - Stage 5: Build timeline and verify frozen voice segments
+   - Stage 6: Render and mux chapter video
+   - Stage 7: Run media review and package result
+   - Stage 8: Output paths (prints `Output (en): <path>` and, if Hindi is present, `Output (hi): <path>`)
+8. Locate your finished videos in the common library folder (default `~/Videos/lesson-forge-library/<book>/<chNN-slug>/english/` and `hindi/`).
+9. Resume after a failure by fixing only the reported missing prerequisite, missing script field, or missing voice segment, then re-run the exact same command. Existing caches (`build/cache`, `build/scenes`, frozen `voice/`, and `manifest.json`) are reused automatically so only changed stages rebuild.
+
+## Minimal script-only format (`inputs/draft_script.md`)
+
+If a chapter does not yet have `authoring/lesson.yaml`, place an English script at `projects/<book>/chapters/<chapter>/inputs/draft_script.md` (and an optional Hindi script at `inputs/draft_script.hi.md`). Each scene must declare explicit fields; the converter never invents financial facts, calculations, values, sources, or Hindi translations:
+
+1. Start sections with `## <number> <section title>`.
+2. Start each scene with `### Scene <N>: <scene title>`.
+3. Add `TEMPLATE: <template_id>` (for example `concept_card`, `definition_card`, `formula_derivation`, `worked_example`, `comparison_table`, `misconception_split`, `roadmap`, `recap`).
+4. Add `DEFINES: <comma-separated terms or none>`.
+5. Add `SHOW:` followed by numbered visual items (`1. Text: ...`, `1. Question: ...`, `1. Table row: col1 | col2`, or `1. \`\`\`latex ... \`\`\``).
+6. For `worked_example` scenes, add a `CALC:` block with explicit `inputs:`, `expr:`, and `expect:`.
+7. Add `SAY:` followed by the spoken narration using `[SHOW 1]`, `[SHOW 2]` cue markers.
+8. Add `SOURCE: [<citation>]` on every scene.
+
 ## User-facing flow
 
 ```text

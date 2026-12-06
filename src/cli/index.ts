@@ -5,6 +5,7 @@ import { runDoctor } from "./doctor.js";
 import { runImportMap } from "./import-map.js";
 import { runPackageCommand } from "./package.js";
 import { runPrepareCommand } from "./prepare.js";
+import { runProduceChapterCommand } from "./produce-chapter.js";
 import { runReviewCommand } from "./review.js";
 import { runSetup } from "./setup.js";
 import { runShortsCommand } from "./shorts.js";
@@ -120,6 +121,20 @@ export function buildProgram(): Command {
     .option("--library <dir>", "Override target library directory")
     .action(async (book: string, chapter: string | undefined, opts: { library?: string }) => {
       const ok = await runShortsCommand(book, chapter, opts);
+      if (!ok) {
+        process.exitCode = 1;
+      }
+    });
+
+  program
+    .command("produce-chapter")
+    .description("Run the full offline chapter video production pipeline")
+    .requiredOption("--book <book>", "Book id (e.g. hull-9e)")
+    .requiredOption("--chapter <chapter>", "Chapter id (e.g. ch04)")
+    .option("--library <dir>", "Override target library directory")
+    .option("--keep-intermediates", "Keep build/ intermediates after packaging")
+    .action(async (opts: { book: string; chapter: string; library?: string; keepIntermediates?: boolean }) => {
+      const ok = await runProduceChapterCommand(opts);
       if (!ok) {
         process.exitCode = 1;
       }
