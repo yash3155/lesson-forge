@@ -133,7 +133,8 @@ export function buildProgram(): Command {
     .requiredOption("--chapter <chapter>", "Chapter id (e.g. ch04)")
     .option("--library <dir>", "Override target library directory")
     .option("--keep-intermediates", "Keep build/ intermediates after packaging")
-    .action(async (opts: { book: string; chapter: string; library?: string; keepIntermediates?: boolean }) => {
+    .option("--synth-local", "Synthesize missing offline voices (Kokoro English) using local speech-sidecar")
+    .action(async (opts: { book: string; chapter: string; library?: string; keepIntermediates?: boolean; synthLocal?: boolean }) => {
       const ok = await runProduceChapterCommand(opts);
       if (!ok) {
         process.exitCode = 1;

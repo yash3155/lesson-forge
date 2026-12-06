@@ -14,7 +14,7 @@ import {
 import { runStaticCheck } from "../qa/check.js";
 import { runPrepare } from "../qa/prepare.js";
 import { runReview } from "../qa/review.js";
-import type { TtsProvider } from "../speech/tts/index.js";
+import { SidecarTtsProvider, type TtsProvider } from "../speech/tts/index.js";
 import { runBuild } from "./build.js";
 import { runPackage } from "./package.js";
 import { checkChapterFrozenVoices, runOfflinePreflight } from "./preflight.js";
@@ -29,6 +29,8 @@ export interface ProduceChapterOptions {
   chapter: string;
   library?: string;
   keepIntermediates?: boolean;
+  /** Synthesize missing offline-capable (e.g. local Kokoro English) voices via local speech-sidecar. */
+  synthLocal?: boolean;
   /** Internal test hook to allow running without ffmpeg/browser binaries in CI. */
   skipMediaPreflight?: boolean;
   /** Internal test hook to skip MP4 encoding when ffmpeg/browser are absent in CI. */
@@ -213,20 +215,45 @@ export async function runProduceChapter(
 
   // Stage 5: Verify frozen voice segments and build timeline
   log("Stage 5: Build timeline and verify frozen voice segments - starting");
-  const voiceCheck = await checkChapterFrozenVoices(checkRes.baseDir, checkRes.irPaths);
-  if (!voiceCheck.ok) {
-    const details = voiceCheck.issues
-      .map((iss) => `- ${iss.item}: ${iss.detail}\n  Offline fix: ${iss.remediation}`)
-      .join("\n");
-    log(`FAILED at Stage 5 (Build timeline and verify frozen voice segments):\n${details}`);
-    return {
-      ok: false,
-      failedStage: "Stage 5: Build timeline and verify frozen voice segments",
-      error: details,
-      platformArch: preflight.platformArch,
-      languagesProduced: [],
-      outputPaths: {},
-    };
+  let ttsProvider: TtsProvider = new FrozenOnlyTtsProvider();
+  if (options.synthLocal) {
+    const sidecarBase = path.join(repoRoot, "sidecar", ".venv");
+    const sidecarBin =
+      process.platform === "win32"
+        ? path.join(sidecarBase, "Scripts", "speech-sidecar.exe")
+        : path.join(sidecarBase, "bin", "speech-sidecar");
+    if (!existsSync(sidecarBin)) {
+      const msg =
+        `Local speech sidecar not found at ${sidecarBin}. ` +
+        "Install it once with: uv sync --project sidecar --extra kokoro";
+      log(`FAILED at Stage 5 (Build timeline and verify frozen voice segments): ${msg}`);
+      return {
+        ok: false,
+        failedStage: "Stage 5: Build timeline and verify frozen voice segments",
+        error: msg,
+        platformArch: preflight.platformArch,
+        languagesProduced: [],
+        outputPaths: {},
+      };
+    }
+    ttsProvider = new SidecarTtsProvider(sidecarBin);
+    log(`Stage 5: Using local offline speech sidecar (${sidecarBin}) for any unfrozen offline voices.`);
+  } else {
+    const voiceCheck = await checkChapterFrozenVoices(checkRes.baseDir, checkRes.irPaths);
+    if (!voiceCheck.ok) {
+      const details = voiceCheck.issues
+        .map((iss) => `- ${iss.item}: ${iss.detail}\n  Offline fix: ${iss.remediation}`)
+        .join("\n");
+      log(`FAILED at Stage 5 (Build timeline and verify frozen voice segments):\n${details}`);
+      return {
+        ok: false,
+        failedStage: "Stage 5: Build timeline and verify frozen voice segments",
+        error: details,
+        platformArch: preflight.platformArch,
+        languagesProduced: [],
+        outputPaths: {},
+      };
+    }
   }
   log("Stage 5: Build timeline and verify frozen voice segments - passed");
 
@@ -234,7 +261,7 @@ export async function runProduceChapter(
   log("Stage 6: Render and mux chapter video - starting");
   const buildRes = await runBuild(preparedLesson.lessonFile, {
     offline: true,
-    provider: new FrozenOnlyTtsProvider(),
+    provider: ttsProvider,
     renderMp4: options.renderMp4 ?? true,
   });
   if (buildRes.hasBlocker) {
@@ -343,6 +370,7 @@ export async function runProduceChapterCommand(opts: {
   chapter?: string;
   library?: string;
   keepIntermediates?: boolean;
+  synthLocal?: boolean;
 }): Promise<boolean> {
   if (!opts.book || !opts.chapter) {
     const logger = createLogger();
@@ -354,6 +382,7 @@ export async function runProduceChapterCommand(opts: {
     chapter: opts.chapter,
     library: opts.library,
     keepIntermediates: opts.keepIntermediates,
+    synthLocal: opts.synthLocal,
   });
   return res.ok;
 }

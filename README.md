@@ -23,6 +23,8 @@ No IDE, editor, or GUI is required. Every step below works from Terminal on macO
      1. Place macOS `ffmpeg` and `ffprobe` binaries (matching `darwin-arm64` or `darwin-x64`) in `~/Library/Caches/lesson-forge/bin/` and make them executable (`chmod +x ~/Library/Caches/lesson-forge/bin/ffmpeg ~/Library/Caches/lesson-forge/bin/ffprobe`), **or** install a Mac-compatible offline bundle with `node ./bin/video.mjs setup --from <offline-bundle-dir>`.
      2. Place Remotion's `chrome-headless-shell` (`mac-arm64` or `mac-x64`) in `~/Library/Caches/lesson-forge/browser/chrome-headless-shell/<version>/` (or run `node ./bin/video.mjs setup --with browser` once while online, or set `REMOTION_BROWSER_EXECUTABLE`).
 5. Ensure the chapter has frozen voice segments under `projects/<book>/chapters/<chapter>/voice/en/` (and `voice/hi/` if producing Hindi). Production is offline by default and will not synthesize or download audio.
+   - If you are on a fresh Mac without copied `voice/en/` files, install the local Python speech sidecar once (`uv sync --project sidecar --extra kokoro` with the Kokoro model in `~/Library/Caches/lesson-forge/models/`), then pass `--synth-local` so English Kokoro voices are synthesized and frozen **100% locally** without any network or AI calls:
+     `./scripts/produce-chapter-mac.sh hull-9e ch04 --synth-local`
 6. Run the single production command, replacing `<book>` and `<chapter>` with your target project (for example `hull-9e` and `ch04`):
 
 ```text
