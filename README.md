@@ -35,6 +35,26 @@ On macOS Terminal, you can also use the wrapper script (make it executable once 
 ./scripts/produce-chapter-mac.sh hull-9e ch04
 ```
 
+### Step-by-step macOS dependency check and run (Terminal)
+
+Run these numbered commands in Terminal from the `lesson-forge` folder to verify every Mac dependency before running the script:
+
+1. Confirm you are in the repository root (`package.json` exists):
+   `ls package.json`
+2. Check your Mac architecture (`arm64` for Apple Silicon or `x86_64` for Intel) and Node.js version (must be `v22.x` to `v26.x`):
+   `uname -m && node -v`
+3. Check that local npm packages and the compiled CLI exist (if `dist/` is missing, build it offline with `npm run build`):
+   `ls -d node_modules dist/src/cli/index.js`
+4. Check that macOS `ffmpeg` and `ffprobe` are installed and executable in the shared Mac toolchain folder:
+   `~/Library/Caches/lesson-forge/bin/ffmpeg -version && ~/Library/Caches/lesson-forge/bin/ffprobe -version`
+5. Check that Remotion's Chrome Headless Shell for macOS exists locally (or `REMOTION_BROWSER_EXECUTABLE` is set):
+   `ls ~/Library/Caches/lesson-forge/browser/chrome-headless-shell` (or `ls node_modules/.remotion/chrome-headless-shell`)
+6. Check that your chapter has either `authoring/lesson.yaml` or `inputs/draft_script.md`, plus frozen English voice files:
+   `ls projects/<book>/chapters/<chapter>/inputs/draft_script.md projects/<book>/chapters/<chapter>/voice/en/voice.lock.json`
+   *(If you also want Hindi output, verify `inputs/draft_script.hi.md` and `voice/hi/voice.lock.json` exist too.)*
+7. Make the Mac wrapper script executable once and run it for your chapter:
+   `chmod +x scripts/produce-chapter-mac.sh && ./scripts/produce-chapter-mac.sh <book> <chapter>`
+
 7. Read the plain-text stage log. It prints your detected platform and architecture (for example `Platform: darwin-arm64` or `Platform: win32-x64`), then runs Stages 0 through 8 in order:
    - Stage 0: Offline preflight (Node, dependencies, `toolchain.lock.json`, `ffmpeg`, `ffprobe`, Remotion browser)
    - Stage 1: Locate and validate chapter script (`authoring/lesson.yaml` or `inputs/draft_script.md`, plus optional `inputs/draft_script.hi.md`)
