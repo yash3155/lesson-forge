@@ -19,12 +19,20 @@ No IDE, editor, or GUI is required. Every step below works from Terminal on macO
 3. Ensure `dist/` is compiled by running `npm run build` once after cloning or updating source files.
 4. Provision the offline toolchain outside the repository once per machine before running production:
    - On Windows (`win32-x64`), `ffmpeg`, `ffprobe`, and Remotion's Chrome Headless Shell must exist in `%LOCALAPPDATA%\lesson-forge` (or `node_modules\.remotion`).
-   - On macOS (`darwin-arm64` or `darwin-x64`), a fresh Mac cannot render without prerequisites. Note that `toolchain.lock.json` currently has `"items": {}` and does not yet include macOS download entries. You must first copy a Mac-compatible offline toolchain bundle (containing `ffmpeg`, `ffprobe`, and Remotion's `chrome-headless-shell` for `mac-arm64` or `mac-x64`) to the Mac and install it offline with `node ./bin/video.mjs setup --from <offline-bundle-dir>`.
+   - On macOS (`darwin-arm64` or `darwin-x64`), a fresh Mac cannot render without prerequisites. Note that `toolchain.lock.json` currently has `"items": {}` and does not yet include macOS download entries. Before running offline production on a Mac:
+     1. Place macOS `ffmpeg` and `ffprobe` binaries (matching `darwin-arm64` or `darwin-x64`) in `~/Library/Caches/lesson-forge/bin/` and make them executable (`chmod +x ~/Library/Caches/lesson-forge/bin/ffmpeg ~/Library/Caches/lesson-forge/bin/ffprobe`), **or** install a Mac-compatible offline bundle with `node ./bin/video.mjs setup --from <offline-bundle-dir>`.
+     2. Place Remotion's `chrome-headless-shell` (`mac-arm64` or `mac-x64`) in `~/Library/Caches/lesson-forge/browser/chrome-headless-shell/<version>/` (or run `node ./bin/video.mjs setup --with browser` once while online, or set `REMOTION_BROWSER_EXECUTABLE`).
 5. Ensure the chapter has frozen voice segments under `projects/<book>/chapters/<chapter>/voice/en/` (and `voice/hi/` if producing Hindi). Production is offline by default and will not synthesize or download audio.
 6. Run the single production command, replacing `<book>` and `<chapter>` with your target project (for example `hull-9e` and `ch04`):
 
 ```text
 npm run produce:chapter -- --book hull-9e --chapter ch04
+```
+
+On macOS Terminal, you can also use the wrapper script (make it executable once with `chmod +x scripts/produce-chapter-mac.sh`):
+
+```text
+./scripts/produce-chapter-mac.sh hull-9e ch04
 ```
 
 7. Read the plain-text stage log. It prints your detected platform and architecture (for example `Platform: darwin-arm64` or `Platform: win32-x64`), then runs Stages 0 through 8 in order:
