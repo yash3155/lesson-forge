@@ -11,6 +11,7 @@ meta:
     chapter: 4
   languages:
     - en
+    - hi
   currency: USD
   targetMinutes: 35
 sources:

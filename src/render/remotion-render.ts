@@ -1,7 +1,14 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
-import { ensureBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
+import {
+  ensureBrowser,
+  openBrowser,
+  renderMedia,
+  renderStill,
+  selectComposition,
+  type HeadlessBrowser,
+} from "@remotion/renderer";
 import { detectHardwareProfile, resolveRepoRoot, resolveToolchainDir } from "../core/index.js";
 import type { LessonIR, TimelineIR } from "../lesson/ir.js";
 
@@ -36,14 +43,27 @@ export async function ensureToolchainBrowser(): Promise<string | null> {
   return "path" in res && typeof res.path === "string" ? res.path : null;
 }
 
+export async function openSceneBrowser(crf = 20): Promise<HeadlessBrowser> {
+  const hw = await detectHardwareProfile(crf);
+  const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || undefined;
+  return openBrowser("chrome", {
+    ...(browserExecutable ? { browserExecutable } : {}),
+    chromiumOptions: {
+      gl: hw.remotionGl,
+      enableMultiProcessOnLinux: true,
+    },
+  });
+}
+
 export async function renderSceneMp4(params: {
   ir: LessonIR;
   timeline: TimelineIR;
   sceneIndex: number;
   outMp4Path: string;
   crf?: number;
+  puppeteerInstance?: HeadlessBrowser;
 }): Promise<void> {
-  const { ir, timeline, sceneIndex, outMp4Path, crf = 20 } = params;
+  const { ir, timeline, sceneIndex, outMp4Path, crf = 20, puppeteerInstance } = params;
   const sceneTL = timeline.scenes[sceneIndex];
   if (!sceneTL) {
     throw new Error(`Scene index ${String(sceneIndex)} not found in timeline`);
@@ -52,7 +72,7 @@ export async function renderSceneMp4(params: {
   const serveUrl = await getRemotionBundleUrl();
   const inputProps = { ir, timeline };
   const chromiumOptions = {
-    gl: process.platform === "win32" ? "swangle" as const : hw.remotionGl,
+    gl: hw.remotionGl,
     enableMultiProcessOnLinux: true,
   };
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || undefined;
@@ -61,7 +81,8 @@ export async function renderSceneMp4(params: {
     id: "LessonVideo",
     inputProps,
     chromiumOptions,
-    ...(browserExecutable ? { browserExecutable } : {}),
+    ...(puppeteerInstance ? { puppeteerInstance } : {}),
+    ...(!puppeteerInstance && browserExecutable ? { browserExecutable } : {}),
   });
 
   await renderMedia({
@@ -70,9 +91,10 @@ export async function renderSceneMp4(params: {
     codec: "h264",
     pixelFormat: "yuv420p",
     concurrency: Math.min(2, hw.remotionConcurrency),
-    hardwareAcceleration: "disable",
+    hardwareAcceleration: "if-possible",
     chromiumOptions,
-    ...(browserExecutable ? { browserExecutable } : {}),
+    ...(puppeteerInstance ? { puppeteerInstance } : {}),
+    ...(!puppeteerInstance && browserExecutable ? { browserExecutable } : {}),
     outputLocation: outMp4Path,
     inputProps,
     frameRange: [sceneTL.startFrame, sceneTL.startFrame + sceneTL.durationFrames - 1],

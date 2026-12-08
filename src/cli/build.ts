@@ -198,24 +198,38 @@ export async function runBuild(
     // If ffmpeg + browser toolchain are installed and MP4 rendering is enabled, encode & mux MP4
     const finalMp4Path = path.join(outDir, `${ir.lessonId}_${lang}.mp4`);
     if (hasFfmpegToolchain() && (options.renderMp4 || process.env.LESSON_FORGE_RENDER_MP4 === "1")) {
-      const { renderSceneMp4 } = await import("../render/remotion-render.js");
+      const { openSceneBrowser, renderSceneMp4 } = await import("../render/remotion-render.js");
       const concatListPath = path.join(outDir, "concat.txt");
       const concatLines: string[] = [];
-      for (let si = 0; si < ir.scenes.length; si++) {
-        const sc = ir.scenes[si];
-        if (!sc) continue;
-        const themeHash = hashCanonical({ theme: THEME, templateVersion: TEMPLATE_VERSION }).slice(0, 12);
-        const scMp4 = path.join(
-          checkRes.baseDir,
-          "build",
-          "scenes",
-          `${sc.id}.${sc.hash}.${themeHash}.mp4`,
-        );
-        if (!existsSync(scMp4)) {
-          await mkdir(path.dirname(scMp4), { recursive: true });
-          await renderSceneMp4({ ir, timeline, sceneIndex: si, outMp4Path: scMp4 });
+      let sharedBrowser: Awaited<ReturnType<typeof openSceneBrowser>> | undefined;
+      try {
+        for (let si = 0; si < ir.scenes.length; si++) {
+          const sc = ir.scenes[si];
+          if (!sc) continue;
+          const themeHash = hashCanonical({ theme: THEME, templateVersion: TEMPLATE_VERSION }).slice(0, 12);
+          const scMp4 = path.join(
+            checkRes.baseDir,
+            "build",
+            "scenes",
+            `${sc.id}.${sc.hash}.${themeHash}.mp4`,
+          );
+          if (!existsSync(scMp4)) {
+            await mkdir(path.dirname(scMp4), { recursive: true });
+            sharedBrowser ??= await openSceneBrowser();
+            await renderSceneMp4({
+              ir,
+              timeline,
+              sceneIndex: si,
+              outMp4Path: scMp4,
+              puppeteerInstance: sharedBrowser,
+            });
+          }
+          concatLines.push(`file '${scMp4.replace(/'/g, "'\\''")}'`);
         }
-        concatLines.push(`file '${scMp4.replace(/'/g, "'\\''")}'`);
+      } finally {
+        if (sharedBrowser) {
+          await sharedBrowser.close({ silent: true });
+        }
       }
       await writeFile(concatListPath, concatLines.join("\n") + "\n", "utf8");
       const silentMp4 = path.join(outDir, `silent_${lang}.mp4`);
