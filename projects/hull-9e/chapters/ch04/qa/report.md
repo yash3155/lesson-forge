@@ -1,0 +1,122 @@
+# QA Report
+
+- **Lesson:** `C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml`
+- **Package blocked:** false
+
+## Findings
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:295): All-caps token 'US' in 'sc_04' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:295): All-caps token 'US' in 'sc_04' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:312): All-caps token 'US' in 'sc_04' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:312): All-caps token 'US' in 'sc_04' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:345): All-caps token 'AA' in 'sc_05' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:363): All-caps token 'AA' in 'sc_05' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:345): All-caps token 'UK' in 'sc_05' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:357): All-caps token 'UK' in 'sc_05' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:395): All-caps token 'EONIA' in 'sc_06' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:413): All-caps token 'EONIA' in 'sc_06' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:395): All-caps token 'SONIA' in 'sc_06' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:413): All-caps token 'SONIA' in 'sc_06' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:395): All-caps token 'UK' in 'sc_06' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:413): All-caps token 'UK' in 'sc_06' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:489): All-caps token 'AA' in 'sc_08' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:500): All-caps token 'AA' in 'sc_08' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1524): All-caps token 'RF' in 'sc_36' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1560): All-caps token 'RF' in 'sc_37' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1573): All-caps token 'RF' in 'sc_37' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1609): All-caps token 'RT' in 'sc_38' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1697): All-caps token 'RF' in 'sc_40' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1785): All-caps token 'OTC' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1772): All-caps token 'RF' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1791): All-caps token 'RF' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1772): All-caps token 'RK' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1772): All-caps token 'RK' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1785): All-caps token 'RK' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1791): All-caps token 'RK' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1772): All-caps token 'RM' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1772): All-caps token 'RM' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1785): All-caps token 'RM' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1791): All-caps token 'RM' in 'sc_42' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1887): All-caps token 'MTM' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1887): All-caps token 'RF' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1887): All-caps token 'RF' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1899): All-caps token 'RF' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1899): All-caps token 'RF' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1887): All-caps token 'RK' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1887): All-caps token 'RK' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1899): All-caps token 'RK' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1899): All-caps token 'RM' in 'sc_45' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1922): All-caps token 'MTM' in 'sc_46' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1922): All-caps token 'RF' in 'sc_46' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1922): All-caps token 'RK' in 'sc_46' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1922): All-caps token 'RK' in 'sc_46' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1922): All-caps token 'RK' in 'sc_46' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1922): All-caps token 'VFRA' in 'sc_46' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2033): All-caps token 'PV' in 'sc_49' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2126): All-caps token 'DV' in 'sc_52' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2612): All-caps token 'US' in 'sc_66' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2709): All-caps token 'UK' in 'sc_68' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2722): All-caps token 'UK' in 'sc_68' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2865): All-caps token 'PAUSE' in 'sc_71' (en) has no lexicon or glossary entry
+- **[MEDIUM] LEXICON** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2912): All-caps token 'PAUSE' in 'sc_72' (en) has no lexicon or glossary entry
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:188): Segment in 'sc_01' (en) has 77 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:256): Segment in 'sc_03' (en) has 75 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:295): Segment in 'sc_04' (en) has 75 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:345): Segment in 'sc_05' (en) has 79 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:395): Segment in 'sc_06' (en) has 80 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:445): Segment in 'sc_07' (en) has 78 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:489): Segment in 'sc_08' (en) has 72 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:550): Segment in 'sc_10' (en) has 74 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:602): Segment in 'sc_11' (en) has 87 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:629): Segment in 'sc_12' (en) has 81 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:655): Segment in 'sc_13' (en) has 77 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:681): Segment in 'sc_14' (en) has 91 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:721): Segment in 'sc_15' (en) has 76 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:804): Segment in 'sc_17' (en) has 88 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:843): Segment in 'sc_18' (en) has 83 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:876): Segment in 'sc_19' (en) has 85 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:955): Segment in 'sc_21' (en) has 78 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:984): Segment in 'sc_22' (en) has 61 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1035): Segment in 'sc_23' (en) has 85 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1064): Segment in 'sc_24' (en) has 79 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1090): Segment in 'sc_25' (en) has 110 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1119): Segment in 'sc_26' (en) has 72 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1158): Segment in 'sc_27' (en) has 75 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1244): Segment in 'sc_29' (en) has 77 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1286): Segment in 'sc_30' (en) has 76 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1316): Segment in 'sc_31' (en) has 79 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1351): Segment in 'sc_32' (en) has 69 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1404): Segment in 'sc_33' (en) has 78 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1479): Segment in 'sc_35' (en) has 71 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1524): Segment in 'sc_36' (en) has 80 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1560): Segment in 'sc_37' (en) has 76 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1597): Segment in 'sc_38' (en) has 86 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1640): Segment in 'sc_39' (en) has 83 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1685): Segment in 'sc_40' (en) has 71 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1772): Segment in 'sc_42' (en) has 89 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1817): Segment in 'sc_43' (en) has 86 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1852): Segment in 'sc_44' (en) has 81 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1887): Segment in 'sc_45' (en) has 77 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1922): Segment in 'sc_46' (en) has 79 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:1951): Segment in 'sc_47' (en) has 71 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2023): Segment in 'sc_49' (en) has 84 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2056): Segment in 'sc_50' (en) has 73 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2078): Segment in 'sc_51' (en) has 73 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2126): Segment in 'sc_52' (en) has 78 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2155): Segment in 'sc_53' (en) has 64 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2181): Segment in 'sc_54' (en) has 73 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2208): Segment in 'sc_55' (en) has 66 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2243): Segment in 'sc_56' (en) has 71 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2291): Segment in 'sc_57' (en) has 65 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2380): Segment in 'sc_59' (en) has 76 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2405): Segment in 'sc_60' (en) has 81 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2435): Segment in 'sc_61' (en) has 74 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2471): Segment in 'sc_62' (en) has 80 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2536): Segment in 'sc_64' (en) has 83 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2570): Segment in 'sc_65' (en) has 82 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2612): Segment in 'sc_66' (en) has 77 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2663): Segment in 'sc_67' (en) has 79 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2709): Segment in 'sc_68' (en) has 76 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2761): Segment in 'sc_69' (en) has 75 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2814): Segment in 'sc_70' (en) has 107 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2865): Segment in 'sc_71' (en) has 83 words (> 45)
+- **[MEDIUM] PACE** (C:\code\lesson-forge\lesson-forge\projects\hull-9e\chapters\ch04\authoring\lesson.yaml:2912): Segment in 'sc_72' (en) has 85 words (> 45)

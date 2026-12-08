@@ -1,0 +1,1631 @@
+{
+  "lessonFile": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+  "hasBlocker": false,
+  "hasUnwaivedHighOrBlocker": false,
+  "findings": [
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'US' in 'sc_04' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_04:US:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 295,
+        "col": 15,
+        "path": "sections.[0].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "7ca24715fcb1492399e0e412a3631b422019d52fbde694ae39279a7f86710e3a"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'US' in 'sc_04' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_04:US:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 295,
+        "col": 15,
+        "path": "sections.[0].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "7ca24715fcb1492399e0e412a3631b422019d52fbde694ae39279a7f86710e3a"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'US' in 'sc_04' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_04:US:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 312,
+        "col": 15,
+        "path": "sections.[0].scenes.[3].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "7ca24715fcb1492399e0e412a3631b422019d52fbde694ae39279a7f86710e3a"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'US' in 'sc_04' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_04:US:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 312,
+        "col": 15,
+        "path": "sections.[0].scenes.[3].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "7ca24715fcb1492399e0e412a3631b422019d52fbde694ae39279a7f86710e3a"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'AA' in 'sc_05' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_05:AA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 345,
+        "col": 15,
+        "path": "sections.[0].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "81876780aca7c7a53f1dacfabb876cb967c3d31cc7ae2cf5919182fd034c2db9"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'AA' in 'sc_05' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_05:AA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 363,
+        "col": 15,
+        "path": "sections.[0].scenes.[4].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "81876780aca7c7a53f1dacfabb876cb967c3d31cc7ae2cf5919182fd034c2db9"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'UK' in 'sc_05' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_05:UK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 345,
+        "col": 15,
+        "path": "sections.[0].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "8668436b9d72b35d4ac1e8f85a2254d362c7224f7f6c502fd4c13e8184d5eddc"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'UK' in 'sc_05' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_05:UK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 357,
+        "col": 15,
+        "path": "sections.[0].scenes.[4].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "8668436b9d72b35d4ac1e8f85a2254d362c7224f7f6c502fd4c13e8184d5eddc"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'EONIA' in 'sc_06' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_06:EONIA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 395,
+        "col": 15,
+        "path": "sections.[0].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "5831620721405ff32dd8b9366a7d0fe553aa321e17f32755be54974a76d156c2"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'EONIA' in 'sc_06' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_06:EONIA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 413,
+        "col": 15,
+        "path": "sections.[0].scenes.[5].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "5831620721405ff32dd8b9366a7d0fe553aa321e17f32755be54974a76d156c2"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'SONIA' in 'sc_06' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_06:SONIA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 395,
+        "col": 15,
+        "path": "sections.[0].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "876534c0dc843d4a3fee611785868b34d00f1a8388da5b6f9ba965ef78ceeab8"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'SONIA' in 'sc_06' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_06:SONIA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 413,
+        "col": 15,
+        "path": "sections.[0].scenes.[5].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "876534c0dc843d4a3fee611785868b34d00f1a8388da5b6f9ba965ef78ceeab8"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'UK' in 'sc_06' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_06:UK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 395,
+        "col": 15,
+        "path": "sections.[0].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "96f059190f688baa24ac708deb7ca5135f6989d52676dde0020c9fbc165a5ef7"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'UK' in 'sc_06' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_06:UK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 413,
+        "col": 15,
+        "path": "sections.[0].scenes.[5].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "96f059190f688baa24ac708deb7ca5135f6989d52676dde0020c9fbc165a5ef7"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'AA' in 'sc_08' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_08:AA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 489,
+        "col": 15,
+        "path": "sections.[0].scenes.[7].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "cdf3bca9e95b5af58762b358b0a8bac57ca7f9f4060afc5a96d2825fd015cc82"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'AA' in 'sc_08' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_08:AA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 500,
+        "col": 15,
+        "path": "sections.[0].scenes.[7].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "cdf3bca9e95b5af58762b358b0a8bac57ca7f9f4060afc5a96d2825fd015cc82"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_36' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_36:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1524,
+        "col": 15,
+        "path": "sections.[5].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "9b414b7bb6454030f3ba7f64d68e2962f494ff30c5f80ab00d0cd470ebd9b0a8"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_37' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_37:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1560,
+        "col": 15,
+        "path": "sections.[5].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "43d398638efbc9f1608e1b891d41b9d12c406d4accf2a5fa7771ea86f9ae64ff"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_37' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_37:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1573,
+        "col": 15,
+        "path": "sections.[5].scenes.[3].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "43d398638efbc9f1608e1b891d41b9d12c406d4accf2a5fa7771ea86f9ae64ff"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RT' in 'sc_38' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_38:RT:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1609,
+        "col": 15,
+        "path": "sections.[5].scenes.[4].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "076862468c25f73d9391f6c18cd85024632ef93c1cd8fc099be3d8019dd8fb1b"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_40' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_40:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1697,
+        "col": 15,
+        "path": "sections.[5].scenes.[6].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "522d7cbc14cc56ed590aae138e2ba5d6765545b99a76416614c4186c16390b2e"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'OTC' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:OTC:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1785,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "9b88ef1ed182a0ae108e3b16c747988a25ec7dea7c91b25153c972cccc84e21d"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1772,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "4edb8df95886c0e3b5e3d52890d93b531fa25259d3bbfe09e30f4c74397cb4a6"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1791,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "4edb8df95886c0e3b5e3d52890d93b531fa25259d3bbfe09e30f4c74397cb4a6"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1772,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "3e882741fde70b0de17de597c81177ccf997b2e180a2d1912c995968bf4a11cc"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1772,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "3e882741fde70b0de17de597c81177ccf997b2e180a2d1912c995968bf4a11cc"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1785,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "3e882741fde70b0de17de597c81177ccf997b2e180a2d1912c995968bf4a11cc"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1791,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "3e882741fde70b0de17de597c81177ccf997b2e180a2d1912c995968bf4a11cc"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RM' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RM:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1772,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "97cd5013d28f00594d0d3e00ce04320e618afc2b760229395741b70a69dd8e16"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RM' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RM:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1772,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "97cd5013d28f00594d0d3e00ce04320e618afc2b760229395741b70a69dd8e16"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RM' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RM:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1785,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "97cd5013d28f00594d0d3e00ce04320e618afc2b760229395741b70a69dd8e16"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RM' in 'sc_42' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_42:RM:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1791,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[5].say"
+      },
+      "waived": false,
+      "contentHash": "97cd5013d28f00594d0d3e00ce04320e618afc2b760229395741b70a69dd8e16"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'MTM' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:MTM:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1887,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "8a96f141387c0c607b32a9cb71b325e1a82d9e708580485c110f006266826cfa"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1887,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "c6a4aebc219aa4d4e377e788fde8ad2a226e2afd272e20ececbc8eeffde50525"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1887,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "c6a4aebc219aa4d4e377e788fde8ad2a226e2afd272e20ececbc8eeffde50525"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1899,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "c6a4aebc219aa4d4e377e788fde8ad2a226e2afd272e20ececbc8eeffde50525"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1899,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "c6a4aebc219aa4d4e377e788fde8ad2a226e2afd272e20ececbc8eeffde50525"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1887,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "a79fd12d5465c309a86462ef782f0a55714165039436004e9d248ba5407f990c"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1887,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "a79fd12d5465c309a86462ef782f0a55714165039436004e9d248ba5407f990c"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1899,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "a79fd12d5465c309a86462ef782f0a55714165039436004e9d248ba5407f990c"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RM' in 'sc_45' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_45:RM:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1899,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "81d8132f9bcd1fc1f240bb1968d2b89951aec67c3192671ab86d8e6d93bd210e"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'MTM' in 'sc_46' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_46:MTM:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1922,
+        "col": 15,
+        "path": "sections.[6].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "66c81eb3e4ee6371f9cbc5011d38901d120da2a23814f5cb7c72dbc35f572ba2"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RF' in 'sc_46' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_46:RF:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1922,
+        "col": 15,
+        "path": "sections.[6].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "144ee7063685dfe16f212e99db9efc9c3c561f899cdb68ece3fffa18f57ec878"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_46' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_46:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1922,
+        "col": 15,
+        "path": "sections.[6].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "985c9ba3dc2ac9742e946ff322175612c5b58bc0d7c60a6ce28df59fea7bb12f"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_46' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_46:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1922,
+        "col": 15,
+        "path": "sections.[6].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "985c9ba3dc2ac9742e946ff322175612c5b58bc0d7c60a6ce28df59fea7bb12f"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'RK' in 'sc_46' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_46:RK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1922,
+        "col": 15,
+        "path": "sections.[6].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "985c9ba3dc2ac9742e946ff322175612c5b58bc0d7c60a6ce28df59fea7bb12f"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'VFRA' in 'sc_46' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_46:VFRA:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1922,
+        "col": 15,
+        "path": "sections.[6].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "3cef9c6197dd40eec017c8cdf52b9b76b582205a6385e4779861b5573d5e1cb7"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'PV' in 'sc_49' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_49:PV:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2033,
+        "col": 15,
+        "path": "sections.[7].scenes.[1].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "c76b4170362f9cf899732ed664a1d98bc3eb7f1706a249c6102a077a4f7ccbd7"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'DV' in 'sc_52' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_52:DV:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2126,
+        "col": 15,
+        "path": "sections.[7].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "81a66e3c2930e29c9abdaf93796e67c6f6e567c2434ca9e8a21ed119fe4b2424"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'US' in 'sc_66' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_66:US:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2612,
+        "col": 15,
+        "path": "sections.[9].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "2bda285bb107bc0e093aca7403251e2f7bc2094b1f1f4deb5bafc955831509af"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'UK' in 'sc_68' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_68:UK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2709,
+        "col": 15,
+        "path": "sections.[9].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "88be7c2ab3899616b29324a42864add3d88dea70c431c82599d8a0415683f7ee"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'UK' in 'sc_68' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_68:UK:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2722,
+        "col": 15,
+        "path": "sections.[9].scenes.[5].narration.[3].say"
+      },
+      "waived": false,
+      "contentHash": "88be7c2ab3899616b29324a42864add3d88dea70c431c82599d8a0415683f7ee"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'PAUSE' in 'sc_71' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_71:PAUSE:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2865,
+        "col": 15,
+        "path": "sections.[9].scenes.[8].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "ec309875bd393e1f76f0ffa01b5e2fdfcbd7e696e54f5f0f392fccca51d895ac"
+    },
+    {
+      "code": "LEXICON",
+      "severity": "MEDIUM",
+      "message": "All-caps token 'PAUSE' in 'sc_72' (en) has no lexicon or glossary entry",
+      "fingerprint": "LEXICON:sc_72:PAUSE:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2912,
+        "col": 15,
+        "path": "sections.[9].scenes.[9].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "1aec4ca8dda4515fb1aabaa6400718f6d3cc5774898715c7b48bae0d0c952552"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_01' (en) has 77 words (> 45)",
+      "fingerprint": "PACE:sc_01:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 188,
+        "col": 15,
+        "path": "sections.[0].scenes.[0].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "5228d40dad339c71c46bca7f00322506f879882f3cfc4b97c90575eca3ef2e8b"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_03' (en) has 75 words (> 45)",
+      "fingerprint": "PACE:sc_03:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 256,
+        "col": 15,
+        "path": "sections.[0].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "650b4b04e6d76a2f39b1b83bd0477bc3f787b1716ca7d4f44b513c8d66df1671"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_04' (en) has 75 words (> 45)",
+      "fingerprint": "PACE:sc_04:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 295,
+        "col": 15,
+        "path": "sections.[0].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "b74f4278b05ab2c8a435a9ed3df6c2736a0d00cfb230ff5e0382ba6eb9d5d80e"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_05' (en) has 79 words (> 45)",
+      "fingerprint": "PACE:sc_05:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 345,
+        "col": 15,
+        "path": "sections.[0].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "b373eb19f5d4fe0e2a98a7fed3714ac876462fc0ac2eb97513ee6d2eda6f94b5"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_06' (en) has 80 words (> 45)",
+      "fingerprint": "PACE:sc_06:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 395,
+        "col": 15,
+        "path": "sections.[0].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "93d28fad4e09eaf48deec49c9809702535349841ed7c0fdf30a9cd7e5168db09"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_07' (en) has 78 words (> 45)",
+      "fingerprint": "PACE:sc_07:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 445,
+        "col": 15,
+        "path": "sections.[0].scenes.[6].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "4d79db109683ccd6bd524a32d7ad449965a36e438eefda731d6f225b432eb3b4"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_08' (en) has 72 words (> 45)",
+      "fingerprint": "PACE:sc_08:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 489,
+        "col": 15,
+        "path": "sections.[0].scenes.[7].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "f0053c1e6a8b4ba4be15d24946bc6971b6b1733138043713efff88a4c1113976"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_10' (en) has 74 words (> 45)",
+      "fingerprint": "PACE:sc_10:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 550,
+        "col": 15,
+        "path": "sections.[1].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "43e9d860fe8736f98892bccd6eb2691805758ecc5a68a23bff9589085396a01d"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_11' (en) has 87 words (> 45)",
+      "fingerprint": "PACE:sc_11:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 602,
+        "col": 15,
+        "path": "sections.[1].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "81b34e683c6fb1bb3569c1e581faab5b71d2af2d6aef95418ba605e1de289add"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_12' (en) has 81 words (> 45)",
+      "fingerprint": "PACE:sc_12:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 629,
+        "col": 15,
+        "path": "sections.[1].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "61ad65bef71431570c3eff5ed05b7007932585db0e80b0ae740f556c626668be"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_13' (en) has 77 words (> 45)",
+      "fingerprint": "PACE:sc_13:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 655,
+        "col": 15,
+        "path": "sections.[1].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "4a0fce8a30566aeb60027e249bda7c53426071da96b6f9f9bbc230737f48f758"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_14' (en) has 91 words (> 45)",
+      "fingerprint": "PACE:sc_14:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 681,
+        "col": 15,
+        "path": "sections.[1].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "b32c2ea7caeda6bec81e74e40fd6ec5bb735451ab601f72b9615a919ee37b920"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_15' (en) has 76 words (> 45)",
+      "fingerprint": "PACE:sc_15:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 721,
+        "col": 15,
+        "path": "sections.[1].scenes.[6].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "44e7a049d0980f3249bab444f025f45243092361582d7798c910c352f8621bbd"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_17' (en) has 88 words (> 45)",
+      "fingerprint": "PACE:sc_17:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 804,
+        "col": 15,
+        "path": "sections.[2].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "285a4ef32088bad927aa549c04aea7ff97a2d25a5ed1939391dd1e544c432208"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_18' (en) has 83 words (> 45)",
+      "fingerprint": "PACE:sc_18:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 843,
+        "col": 15,
+        "path": "sections.[2].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "d6721d1383362b2b2a402daf73c17270ff690f724a94839d6b34466db45ff0fe"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_19' (en) has 85 words (> 45)",
+      "fingerprint": "PACE:sc_19:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 876,
+        "col": 15,
+        "path": "sections.[2].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "183b325e5f51414fc129d499fad77b72dd29a491f7a11be14e9e8df488c14cfb"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_21' (en) has 78 words (> 45)",
+      "fingerprint": "PACE:sc_21:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 955,
+        "col": 15,
+        "path": "sections.[3].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "3f47e13fbeda98129b8d9bb5ccd3bdba7e1bb6cd184b49d1ac31d217694e6a87"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_22' (en) has 61 words (> 45)",
+      "fingerprint": "PACE:sc_22:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 984,
+        "col": 15,
+        "path": "sections.[3].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "689c6253b64fac84d22d8d4cfa37580bac5cafd74a4c42b5d82f88596a5fd375"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_23' (en) has 85 words (> 45)",
+      "fingerprint": "PACE:sc_23:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1035,
+        "col": 15,
+        "path": "sections.[3].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "e48d9106cd338cd912fa7235bcb25885ce3e4bd8ccb25f27baddee73d4925b62"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_24' (en) has 79 words (> 45)",
+      "fingerprint": "PACE:sc_24:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1064,
+        "col": 15,
+        "path": "sections.[3].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "617d2368b2b6f4596f8e17a89b06204535560980ac01a854024973d4b0d72938"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_25' (en) has 110 words (> 45)",
+      "fingerprint": "PACE:sc_25:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1090,
+        "col": 15,
+        "path": "sections.[3].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "4191b58584006ce32c58551c8fac654a3b31dca1e3cb8caf8852a0e7b122adc7"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_26' (en) has 72 words (> 45)",
+      "fingerprint": "PACE:sc_26:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1119,
+        "col": 15,
+        "path": "sections.[3].scenes.[6].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "c6011e0cac468175b1aacbef6b2f7e9f2b0f640528de2c7f6f7bce761d7ff208"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_27' (en) has 75 words (> 45)",
+      "fingerprint": "PACE:sc_27:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1158,
+        "col": 15,
+        "path": "sections.[3].scenes.[7].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "d09cdca14eee8a36ddc02ca531a89be0956ec11648f3d3604fb9c0764d157679"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_29' (en) has 77 words (> 45)",
+      "fingerprint": "PACE:sc_29:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1244,
+        "col": 15,
+        "path": "sections.[4].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "22359713a331bdc0eff2fba8f1e08ae9b9cbbaf065ecaa3e96bc703660b72f8b"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_30' (en) has 76 words (> 45)",
+      "fingerprint": "PACE:sc_30:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1286,
+        "col": 15,
+        "path": "sections.[4].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "f3fde7d39d95e58b83b2a7644138d2d10043d961e71a8d1928057ec3ac5d484e"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_31' (en) has 79 words (> 45)",
+      "fingerprint": "PACE:sc_31:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1316,
+        "col": 15,
+        "path": "sections.[4].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "b85532bee56ac62184f78051f141ff442c4261ee9ee602c53c40606095300fdb"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_32' (en) has 69 words (> 45)",
+      "fingerprint": "PACE:sc_32:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1351,
+        "col": 15,
+        "path": "sections.[4].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "9db7a43723c1232e6d8385b7e183039bae8c90d002294878b130f424d0c2478f"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_33' (en) has 78 words (> 45)",
+      "fingerprint": "PACE:sc_33:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1404,
+        "col": 15,
+        "path": "sections.[4].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "388c86b0b6b4d50316b83079a0e19ab465e9819db44e855dafcca37a98d2759d"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_35' (en) has 71 words (> 45)",
+      "fingerprint": "PACE:sc_35:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1479,
+        "col": 15,
+        "path": "sections.[5].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "4a290ba49a9a6da0a5376b8509030b8e467d814e7eb5205b0e941139bced662e"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_36' (en) has 80 words (> 45)",
+      "fingerprint": "PACE:sc_36:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1524,
+        "col": 15,
+        "path": "sections.[5].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "291afd91856bf256ba73e06a92bad102a3f18023582bb99465f789d3456b6179"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_37' (en) has 76 words (> 45)",
+      "fingerprint": "PACE:sc_37:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1560,
+        "col": 15,
+        "path": "sections.[5].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "c7a1852a95f0e77d1ef0f92d1a954c353b0ae8f2edfc13656589518f488552c4"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_38' (en) has 86 words (> 45)",
+      "fingerprint": "PACE:sc_38:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1597,
+        "col": 15,
+        "path": "sections.[5].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "7c5adca09d89a157bf4b7c41b7dcb95928f8a8888dd316bb6de55a2a30536b54"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_39' (en) has 83 words (> 45)",
+      "fingerprint": "PACE:sc_39:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1640,
+        "col": 15,
+        "path": "sections.[5].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "60babf78114a1ce1bb5a684c173bae4048da33672cbeafa3f209ab263faf9c86"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_40' (en) has 71 words (> 45)",
+      "fingerprint": "PACE:sc_40:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1685,
+        "col": 15,
+        "path": "sections.[5].scenes.[6].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "3e3123fc47653bd3e828b128a43d3882e255c656bbfcdf4a296fd89144a6a228"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_42' (en) has 89 words (> 45)",
+      "fingerprint": "PACE:sc_42:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1772,
+        "col": 15,
+        "path": "sections.[6].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "61e6c13ab527025a6a8e996c66f0239da102dc13239df89ab31fa00fa1fae3ee"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_43' (en) has 86 words (> 45)",
+      "fingerprint": "PACE:sc_43:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1817,
+        "col": 15,
+        "path": "sections.[6].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "56ca8565077c9d371ec9a807d3cdacd8977d28a618c8ae4c910afe1d7617d085"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_44' (en) has 81 words (> 45)",
+      "fingerprint": "PACE:sc_44:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1852,
+        "col": 15,
+        "path": "sections.[6].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "9446f6c702dfd9eb9e7b03e7dca65edd6d3cd688891a1c1cefa4f4f4f13feb59"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_45' (en) has 77 words (> 45)",
+      "fingerprint": "PACE:sc_45:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1887,
+        "col": 15,
+        "path": "sections.[6].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "7eb76197dce02677fbfd1ce6e05eea060bef7ba14f6c96c9f3fba7f2cdb2471b"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_46' (en) has 79 words (> 45)",
+      "fingerprint": "PACE:sc_46:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1922,
+        "col": 15,
+        "path": "sections.[6].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "bd2d4d1604230ac74ad2220bf1735c9aa907b2db280695518bb813ae19125561"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_47' (en) has 71 words (> 45)",
+      "fingerprint": "PACE:sc_47:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 1951,
+        "col": 15,
+        "path": "sections.[6].scenes.[6].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "3b00d4546eca54820104be5292eb7a37e2cb6efb1577834a65517647de1472e8"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_49' (en) has 84 words (> 45)",
+      "fingerprint": "PACE:sc_49:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2023,
+        "col": 15,
+        "path": "sections.[7].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "e329784deb496ab76b802a0ba025ea0af672e6cc4707cf91d5ec4672e86716c5"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_50' (en) has 73 words (> 45)",
+      "fingerprint": "PACE:sc_50:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2056,
+        "col": 15,
+        "path": "sections.[7].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "b8eb2343d134f2c4aa53fb6b0282273c4dd2933e7b75ec8ff6e4a7e733ed6383"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_51' (en) has 73 words (> 45)",
+      "fingerprint": "PACE:sc_51:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2078,
+        "col": 15,
+        "path": "sections.[7].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "55fe6144fbfc19f1a08d74a5f55b0ef335b5edd9e0765530b3bc340c29c29804"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_52' (en) has 78 words (> 45)",
+      "fingerprint": "PACE:sc_52:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2126,
+        "col": 15,
+        "path": "sections.[7].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "e176f3ec50050f08cfe1b083c050842c0d598e77e75c30539a1bade41de12ae8"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_53' (en) has 64 words (> 45)",
+      "fingerprint": "PACE:sc_53:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2155,
+        "col": 15,
+        "path": "sections.[7].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "91539154a5aafdb91ac4c56b786dee897083e359ef14a4e8b653c10fddc945f4"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_54' (en) has 73 words (> 45)",
+      "fingerprint": "PACE:sc_54:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2181,
+        "col": 15,
+        "path": "sections.[7].scenes.[6].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "50eccdfafa6fd8f00120426b0ce614f8254d337cfde153e834c15545e4fbd74d"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_55' (en) has 66 words (> 45)",
+      "fingerprint": "PACE:sc_55:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2208,
+        "col": 15,
+        "path": "sections.[7].scenes.[7].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "44ba61516dd563304b4f2a8ff0ffde000f1bba1ed37ba161e890e04a801b7e7f"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_56' (en) has 71 words (> 45)",
+      "fingerprint": "PACE:sc_56:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2243,
+        "col": 15,
+        "path": "sections.[7].scenes.[8].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "840eeb5f46dd6fbce05ad0019080d81b0c157bdbc7fd6b81010851794d8a7bff"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_57' (en) has 65 words (> 45)",
+      "fingerprint": "PACE:sc_57:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2291,
+        "col": 15,
+        "path": "sections.[7].scenes.[9].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "6502c82bf4d914f0d9999cbfae7afda1524857ae412e241957bfd7cc9aaeef8d"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_59' (en) has 76 words (> 45)",
+      "fingerprint": "PACE:sc_59:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2380,
+        "col": 15,
+        "path": "sections.[8].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "4337598f8a79cf4a1ee5801b760a9b2d48d928de03d14f945f3eefb1e42f28bb"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_60' (en) has 81 words (> 45)",
+      "fingerprint": "PACE:sc_60:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2405,
+        "col": 15,
+        "path": "sections.[8].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "f4270e744b5f4b4a641abb995708529bd8f6a539ab9d3ddc6c7796acaef58fae"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_61' (en) has 74 words (> 45)",
+      "fingerprint": "PACE:sc_61:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2435,
+        "col": 15,
+        "path": "sections.[8].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "cae7fe2fbb735fe27884956637e069a00c8351343238a484a48907de8f6673cd"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_62' (en) has 80 words (> 45)",
+      "fingerprint": "PACE:sc_62:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2471,
+        "col": 15,
+        "path": "sections.[8].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "4190cbb0a0e7c21bc7cdb224eda83f9b7ca238a61ed7ee967881f9f6cd7f5042"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_64' (en) has 83 words (> 45)",
+      "fingerprint": "PACE:sc_64:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2536,
+        "col": 15,
+        "path": "sections.[9].scenes.[1].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "d536a66ab74d6275bfcad29037b6bdda1299673cb42c099903527af9bd003af8"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_65' (en) has 82 words (> 45)",
+      "fingerprint": "PACE:sc_65:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2570,
+        "col": 15,
+        "path": "sections.[9].scenes.[2].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "0f2fd768d196715ad22dd25ed0ee6a12675506e86ab63dd33e5bf906a88db589"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_66' (en) has 77 words (> 45)",
+      "fingerprint": "PACE:sc_66:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2612,
+        "col": 15,
+        "path": "sections.[9].scenes.[3].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "b04372975330cbb8b50756ec9ae72dcffd3d2e302d7fe3d9f9fcee56d764a26a"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_67' (en) has 79 words (> 45)",
+      "fingerprint": "PACE:sc_67:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2663,
+        "col": 15,
+        "path": "sections.[9].scenes.[4].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "3d8064c8186191e24963651f3498e599133b2718b7f589df890143f125bcfab9"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_68' (en) has 76 words (> 45)",
+      "fingerprint": "PACE:sc_68:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2709,
+        "col": 15,
+        "path": "sections.[9].scenes.[5].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "5061c06546a0d99ab5100c9916cfdaa5d60d297f973b32363d302e359f49ca11"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_69' (en) has 75 words (> 45)",
+      "fingerprint": "PACE:sc_69:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2761,
+        "col": 15,
+        "path": "sections.[9].scenes.[6].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "c072a78a0b722e0a56940d8acbd0a5a1f50710b1e64471f12aa36106783a03c6"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_70' (en) has 107 words (> 45)",
+      "fingerprint": "PACE:sc_70:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2814,
+        "col": 15,
+        "path": "sections.[9].scenes.[7].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "b0be7b154d3c987225fa0d60d21a909f17e78edbe561c49d0c7af48f37700bbb"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_71' (en) has 83 words (> 45)",
+      "fingerprint": "PACE:sc_71:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2865,
+        "col": 15,
+        "path": "sections.[9].scenes.[8].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "c59d27d2d8ce20e538d23baf422dbcb4f29a0269b21831632d6723d44f52ce5d"
+    },
+    {
+      "code": "PACE",
+      "severity": "MEDIUM",
+      "message": "Segment in 'sc_72' (en) has 85 words (> 45)",
+      "fingerprint": "PACE:sc_72:seg1:en",
+      "location": {
+        "file": "C:\\code\\lesson-forge\\lesson-forge\\projects\\hull-9e\\chapters\\ch04\\authoring\\lesson.yaml",
+        "line": 2912,
+        "col": 15,
+        "path": "sections.[9].scenes.[9].narration.[1].say"
+      },
+      "waived": false,
+      "contentHash": "d0a0eda005e867fbb6634ab773ba2603e1c6937f5965e61d2cb7e7507e7e58e8"
+    }
+  ]
+}
