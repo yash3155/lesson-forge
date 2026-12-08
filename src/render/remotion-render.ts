@@ -91,7 +91,7 @@ export async function renderSceneMp4(params: {
     codec: "h264",
     pixelFormat: "yuv420p",
     concurrency: Math.min(2, hw.remotionConcurrency),
-    hardwareAcceleration: "if-possible",
+    hardwareAcceleration: "disable",
     chromiumOptions,
     ...(puppeteerInstance ? { puppeteerInstance } : {}),
     ...(!puppeteerInstance && browserExecutable ? { browserExecutable } : {}),
